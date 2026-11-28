@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "title": "Wakka’s Playthroughs",
-  "updatedAt": "2026-11-23T04:59:59.817Z",
-  "catalogueAsOf": "2026-11-17T03:47:24.827586+00:00",
+  "updatedAt": "2026-11-28T19:42:58.261Z",
+  "catalogueAsOf": "2026-11-28T19:42:58.261Z",
   "games": [
     {
       "id": "classic-age-of-empires-ii-mobile",
@@ -1194,6 +1194,242 @@
       "checkpoint": "Into 3rd level, playing fine",
       "lastPlayed": "2026-11-22",
       "updatedAt": "2026-11-23T04:56:14.010Z"
+    },
+    {
+      "id": "ios-call-of-duty-zombies",
+      "title": "Call of Duty: Zombies",
+      "platform": "iOS",
+      "edition": "1.3.0",
+      "players": [
+        "omni",
+        "apple-bridge"
+      ],
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#call-of-duty-zombies",
+      "art": null,
+      "status": "unrecorded",
+      "checkpoint": "",
+      "lastPlayed": null,
+      "updatedAt": null
+    },
+    {
+      "id": "ios-doom-ii-rpg",
+      "title": "DOOM II RPG",
+      "platform": "iOS",
+      "edition": "iPhone edition",
+      "players": [
+        "omni",
+        "apple-bridge"
+      ],
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#doom-ii-rpg",
+      "art": null,
+      "status": "unrecorded",
+      "checkpoint": "",
+      "lastPlayed": null,
+      "updatedAt": null
+    },
+    {
+      "id": "ios-doraemon-gadget-rush",
+      "title": "Doraemon Gadget Rush",
+      "platform": "iOS",
+      "edition": "1.0.1",
+      "players": [
+        "omni",
+        "apple-bridge"
+      ],
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#doraemon-gadget-rush",
+      "art": null,
+      "status": "unrecorded",
+      "checkpoint": "",
+      "lastPlayed": null,
+      "updatedAt": null
+    },
+    {
+      "id": "ios-dungeon-hunter-ii",
+      "title": "Dungeon Hunter II",
+      "platform": "iOS",
+      "edition": "1.0.0",
+      "players": [
+        "omni",
+        "apple-bridge"
+      ],
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#dungeon-hunter-ii",
+      "art": null,
+      "status": "unrecorded",
+      "checkpoint": "",
+      "lastPlayed": null,
+      "updatedAt": null
+    },
+    {
+      "id": "classic-hexic",
+      "title": "Hexic",
+      "platform": "Zune HD",
+      "edition": "Zune HD edition",
+      "players": [
+        "omni"
+      ],
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-hexic",
+      "art": null,
+      "status": "unrecorded",
+      "checkpoint": "",
+      "lastPlayed": null,
+      "updatedAt": null
+    },
+    {
+      "id": "classic-lost-in-blue-mobile",
+      "title": "Lost in Blue Mobile",
+      "platform": "DoJa",
+      "edition": "Japanese · Marina & Riku · Patched",
+      "players": [
+        "omni"
+      ],
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-lost-in-blue-mobile",
+      "art": null,
+      "status": "unrecorded",
+      "checkpoint": "",
+      "lastPlayed": null,
+      "updatedAt": null
+    },
+    {
+      "id": "ios-mirrors-edge",
+      "title": "Mirror’s Edge",
+      "platform": "iOS",
+      "edition": "1.4.72",
+      "players": [
+        "omni",
+        "apple-bridge"
+      ],
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#mirrors-edge",
+      "art": null,
+      "status": "unrecorded",
+      "checkpoint": "",
+      "lastPlayed": null,
+      "updatedAt": null
+    },
+    {
+      "id": "classic-mushihimesama-gaiden",
+      "title": "Mushihimesama Gaiden",
+      "platform": "DoJa",
+      "edition": "Japanese",
+      "players": [
+        "omni"
+      ],
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-mushihimesama-gaiden",
+      "art": null,
+      "status": "unrecorded",
+      "checkpoint": "",
+      "lastPlayed": null,
+      "updatedAt": null
+    },
+    {
+      "id": "ios-phoenix-wright-ace-attorney",
+      "title": "Phoenix Wright: Ace Attorney",
+      "platform": "iOS",
+      "edition": "1.0",
+      "players": [
+        "omni",
+        "apple-bridge"
+      ],
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#phoenix-wright-ace-attorney",
+      "art": null,
+      "status": "unrecorded",
+      "checkpoint": "",
+      "lastPlayed": null,
+      "updatedAt": null
+    },
+    {
+      "id": "ios-predators",
+      "title": "Predators",
+      "platform": "iOS",
+      "edition": "1.0",
+      "players": [
+        "omni",
+        "apple-bridge"
+      ],
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#predators",
+      "art": null,
+      "status": "unrecorded",
+      "checkpoint": "",
+      "lastPlayed": null,
+      "updatedAt": null
+    },
+    {
+      "id": "ios-rage-hd",
+      "title": "Rage HD",
+      "platform": "iOS",
+      "edition": "1.21",
+      "players": [
+        "omni",
+        "apple-bridge"
+      ],
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#rage-hd",
+      "art": null,
+      "status": "unrecorded",
+      "checkpoint": "",
+      "lastPlayed": null,
+      "updatedAt": null
+    },
+    {
+      "id": "classic-space-battle-2",
+      "title": "Space Battle 2",
+      "platform": "Zune HD",
+      "edition": "English",
+      "players": [
+        "omni"
+      ],
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-space-battle-2",
+      "art": null,
+      "status": "unrecorded",
+      "checkpoint": "",
+      "lastPlayed": null,
+      "updatedAt": null
+    },
+    {
+      "id": "ios-space-miner-space-ore-bust",
+      "title": "Space Miner: Space Ore Bust",
+      "platform": "iOS",
+      "edition": "1.2.0",
+      "players": [
+        "omni",
+        "apple-bridge"
+      ],
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#space-miner-space-ore-bust",
+      "art": null,
+      "status": "unrecorded",
+      "checkpoint": "",
+      "lastPlayed": null,
+      "updatedAt": null
+    },
+    {
+      "id": "ios-street-fighter-iv",
+      "title": "Street Fighter IV",
+      "platform": "iOS",
+      "edition": "1.00.06",
+      "players": [
+        "omni",
+        "apple-bridge"
+      ],
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#street-fighter-iv",
+      "art": null,
+      "status": "unrecorded",
+      "checkpoint": "",
+      "lastPlayed": null,
+      "updatedAt": null
+    },
+    {
+      "id": "ios-tap-tap-revenge-2",
+      "title": "Tap Tap Revenge 2",
+      "platform": "iOS",
+      "edition": "2.1.1",
+      "players": [
+        "omni",
+        "apple-bridge"
+      ],
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#tap-tap-revenge-2",
+      "art": null,
+      "status": "unrecorded",
+      "checkpoint": "",
+      "lastPlayed": null,
+      "updatedAt": null
     }
   ]
 }
