@@ -234,32 +234,16 @@
   .tool p { grid-column:1; grid-row:2; }
   .tool .arrow { grid-column:2; grid-row:1; }
 }
-.ddr-track-packs {
-  margin-top: 1.5rem;
-  padding: 1rem;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-}
-.ddr-track-packs h3 { margin: 0; font-size: 1.2rem; line-height: 1.3; }
-.ddr-track-packs p { margin: .5rem 0 0; color: var(--muted); }
-.ddr-track-packs ul {
-  display: grid;
-  gap: .5rem;
+.game-body .ddr-track-packs dd { font-size: .875rem; }
+.game-body .ddr-track-packs ul {
   list-style: none;
   padding: 0;
-  margin: .85rem 0;
+  margin: 0;
 }
-.ddr-pack-download {
-  display: block;
-  padding: .65rem .75rem;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  color: var(--cyan);
-  font-weight: 700;
-}
-.ddr-pack-download:hover { background: var(--surface-2); border-color: var(--cyan); }
-.ddr-pack-download span { display: block; color: var(--muted); font-size: .875rem; font-weight: 400; }
+.game-body .ddr-track-packs li + li { margin-top: .5rem; }
+.game-body .ddr-track-packs span { display: block; color: var(--muted); }
+.game-body .ddr-track-packs p { margin: .6rem 0 0; }
+.game-body .ddr-track-packs strong { display: inline; font-size: inherit; }
 </style>
 <script src="playthroughs/core.js?v=1.4-public" defer></script>
 <script src="playthroughs/overview.js?v=1.5-public" defer></script>
@@ -348,22 +332,6 @@
 <div class="omni-actions"><a class="btn btn-primary" href="https://github.com/Wakkatobakka/Omni-Player/releases" target="_blank" rel="noopener noreferrer">Download the player <span class="arrow" aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/Wakkatobakka/Omni-Player" target="_blank" rel="noopener noreferrer">Setup & details <span aria-hidden="true">↗</span></a></div>
 <p class="compat mono">Android 11+ · ARM64</p>
 <p class="release-line"><a id="newest-release" class="text-link" href="https://github.com/Wakkatobakka/Omni-Player/releases" target="_blank" rel="noopener noreferrer">Public beta downloads &amp; update notes ↗</a></p>
-<section class="ddr-track-packs" id="ddr-sa-tracks" aria-labelledby="ddr-sa-tracks-title">
-  <h3 id="ddr-sa-tracks-title">DDR SA Track Packs</h3>
-  <p>Six new tracks across two packs.</p>
-  <ul>
-    <li><a class="ddr-pack-download" href="assets/DDR_SA_Expansion_01_v1.0.zip" download>
-      Download Expansion 01 (.zip)
-      <span>Bit Parade, Golden Hour, Magnet Crush, and Redline Relay</span>
-    </a></li>
-    <li><a class="ddr-pack-download" href="assets/DDR_SA_Side_B_Voltage_Track_Pack_v1.0.zip" download>
-      Download Side B / Voltage (.zip)
-      <span>Side B at 2 AM and Voltage Breaker</span>
-    </a></li>
-  </ul>
-  <p>Open DDR SA in Omni Player, tap <strong>Import ZIP</strong>, and choose the downloaded pack.</p>
-  <p><a class="text-link" href="https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-ddr-sa">Original game setup</a></p>
-</section>
 </div>
 <details class="catalog" id="games">
 <summary class="catalog-heading">Browse Omni games <span class="catalog-chevron" aria-hidden="true"></span></summary>
@@ -378,6 +346,22 @@
 <div class="catalog-pagination"><span id="game-count" aria-live="polite"></span><button class="btn btn-ghost" id="show-more-games" type="button" hidden>Show more</button></div>
 <div class="catalog-guide-links"><a href="https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#choose-a-game" target="_blank" rel="noopener noreferrer">Omni Game Guide</a><a href="https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#choose-a-game" target="_blank" rel="noopener noreferrer">iPhone Game Guide</a></div>
 </div>
+<template id="ddr-sa-pack-details">
+  <div class="ddr-track-packs">
+    <dt>Optional track packs</dt>
+    <dd>
+      <ul>
+        <li><a href="assets/DDR_SA_Expansion_01_v1.0.zip" download>Expansion 01 (.zip)</a>
+          <span>Bit Parade, Golden Hour, Magnet Crush, and Redline Relay</span>
+        </li>
+        <li><a href="assets/DDR_SA_Side_B_Voltage_Track_Pack_v1.0.zip" download>Side B / Voltage (.zip)</a>
+          <span>Side B at 2 AM and Voltage Breaker</span>
+        </li>
+      </ul>
+      <p>Open DDR SA in Omni Player, tap <strong>Import ZIP</strong>, and choose the downloaded pack.</p>
+    </dd>
+  </div>
+</template>
 </details>
 </div>
 </section>
@@ -575,6 +559,7 @@ const catalog=document.getElementById('games');
 const search=document.getElementById('game-search'),list=document.getElementById('game-list');
 const filters=document.getElementById('game-filters'),status=document.getElementById('catalog-status');
 const showMore=document.getElementById('show-more-games');
+const ddrTrackPacks=document.getElementById('ddr-sa-pack-details');
 
 // Build remote text with DOM nodes; never execute or inject remote HTML.
 function appendText(parent,value){
@@ -615,7 +600,14 @@ function renderGames(){
     const meta=document.createElement('span');meta.className='game-meta';
     const tag=document.createElement('span'),hint=document.createElement('span');tag.className='game-platform';tag.textContent=game.platforms.join(' / ');hint.className='game-open';hint.textContent='Files & sources +';meta.append(tag,hint);summary.append(text,meta);
     const body=document.createElement('div');body.className='game-body';
-    const fields=document.createElement('dl');addField(fields,'Look for',game.files);addField(fields,'Where to look',game.source);if(game.sourceStatus)addField(fields,'Source record',game.sourceStatus);addField(fields,'Load in Omni',game.instructions);if(game.credits)addField(fields,'Credits',game.credits);
+    const fields=document.createElement('dl');
+    const isDdrSa=game.id==='ddr-sa';
+    addField(fields,isDdrSa?'Original game':'Look for',game.files);
+    addField(fields,'Where to look',game.source);
+    if(game.sourceStatus)addField(fields,'Source record',game.sourceStatus);
+    addField(fields,'Load in Omni',game.instructions);
+    if(isDdrSa)fields.append(ddrTrackPacks.content.cloneNode(true));
+    if(game.credits)addField(fields,'Credits',game.credits);
     const links=document.createElement('div');links.className='game-detail-links';
     const guide=document.createElement('a');guide.href=game.guideUrl;guide.textContent='Game guide';guide.target='_blank';guide.rel='noopener noreferrer';
     const anchor=document.createElement('a');anchor.className='game-permalink';anchor.href='#game-'+game.id;anchor.textContent='Link to this game';
