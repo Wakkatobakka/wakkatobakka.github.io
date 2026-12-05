@@ -25,16 +25,19 @@
     const games=input.games.map(normalizeGame),ids=new Set();for(const g of games){if(ids.has(g.id))throw new Error('Duplicate game ID: '+g.id);ids.add(g.id);}
     return {schemaVersion:1,title:cleanText(input.title,160,'Log title')||'Wakka’s Playthroughs',updatedAt:input.updatedAt||null,catalogueAsOf:input.catalogueAsOf||null,games};
   }
+  const runtimeOf=g=>{
+    if(g.platform.toLowerCase()==='ios')return 'iOS';
+    return g.platform==='Zeebo / BREW'?'Zeebo':g.platform;
+  };
+  const runtimes=games=>Array.from(new Set(games.map(runtimeOf))).sort((a,b)=>a.localeCompare(b));
   function filterGames(games,filters){
     const q=(filters.search||'').trim().toLocaleLowerCase();
     const result=games.filter(g=>{
-      if(filters.collection==='classic'&&g.platform.toLowerCase()==='ios')return false;
-      if(filters.collection==='ios'&&g.platform.toLowerCase()!=='ios')return false;
-      if(filters.platform&&filters.platform!=='all'&&g.platform!==filters.platform)return false;
+      if(filters.runtime&&runtimeOf(g)!==filters.runtime)return false;
       if(filters.progress==='active'&&!['opening','in-progress'].includes(g.status))return false;
       if(filters.progress==='finished'&&!['story-finished','fully-completed'].includes(g.status))return false;
       if(filters.progress&&!['all','active','finished'].includes(filters.progress)&&g.status!==filters.progress)return false;
-      return !q||[g.title,g.edition,g.platform,g.checkpoint].join(' ').toLocaleLowerCase().includes(q);
+      return !q||[g.title,g.edition,g.platform,runtimeOf(g),g.checkpoint].join(' ').toLocaleLowerCase().includes(q);
     });
     return result.sort((a,b)=>{
       if(filters.sort==='recent'){const d=(b.lastPlayed||'').localeCompare(a.lastPlayed||'');if(d)return d;}
@@ -43,5 +46,5 @@
     });
   }
   function summarize(games){const counts=Object.fromEntries(STAGES.map(x=>[x.id,0]));for(const g of games)counts[g.status]++;return {total:games.length,active:counts.opening+counts['in-progress'],finished:counts['story-finished']+counts['fully-completed'],unrecorded:counts.unrecorded,counts};}
-  return {STAGES,stage,safeUrl,validDay,normalizeGame,normalizeCatalog,filterGames,summarize};
+  return {STAGES,stage,safeUrl,validDay,normalizeGame,normalizeCatalog,filterGames,summarize,runtimes};
 });

@@ -6,8 +6,8 @@
   const $$ = selector => Array.from(document.querySelectorAll(selector));
   let data = null;
   let view = 'gallery';
-  const initialCollection = new URLSearchParams(location.search).get('collection');
-  const filters = {search: '', collection: ['classic', 'ios'].includes(initialCollection) ? initialCollection : 'all', platform: 'all', progress: 'all', sort: 'title'};
+  const initialRuntime = new URLSearchParams(location.search).get('collection') === 'ios' ? 'iOS' : '';
+  const filters = {search: '', runtime: initialRuntime, progress: 'all', sort: 'title'};
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const initials = s => s.replace(/[^\p{L}\p{N} ]/gu, '').split(/\s+/).filter(Boolean).slice(0, 3).map(x => x[0]).join('').toUpperCase();
   const players = g => g.players.map(x => `<span class="player ${x === 'omni' ? 'omni' : 'apple'}">${x === 'omni' ? 'OMNI PLAYER' : 'APPLE BRIDGE'}</span>`).join('');
@@ -25,14 +25,13 @@
   function scrollToCollection() {
     $('#collection').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start'});
   }
-  function updatePlatformOptions() {
-    let games = data.games;
-    if (filters.collection === 'classic') games = games.filter(g => g.platform.toLowerCase() !== 'ios');
-    if (filters.collection === 'ios') games = games.filter(g => g.platform.toLowerCase() === 'ios');
-    const options = Array.from(new Set(games.map(g => g.platform))).sort();
-    if (filters.platform !== 'all' && !options.includes(filters.platform)) filters.platform = 'all';
-    $('#platform-filter').innerHTML = '<option value="all">All platforms</option>' + options.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
-    $('#platform-filter').value = filters.platform;
+  function updateRuntimeOptions() {
+    const names = C.runtimes(data.games);
+    if (filters.runtime && !names.includes(filters.runtime)) filters.runtime = '';
+    const buttons = [['', 'All games'], ...names.map(name => [name, name])];
+    $('#runtime-filters').innerHTML = buttons.map(([value, label]) =>
+      `<button type="button" data-runtime="${esc(value)}" aria-pressed="false">${esc(label)}</button>`
+    ).join('');
   }
   function overview() {
     const s = C.summarize(data.games);
@@ -48,9 +47,9 @@
     overview();
     const games = C.filterGames(data.games, filters);
     $('#games').className = 'game-grid' + (view === 'list' ? ' list' : '');
-    $('#results-count').textContent = `${games.length} of ${data.games.length} game editions${filters.collection === 'ios' ? ' · iOS' : filters.collection === 'classic' ? ' · classic mobile' : ''}`;
+    $('#results-count').textContent = `${games.length} of ${data.games.length} game editions${filters.runtime ? ' · ' + filters.runtime : ''}`;
     $('#empty-state').hidden = games.length > 0;
-    $('#clear-filters').hidden = !filters.search && filters.collection === 'all' && filters.platform === 'all' && filters.progress === 'all';
+    $('#clear-filters').hidden = !filters.search && !filters.runtime && filters.progress === 'all';
     $('#games').innerHTML = games.map(g => {
       const st = C.stage(g.status), art = artUrl(g), note = g.checkpoint || 'No checkpoint recorded.';
       return `<article class="game-card" style="--status:${st.color}"><div class="game-art"><span class="fallback-art" ${art ? 'hidden' : ''}>${esc(initials(g.title))}</span>${art ? `<img src="${esc(art)}" alt="" loading="eager" decoding="async" data-fallback data-pixel="${g.platform.toLowerCase() !== 'ios'}">` : ''}<span class="art-platform">${esc(g.platform)}</span></div><div class="game-body"><div class="game-title-wrap"><h3>${esc(g.title)}</h3><p class="game-edition" title="${esc(g.edition)}">${esc(g.edition || 'Edition not specified')}</p><div class="game-players">${players(g)}</div></div><div class="game-state"><span class="progress-badge">${esc(st.label)}</span><div class="game-meta">${g.lastPlayed ? 'Last played · ' : ''}${esc(formatDay(g.lastPlayed))}</div></div><p class="checkpoint${g.checkpoint ? '' : ' no-note'}">${esc(note)}</p><div class="game-foot"><button class="open-game" data-game="${esc(g.id)}" aria-label="View checkpoint for ${esc(g.title)}">View checkpoint →</button>${g.guideUrl ? `<a class="guide-link" href="${esc(g.guideUrl)}" target="_blank" rel="noopener">Game guide ↗</a>` : ''}</div></div></article>`;
@@ -59,13 +58,16 @@
     $('#games').setAttribute('aria-busy', 'false');
     $('#progress-filter').value = filters.progress;
     $('#sort').value = filters.sort;
-    for (const b of $$('[data-collection]')) {const active = b.dataset.collection === filters.collection; b.classList.toggle('active', active); b.setAttribute('aria-pressed', String(active));}
+    for (const button of $$('[data-runtime]')) {
+      const active = button.dataset.runtime === filters.runtime;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    }
     for (const b of $$('[data-view]')) {const active = b.dataset.view === view; b.classList.toggle('active', active); b.setAttribute('aria-pressed', String(active));}
   }
   function resetFilters() {
-    Object.assign(filters, {search: '', collection: 'all', platform: 'all', progress: 'all'});
+    Object.assign(filters, {search: '', runtime: '', progress: 'all'});
     $('#search').value = '';
-    updatePlatformOptions();
     render();
   }
   function openGame(id) {
@@ -82,7 +84,7 @@
     try {
       data = await progressOverview.loadPublishedCatalog();
       $('#progress-filter').innerHTML = '<option value="all">Any progress</option>' + C.STAGES.map(x => `<option value="${x.id}">${esc(x.label)}</option>`).join('') + '<option value="active">Underway</option><option value="finished">Story finished + full</option>';
-      updatePlatformOptions();
+      updateRuntimeOptions();
       render();
       $('#catalogue-date').textContent = data.catalogueAsOf ? 'Catalog imported ' + new Intl.DateTimeFormat(undefined, {dateStyle: 'medium'}).format(new Date(data.catalogueAsOf)) + '. Progress dates are recorded by Wakka.' : '';
     } catch {
@@ -92,10 +94,14 @@
     }
   }
   $('#search').addEventListener('input', e => {filters.search = e.target.value; render();});
-  $('#platform-filter').addEventListener('change', e => {filters.platform = e.target.value; render();});
   $('#progress-filter').addEventListener('change', e => {filters.progress = e.target.value; render();});
   $('#sort').addEventListener('change', e => {filters.sort = e.target.value; render();});
-  for (const b of $$('[data-collection]')) b.addEventListener('click', () => {if (!data) return; filters.collection = b.dataset.collection; updatePlatformOptions(); render();});
+  $('#runtime-filters').addEventListener('click', event => {
+    const button = event.target.closest('[data-runtime]');
+    if (!data || !button) return;
+    filters.runtime = button.dataset.runtime;
+    render();
+  });
   for (const b of $$('[data-view]')) b.addEventListener('click', () => {view = b.dataset.view; render();});
   for (const b of $$('[data-stat]')) b.addEventListener('click', () => {if (!data) return; filters.progress = b.dataset.stat; render(); scrollToCollection();});
   $('#chart-legend').addEventListener('click', e => {const b = e.target.closest('[data-stage]'); if (b) {filters.progress = b.dataset.stage; render(); scrollToCollection();}});
