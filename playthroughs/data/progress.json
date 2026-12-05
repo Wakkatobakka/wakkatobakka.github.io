@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "Wakka’s Playthroughs",
-  "updatedAt": "2026-11-28T19:42:58.261Z",
+  "updatedAt": "2026-12-05T18:47:36.155Z",
   "catalogueAsOf": "2026-11-28T19:42:58.261Z",
   "games": [
     {
@@ -1205,11 +1205,11 @@
         "apple-bridge"
       ],
       "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#call-of-duty-zombies",
-      "art": null,
-      "status": "unrecorded",
+      "art": "art/launcher/ios-call-of-duty-zombies.png",
+      "status": "opening",
       "checkpoint": "",
       "lastPlayed": null,
-      "updatedAt": null
+      "updatedAt": "2026-12-05T18:47:36.155Z"
     },
     {
       "id": "ios-doom-ii-rpg",
@@ -1221,11 +1221,11 @@
         "apple-bridge"
       ],
       "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#doom-ii-rpg",
-      "art": null,
-      "status": "unrecorded",
+      "art": "art/launcher/ios-doom-ii-rpg.png",
+      "status": "opening",
       "checkpoint": "",
       "lastPlayed": null,
-      "updatedAt": null
+      "updatedAt": "2026-12-05T18:47:36.155Z"
     },
     {
       "id": "ios-doraemon-gadget-rush",
@@ -1237,11 +1237,11 @@
         "apple-bridge"
       ],
       "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#doraemon-gadget-rush",
-      "art": null,
-      "status": "unrecorded",
+      "art": "art/launcher/ios-doraemon-gadget-rush.png",
+      "status": "opening",
       "checkpoint": "",
       "lastPlayed": null,
-      "updatedAt": null
+      "updatedAt": "2026-12-05T18:47:36.155Z"
     },
     {
       "id": "ios-dungeon-hunter-ii",
@@ -1253,11 +1253,11 @@
         "apple-bridge"
       ],
       "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#dungeon-hunter-ii",
-      "art": null,
-      "status": "unrecorded",
+      "art": "art/launcher/ios-dungeon-hunter-ii.png",
+      "status": "opening",
       "checkpoint": "",
       "lastPlayed": null,
-      "updatedAt": null
+      "updatedAt": "2026-12-05T18:47:36.155Z"
     },
     {
       "id": "classic-hexic",
@@ -1268,11 +1268,11 @@
         "omni"
       ],
       "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-hexic",
-      "art": null,
-      "status": "unrecorded",
+      "art": "art/launcher/classic-hexic.png",
+      "status": "opening",
       "checkpoint": "",
       "lastPlayed": null,
-      "updatedAt": null
+      "updatedAt": "2026-12-05T18:47:36.155Z"
     },
     {
       "id": "classic-lost-in-blue-mobile",
@@ -1283,11 +1283,11 @@
         "omni"
       ],
       "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-lost-in-blue-mobile",
-      "art": null,
-      "status": "unrecorded",
+      "art": "art/launcher/classic-lost-in-blue-mobile.png",
+      "status": "opening",
       "checkpoint": "",
       "lastPlayed": null,
-      "updatedAt": null
+      "updatedAt": "2026-12-05T18:47:36.155Z"
     },
     {
       "id": "ios-mirrors-edge",
@@ -1299,11 +1299,11 @@
         "apple-bridge"
       ],
       "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#mirrors-edge",
-      "art": null,
-      "status": "unrecorded",
+      "art": "art/launcher/ios-mirrors-edge.png",
+      "status": "opening",
       "checkpoint": "",
       "lastPlayed": null,
-      "updatedAt": null
+      "updatedAt": "2026-12-05T18:47:36.155Z"
     },
     {
       "id": "classic-mushihimesama-gaiden",
@@ -1314,11 +1314,11 @@
         "omni"
       ],
       "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-mushihimesama-gaiden",
-      "art": null,
-      "status": "unrecorded",
+      "art": "art/launcher/classic-mushihimesama-gaiden.png",
+      "status": "opening",
       "checkpoint": "",
       "lastPlayed": null,
-      "updatedAt": null
+      "updatedAt": "2026-12-05T18:47:36.155Z"
     },
     {
       "id": "ios-phoenix-wright-ace-attorney",
@@ -1330,11 +1330,11 @@
         "apple-bridge"
       ],
       "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#phoenix-wright-ace-attorney",
-      "art": null,
-      "status": "unrecorded",
+      "art": "art/launcher/ios-phoenix-wright-ace-attorney.png",
+      "status": "opening",
       "checkpoint": "",
       "lastPlayed": null,
-      "updatedAt": null
+      "updatedAt": "2026-12-05T18:47:36.155Z"
     },
     {
       "id": "ios-predators",
@@ -1346,11 +1346,11 @@
         "apple-bridge"
       ],
       "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#predators",
-      "art": null,
-      "status": "unrecorded",
+      "art": "art/launcher/ios-predators.png",
+      "status": "opening",
       "checkpoint": "",
       "lastPlayed": null,
-      "updatedAt": null
+      "updatedAt": "2026-12-05T18:47:36.155Z"
     },
     {
       "id": "ios-rage-hd",
@@ -1362,11 +1362,11 @@
         "apple-bridge"
       ],
       "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#rage-hd",
-      "art": null,
-      "status": "unrecorded",
+      "art": "art/launcher/ios-rage-hd.png",
+      "status": "opening",
       "checkpoint": "",
       "lastPlayed": null,
-      "updatedAt": null
+      "updatedAt": "2026-12-05T18:47:36.155Z"
     },
     {
       "id": "classic-space-battle-2",
@@ -1377,11 +1377,11 @@
         "omni"
       ],
       "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-space-battle-2",
-      "art": null,
-      "status": "unrecorded",
+      "art": "art/launcher/classic-space-battle-2.png",
+      "status": "opening",
       "checkpoint": "",
       "lastPlayed": null,
-      "updatedAt": null
+      "updatedAt": "2026-12-05T18:47:36.155Z"
     },
     {
       "id": "ios-space-miner-space-ore-bust",
@@ -1393,11 +1393,11 @@
         "apple-bridge"
       ],
       "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#space-miner-space-ore-bust",
-      "art": null,
-      "status": "unrecorded",
+      "art": "art/launcher/ios-space-miner-space-ore-bust.png",
+      "status": "opening",
       "checkpoint": "",
       "lastPlayed": null,
-      "updatedAt": null
+      "updatedAt": "2026-12-05T18:47:36.155Z"
     },
     {
       "id": "ios-street-fighter-iv",
@@ -1409,11 +1409,11 @@
         "apple-bridge"
       ],
       "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#street-fighter-iv",
-      "art": null,
-      "status": "unrecorded",
+      "art": "art/launcher/ios-street-fighter-iv.png",
+      "status": "opening",
       "checkpoint": "",
       "lastPlayed": null,
-      "updatedAt": null
+      "updatedAt": "2026-12-05T18:47:36.155Z"
     },
     {
       "id": "ios-tap-tap-revenge-2",
@@ -1425,11 +1425,11 @@
         "apple-bridge"
       ],
       "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#tap-tap-revenge-2",
-      "art": null,
-      "status": "unrecorded",
+      "art": "art/launcher/ios-tap-tap-revenge-2.png",
+      "status": "opening",
       "checkpoint": "",
       "lastPlayed": null,
-      "updatedAt": null
+      "updatedAt": "2026-12-05T18:47:36.155Z"
     }
   ]
 }
