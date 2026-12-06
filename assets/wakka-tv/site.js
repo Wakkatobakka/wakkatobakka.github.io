@@ -26,7 +26,7 @@ const games = {
   kh: {title:"Kingdom Hearts coded", platform:"DoCoMo STAR", status:"In Omni Player", image:"kh", position:"center 43%",
     intro:"The original DoCoMo game is in Omni Player 0.6.2, with local saves and a growing English patch.",
     storyTitle:"From the reveal to Wonderland",
-    story:"The first video shows the game running on Android. The follow-up picks up in Wonderland, where the boxes got the better of me. The English overlay covers menus, much of the early story, and four original movies. More story text still needs translating.",
+    story:"The reveal shows the game running on Android. The Wonderland follow-up is where the boxes got the better of me. The English overlay covers menus, much of the early story, and four original movies. More story text still needs translating.",
     credits:"Recovery by Yuvi and the Keitai team, with desktop STAR support by the openDoJa contributors. Omni’s partial English overlay is independent and heavily AI-assisted."},
   franken: {title:"Resident Evil: Genesis", platform:"BREW", status:"In Omni Player", image:"franken", position:"center 24%", history:histories+"stories/resident-evil-genesis/index.html",
     intro:"I got flip-phone Resident Evil running. Then I let AI play it.",
@@ -45,7 +45,10 @@ const games = {
   mass: {title:"Mass Effect Galaxy", platform:"iPhone", status:"In Omni Player", image:"mass", appleBridge:true, intro:"Jacob’s worst vacation, back on a phone."}
 };
 
+const releaseTrailer = {"game":"kh","title":"Kingdom Hearts coded is back on phones","type":"Trailers","id":"YdY3tUiSXZU","short":true,"image":"kh-release-wide-poster","original":"The original Kingdom Hearts coded is back on phones | Omni Player release trailer"};
+
 const videos = [
+  releaseTrailer,
   {game:"dirge", title:"The FFVII game that started Omni Player", type:"Trailers", id:"hhzvpXt2kao", short:true, image:"dirge"},
   {game:"snow", title:"One More Runnnnnn", type:"Trailers", id:"Se1uP3ZUs40", short:true, image:"snow"},
   {game:"kh", title:"The original DoCoMo game reveal", type:"Trailers", id:"dPZ6zoHT-WA", image:"kh"},
@@ -104,8 +107,12 @@ const videoCard=(video,eager=false)=>{
   const g=games[video.game];
   const detail=g?`<a href="${gameUrl(video.game)}">${g.title}</a>`:`<p>${video.series}</p>`;
   const info=g?g.platform:video.status;
+  const youtube=tuneById.get(video.id)?.youtube;
+  const shortLink=youtube
+    ? `<a href="${youtube}" target="_blank" rel="noopener">Watch on YouTube Shorts ${offsiteMark}</a>`
+    : "";
   return `<article class="card">${videoLink(video,video.image===g?.image?g.position:"center",eager)}
-  <div class="card-copy"><p class="meta">${video.type} · ${info}</p><h3>${filmTrigger(video)}</h3>${detail}</div></article>`;
+  <div class="card-copy"><p class="meta">${video.type} · ${info}</p><h3>${filmTrigger(video)}</h3>${detail}${shortLink}</div></article>`;
 };
 const feature = (video, title, cta, position) => `
   <figure class="feature">
@@ -320,8 +327,17 @@ function renderGame(slug) {
   const game = games[slug];
   const matches = videos.filter(video => video.game === slug);
   const first = matches[0];
+  const film = tuneById.get(first?.id);
+  const videoLabel = film ? "Wakka TV" : first?.type === "Trailers" ? "Watch the trailer" : "On YouTube";
   const visual = first
-    ? feature(first,tuneById.has(first.id) ? "Wakka TV" : first.type === "Trailers" ? "Watch the trailer" : "On YouTube",tuneById.has(first.id) ? `<button type="button" class="btn link" data-film="${first.id}">Play film</button>` : external(videoUrl(first),"Watch video","link"),game.position)
+    ? feature(
+        first,
+        film?.youtube ? "Release trailer" : videoLabel,
+        film
+          ? `<button type="button" class="btn link" data-film="${first.id}">${film.youtube ? "Play trailer" : "Play film"}</button>`
+          : external(videoUrl(first),"Watch video","link"),
+        game.position,
+      )
     : `<figure class="feature"><div class="photo">${image(game.image,game.position,true)}</div></figure>`;
   const install = game.status === "In Omni Player" ? link(omni,"Get Omni Player","lime") : "";
   const alternativeInstall = game.standalone ? link(game.standalone,game.standaloneLabel)
@@ -397,6 +413,16 @@ const channels = [
   ["franken","Frankenphone","Experiment · BREW","franken-art","xKuoBfHXNCY","Frankenphone"],
   ["blue","re:Blue","Private tech demo","blue","TnFL-oFwJQY","re:Blue on Android"]
 ].map(([game,short,caption,poster,id,title])=>({game,short,caption,poster,id,title}));
+channels.unshift({
+  game: releaseTrailer.game,
+  short: "Coded trailer",
+  caption: "Omni Player 0.6.2 · Release trailer",
+  poster: releaseTrailer.image,
+  id: releaseTrailer.id,
+  title: releaseTrailer.title,
+  movie: "kh-release-wide",
+  youtube: videoUrl(releaseTrailer),
+});
 const tuneById = new Map(channels.map(c=>[c.id,c]));
 const theater = document.querySelector("#cinema");
 let selectedChannel = 0;
@@ -408,7 +434,7 @@ function getMovie(slug){return "assets/wakka-tv/"+slug+".mp4";}
 function newPlayer(c) {
   const v=document.createElement("video");
   v.controls=true; v.playsInline=true; v.preload="metadata";
-  v.setAttribute("aria-label",c.title); v.poster=images[c.poster]; v.src=getMovie(c.game);
+  v.setAttribute("aria-label",c.title); v.poster=images[c.poster]; v.src=getMovie(c.movie || c.game);
   return v;
 }
 function disposePlayer() {
@@ -429,6 +455,9 @@ function openCinema(c, fromTV=false) {
   document.querySelector("#film-name").textContent=c.title;
   document.querySelector("#film-status").textContent=games[c.game].platform+" · "+games[c.game].status;
   document.querySelector("#cinema-game").href=gameUrl(c.game);
+  const youtubeLink=document.querySelector("#cinema-youtube");
+  youtubeLink.hidden=!c.youtube;
+  if(c.youtube) youtubeLink.href=c.youtube;
   document.querySelector("#cinema-screen").replaceChildren(screenPlayer);
   theater.showModal();
   if(resume) begin(screenPlayer);
