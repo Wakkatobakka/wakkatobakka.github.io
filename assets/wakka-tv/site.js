@@ -144,12 +144,12 @@ function renderHome() {
           <circle cx="80" cy="80" r="65" fill="none" stroke="#263e57" stroke-width="13"></circle>
           <g transform="rotate(-90 80 80)"></g>
         </svg>
-        <div class="playthrough-preview-total"><strong data-overview-count="total"></strong><span>Game editions</span></div>
+        <div class="playthrough-preview-total"><strong data-overview-count="total"></strong><span>Tracked editions</span></div>
       </div>
       <dl class="playthrough-preview-stats">
-        <div style="--status-color:#43dce5"><dt>Underway</dt><dd data-overview-count="active"></dd></div>
-        <div style="--status-color:#78d6a4"><dt>Story finished+</dt><dd data-overview-count="finished"></dd></div>
-        <div style="--status-color:#8297ae"><dt>Unrecorded</dt><dd data-overview-count="unrecorded"></dd></div>
+        <div data-progress-stage="active"><dt>Underway</dt><dd data-overview-count="active"></dd></div>
+        <div data-progress-stage="finished"><dt>Story finished+</dt><dd data-overview-count="finished"></dd></div>
+        <div data-progress-stage="unrecorded"><dt>Unrecorded</dt><dd data-overview-count="unrecorded"></dd></div>
       </dl>
     </div>
     <p class="playthrough-preview-status" role="status" data-overview-status>See the playthrough log for published totals.</p>
@@ -165,11 +165,12 @@ function renderHome() {
     </section>
     <section class="section" aria-labelledby="get-playing">
       <div class="section-head"><h2 id="get-playing">Get playing</h2></div>
+      <p class="download-guide"><a href="#games">Find your game</a> first. For public releases, its page points you to the right app and the original files you’ll need.</p>
       <div class="mini-grid">
-        <article class="mini"><h3>Omni Player</h3><p>One Android app for games from flip phones, N-Gage, Zeebo, Zune HD, and early iPhone.</p>${link(omni,"Get Omni Player","lime")}</article>
-        <article class="mini"><h3>Apple Bridge</h3><p>Original iPhone games on Android, including DOOM II RPG and Phoenix Wright: Ace Attorney.</p>${link(apple,"Get Apple Bridge")}</article>
+        <article class="mini"><h3>Omni Player</h3><p>Play supported flip-phone, N-Gage, Zeebo, Zune HD, and select iPhone games in one Android app.</p>${link(omni,"Get Omni Player","lime")}</article>
+        <article class="mini"><h3>Apple Bridge</h3><p>The dedicated Android player for original iPhone games, including DOOM II RPG and Phoenix Wright: Ace Attorney.</p>${link(apple,"Get Apple Bridge")}</article>
       </div>
-      <p class="count" style="margin-top:14px">Both players use your original game files. <a class="btn link" href="./playthroughs/?collection=ios">My iPhone checkpoints</a></p>
+      <p class="count" style="margin-top:14px"><a class="btn link" href="./playthroughs/?collection=ios">My iPhone checkpoints</a></p>
     </section>${projectsMarkup()}`;
   setupTV();
   mountTracker();
@@ -190,6 +191,9 @@ function mountTracker(){
   const status=root.querySelector('[data-overview-status]');
   function draw(summary) {
     window.GameLogOverview.render(root,summary);
+    for (const row of figures.querySelectorAll('[data-progress-stage]')) {
+      row.hidden = summary[row.dataset.progressStage] === 0;
+    }
     figures.hidden=false;
   }
   draw(lastPublished.summary);
@@ -236,7 +240,7 @@ function publicGamePage(row){
   main.append(rosterActions(row));
 }
 function fullGameFinder(){
-  main.innerHTML=`<section class="page-head"><h1 id="page-title">Find a game</h1><p>Browse Omni’s supported games and the projects featured on Wakka TV.</p></section>
+  main.innerHTML=`<section class="page-head"><h1 id="page-title">Find a game</h1><p>Browse supported games, standalone bridges, and projects featured on Wakka TV.</p></section>
     <div class="search-row"><label>Search games<input id="game-search" type="search" placeholder="Search by title, edition, or filename"></label><label>Platform<select id="platform"></select></label></div>
     <p class="count" role="status" id="game-count"></p><ul class="results" id="game-results"></ul><div class="catalog-note">${link(guide,'Full Omni game guide')}</div>`;
   const search=main.querySelector('#game-search'),platform=main.querySelector('#platform'),list=main.querySelector('#game-results'),count=main.querySelector('#game-count');
@@ -255,9 +259,15 @@ function fullGameFinder(){
     const hits=rows.filter(g=>(!platform.value||g.platforms.includes(platform.value))&&[g.title,g.extra,...g.platforms].join(' ').toLowerCase().includes(q)).sort((a,b)=>a.title.localeCompare(b.title));
     list.replaceChildren(...hits.map(g=>{
       const li=el('li'),a=el('a',null,'result'),label=el('span');a.href=g.url;label.append(el('strong',g.title),el('span',g.platforms.join(' / '),'meta'));
-      a.append(label,el('span',g.status,'tag'+(/test|development|Prototype/.test(g.status)?' test':'')));li.append(a);return li;
+      a.append(label);
+      if (g.status !== 'In Omni Player') {
+        const badge = g.status === 'Public bridge' ? 'Standalone' : g.status;
+        const tone = /test|development|Prototype/.test(g.status) ? 'tag test' : 'tag';
+        a.append(el('span', badge, tone));
+      }
+      li.append(a);return li;
     }));
-    count.textContent=hits.length?hits.length+(hits.length===1?' game':' games'):'No matches. Try another title or platform.';
+    count.textContent=hits.length?hits.length+(hits.length===1?' catalog entry':' catalog entries'):'No matches. Try another title or platform.';
   }
   updateOptions();refresh();
   search.oninput=refresh;platform.onchange=refresh;
@@ -426,7 +436,7 @@ function setupTV() {
 function projectsMarkup() {
   const bridgeIds=["dirge","deadshot","snow","rush"];
   return `<section class="section" aria-labelledby="bridges"><div class="section-head"><h2 id="bridges" tabindex="-1">Standalone bridges</h2></div>
-    <p class="project-note">One game per Android app. Bring your original game files and import them on your phone.</p>
+    <p class="project-note">Install a single game as its own Android app. Bring your original game files and import them on your phone.</p>
     <div class="bridge-row">${bridgeIds.map(slug=>{const g=games[slug];return `<article class="bridge-tile"><p class="meta">${g.platform}</p><h3><a href="${gameUrl(slug)}">${g.title}</a></h3>${link(g.install,"Download & setup")}</article>`}).join("")}</div>
   </section>
   <section class="section related-projects">
@@ -437,9 +447,9 @@ function projectsMarkup() {
 }
 function showGuide() {
   const types=["All videos","Trailers","Recovery updates","Experiments","Gameplay","Player updates"];
-  main.innerHTML=`<section class="page-head"><h1 id="page-title">Watch</h1><p>Trailers, gameplay, and the attempts that got weird along the way.</p></section>
+  main.innerHTML=`<section class="page-head watch-heading"><h1 id="page-title">Watch</h1><p>Trailers, gameplay, and the attempts that got weird along the way.</p></section>
   <div class="watch-search"><label class="sr" for="watch-query">Search videos and games</label><input type="search" id="watch-query" placeholder="Search videos and games"></div>
-  <div class="filters" aria-label="Filter by video type">${types.map((t,i)=>`<button type="button" class="btn" aria-pressed="${i===0}">${t}</button>`).join("")}</div>
+  <div class="filters" role="group" aria-label="Filter by video type">${types.map((t,i)=>`<button type="button" class="btn" aria-pressed="${i===0}">${t}</button>`).join("")}</div>
   <p class="count" id="watch-count" role="status"></p><div class="grid watch-grid" id="guide-cards"></div>
   <div class="catalog-note">${external(channel,"All uploads on YouTube")}</div>`;
   let type=types[0];
