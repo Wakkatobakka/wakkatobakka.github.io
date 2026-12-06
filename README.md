@@ -1,6 +1,6 @@
 # wakkatobakka.github.io
 
-![Wakka’s workshop](https://wakkatobakka.github.io/wakkatobakka-banner.png)
+![What if the era never ended? Kingdom Hearts coded running on Android.](./Wakkatobakka_Hero_Banner.webp)
 
 # Wakka’s Workshop
 
