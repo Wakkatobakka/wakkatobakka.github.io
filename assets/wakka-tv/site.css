@@ -287,3 +287,130 @@ dialog.cinema{background:var(--panel);color:var(--ink);padding:0;border:1px soli
 .roster-info h2{font-size:2.2rem}.roster-info dl{display:grid;grid-template-columns:minmax(100px,145px) 1fr;gap:12px 18px;max-width:85ch;margin-block:22px}.roster-info dt{color:var(--sub)}.roster-info dd{margin:0;overflow-wrap:anywhere}.roster-info a:not(.btn){color:var(--lime);text-decoration:underline}.ddr-track-packs{margin-block:15px}
 @media(max-width:550px){.roster-info dl{display:block}.roster-info dd{margin-bottom:14px}}
 
+
+.atlus-feature,
+.atlus-home-link {
+  --atlus-accent: #ff808d;
+  --atlus-edge: #875562;
+  --atlus-text: #fff1f2;
+  --atlus-muted: #e0c3d1;
+}
+
+.atlus-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 58px);
+  margin-bottom: 26px;
+  padding: clamp(20px, 3.2vw, 42px);
+  border: 1px solid var(--atlus-edge);
+  border-top: 3px solid var(--atlus-accent);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 4px, #ca7ea309 4px 5px),
+    radial-gradient(ellipse at 96% 0%, #502b57 0%, transparent 58%),
+    linear-gradient(120deg, #32141f, #1e151f 68%);
+  color: var(--atlus-text);
+}
+.atlus-feature h2 {
+  font-size: clamp(2.75rem, 5.3vw, 4.55rem);
+  line-height: .94;
+  text-wrap: wrap;
+}
+.atlus-feature h2 span {
+  display: block;
+  color: var(--atlus-accent);
+}
+.atlus-feature p {
+  max-width: 47ch;
+  margin-top: 16px;
+  color: var(--atlus-muted);
+}
+.atlus-feature .atlus-open,
+.atlus-home-link .btn {
+  border-color: var(--atlus-edge);
+  color: var(--atlus-text);
+}
+.atlus-feature .atlus-open {
+  margin-top: 18px;
+  border-color: var(--atlus-accent);
+  background: var(--atlus-accent);
+  color: #210d17;
+}
+.atlus-feature .atlus-open:hover {
+  background: #ffadb6;
+}
+.atlus-feature a:focus-visible,
+.atlus-home-link a:focus-visible {
+  outline-color: #ffadb6;
+}
+.atlus-entry-panel {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--atlus-edge);
+  border-radius: 9px;
+  background: linear-gradient(146deg, #160e1b, #230f1d);
+  box-shadow: inset 0 0 16px #0c070db3, 0 7px 16px #12091355;
+}
+.atlus-entry-panel h3 {
+  margin: 0 6px 9px;
+  color: var(--atlus-accent);
+  font: 500 .8rem/1.35 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.atlus-entry-panel ul {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.atlus-entry-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #613648;
+  border-inline-start: 3px solid #b7657c;
+  border-radius: 2px;
+  background: #311925;
+  color: var(--atlus-text);
+  font-size: .94rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.atlus-entry-panel a:hover,
+.atlus-home-link .btn:hover {
+  background: #512534;
+  border-color: var(--atlus-accent);
+}
+.atlus-home-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-top: 15px;
+  padding: 13px 16px;
+  border: 1px solid #583649;
+  border-inline-start: 3px solid var(--atlus-accent);
+  background: #241820;
+  color: var(--atlus-text);
+}
+.atlus-home-link strong,
+.atlus-home-link span {
+  display: block;
+}
+.atlus-home-link span {
+  color: var(--atlus-muted);
+  font-size: .9rem;
+}
+@media (max-width: 720px) {
+  .atlus-feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .atlus-feature h2 {
+    font-size: clamp(2.45rem, 9.7vw, 4rem);
+  }
+}

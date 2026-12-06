@@ -3,6 +3,7 @@ const images = window.WakkaAssets.images;
 const site = "./";
 const github = "https://github.com/Wakkatobakka/";
 const histories = site + "bridges-before-you-played-them/";
+const atlusArchive = site + "atlus-flip-phone-archive/";
 const omni = github + "Omni-Player/releases";
 const apple = github + "Apple-Bridge/releases";
 const guide = github + "Omni-Player/blob/main/GAME_GUIDE.md";
@@ -32,8 +33,8 @@ const games = {
   rush: {title:"Mega Man: Rush Marine", platform:"BREW", status:"Public bridge", image:"rush", install:github+"Rush-Marine-Bridge", label:"Get Rush Marine Bridge", intro:"Mega Man’s underwater BREW game on Android."},
   re4: {title:"Resident Evil 4", platform:"Zeebo", status:"In Omni Player", image:"re4", install:omni, label:"Get Omni Player", history:histories+"stories/re4-zeebo/", intro:"The Zeebo edition led to one of my favorite bugs. Leon’s gun and knife showed up. Leon took his time."},
   blue: {title:"Blue Dragon", platform:"Xbox 360", status:"Prototype", image:"blue", intro:"An early re:Blue Android test. The project stalled when the files got too big to move around reliably."},
-  aigis: {title:"Persona 3 Aigis: The First Mission", platform:"Windows", status:"Private test", image:"aigis", intro:"A private Android test of G-MODE’s PC release of the feature-phone game."},
-  dds: {title:"Digital Devil Saga: A’s TEST Server", platform:"Windows", status:"Private test", image:"dds", intro:"A private Android test of G-MODE’s PC release of the feature-phone game."},
+  aigis: {title:"Persona 3 Aigis: The First Mission", platform:"Windows", status:"Private test", image:"aigis", atlusRecord:"persona-3-aigis", intro:"A private Android test of G-MODE’s PC release of the feature-phone game."},
+  dds: {title:"Digital Devil Saga: A’s TEST Server", platform:"Windows", status:"Private test", image:"dds", atlusRecord:"dds-as-test-server", intro:"A private Android test of G-MODE’s PC release of the feature-phone game."},
   bioshock: {title:"BioShock 3D", platform:"BREW", status:"In Omni Player", image:"bioshock", install:omni, label:"Get Omni Player", intro:"Getting the keypad-phone BioShock running got my phone hot enough to break out a baby thermometer."},
   mgs: {title:"Metal Gear Solid Mobile", platform:"BREW", status:"In Omni Player", image:"mgs", install:omni, label:"Get Omni Player", intro:"Snake’s BREW outing on Android."},
   silent: {title:"Silent Hill: The Escape", platform:"iPhone", status:"In Apple Bridge", image:"silent", install:apple, label:"Get Apple Bridge", intro:"The original iPhone Silent Hill running on Android."},
@@ -162,6 +163,10 @@ function renderHome() {
         ${homeCard("kh","Kingdom Hearts coded","In development · DoJa","From the first reveal to yelling at boxes in Wonderland.")}
         ${homeCard("franken","Frankenphone","Experiment · BREW","Flip-phone Resident Evil runs on Android. So I gave AI a turn.")}
       </div>
+      <aside class="atlus-home-link" aria-label="Atlus Flip-Phone Archive">
+        <p><strong>Atlus Flip-Phone Archive</strong><span>Persona, MegaTen, and the games Atlus made for Japanese phones.</span></p>
+        ${link(atlusArchive, "Explore the archive")}
+      </aside>
     </section>
     <section class="section" aria-labelledby="get-playing">
       <div class="section-head"><h2 id="get-playing">Get playing</h2></div>
@@ -289,6 +294,9 @@ function renderGame(slug) {
     ? feature(first,tuneById.has(first.id) ? "Wakka TV" : first.type === "Trailers" ? "Watch the trailer" : "On YouTube",tuneById.has(first.id) ? `<button type="button" class="btn link" data-film="${first.id}">Play film</button>` : external(videoUrl(first),"Watch video","link"),game.position)
     : `<figure class="feature"><div class="photo">${image(game.image,game.position,true)}</div></figure>`;
   const install = game.install ? link(game.install,game.label,"lime") : "";
+  const archiveEntry = game.atlusRecord ? link(atlusArchive + "#game/" + game.atlusRecord, "Read the original phone-game record") : "";
+  const historyAction = game.history && !game.story ? link(game.history,"Read the bridge history") : "";
+  const gameActions = install + archiveEntry + historyAction;
   const story = game.story ? `<article>
       <h2>${game.storyTitle}</h2><p>${game.story}</p>
       ${game.history ? link(game.history,"Read the bridge history","link") : ""}
@@ -303,7 +311,7 @@ function renderGame(slug) {
           <h1 id="page-title">${game.title}</h1>
           ${tag(game.status)}
           <p class="lede">${game.intro}</p>
-          ${install || game.history && !game.story ? `<div class="actions">${install}${game.history && !game.story ? link(game.history,"Read the bridge history") : ""}</div>` : ""}
+          ${gameActions ? `<div class="actions">${gameActions}</div>` : ""}
         </div>
         ${visual}
       </div>
@@ -322,6 +330,21 @@ function renderGame(slug) {
 function renderArchives() {
   main.innerHTML = `
     <section class="page-head"><h1 id="page-title">Archives</h1><p>Browse original platform catalogs and the stories behind the Android bridges.</p></section>
+    <article class="atlus-feature" aria-labelledby="atlus-feature-title">
+      <div>
+        <h2 id="atlus-feature-title"><span>Atlus</span> Flip-Phone Archive</h2>
+        <p>Follow Persona, MegaTen, and Etrian Odyssey through Japan’s flip-phone era. See what came out, what survives, and what you can still play today.</p>
+        <a class="btn atlus-open" href="${atlusArchive}">Explore the archive</a>
+      </div>
+      <nav class="atlus-entry-panel" aria-labelledby="atlus-entry-title">
+        <h3 id="atlus-entry-title">Start here</h3>
+        <ul>
+          <li><a href="${atlusArchive}#game/persona-2-lost-memories">Persona 2: Lost Memories</a></li>
+          <li><a href="${atlusArchive}#game/smt-if-hazama-chapter">Shin Megami Tensei if…: Hazama Chapter</a></li>
+          <li><a href="${atlusArchive}#g-mode">Official G-MODE rereleases</a></li>
+        </ul>
+      </nav>
+    </article>
     <div class="grid archive-grid">
       ${archiveLinks.map(([title,desc,path]) => `<article class="mini"><h3>${title}</h3><p>${desc}</p>${link(site+path,"Browse "+title)}</article>`).join("")}
     </div>
