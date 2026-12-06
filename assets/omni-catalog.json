@@ -1,5 +1,5 @@
 {
-  "version": "0.6.1",
+  "version": "0.6.2",
   "games": [
     {
       "id": "age-of-empires-ii-mobile",
@@ -270,6 +270,20 @@
       "source": "[Download original IPA](https://archive.org/download/ios_3_ipa/Dead_Space_v1.0.3_os30.ipa) · [View source page](https://archive.org/details/ios_3_ipa)",
       "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
       "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#dead-space"
+    },
+    {
+      "id": "devil-may-cry-dante-x-vergil",
+      "title": "Devil May Cry: Dante × Vergil",
+      "platforms": [
+        "BREW"
+      ],
+      "edition": "English · 240 × 400",
+      "files": "`Devil May Cry - Dante x Vergil.zip` (matching copy: `Dante_x_Vergil_BREW.zip`)",
+      "source": "Matching inner ZIP from `DMC - Java ME and BREW Games.7z`",
+      "sourceStatus": "The verified reference ZIP is 1,655,953 bytes and contains `271041/dmc_mas.mod` and `12875/imicro3d.mod`. A public download link for this exact BREW edition is unverified.",
+      "instructions": "If you have the outer 7z collection, extract the named inner ZIP. In Omni 0.6.2 or later, tap Load Game and select the inner ZIP intact. Use the BREW edition for this entry. To hear both music and sound effects, choose Music + Effects from the gameplay menu.",
+      "credits": "Original game by Capcom. Android bridge by Wakkatobakka.",
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-devil-may-cry-dante-x-vergil"
     },
     {
       "id": "deadshot",
@@ -547,6 +561,20 @@
       "source": "[Download original IPA](https://archive.org/download/ios-ipa-collection/Infinity%20Blade%20II%209059.4.ipa) · [View source page](https://archive.org/details/ios-ipa-collection)",
       "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
       "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#infinity-blade-ii"
+    },
+    {
+      "id": "kingdom-hearts-coded",
+      "title": "Kingdom Hearts coded",
+      "platforms": [
+        "DoCoMo STAR"
+      ],
+      "edition": "Original Japanese release · recovered STAR game and SD data",
+      "files": "STAR game ZIP (with `Kingdom_Hearts_Coded.jam`, `Kingdom_Hearts_Coded.jar`, and `Kingdom_Hearts_Coded.sp`) and recovered `Kingdom_Hearts_Coded_sdcarddata.zip`",
+      "source": "[Keitai World Launcher](https://keitaiarchive.org/downloads.html)",
+      "sourceStatus": "Search the launcher for Kingdom Hearts Coded. Choose the full game and its recovered SD data. Side Episode and Kingdom Hearts V CAST have their own files.",
+      "instructions": "In Omni 0.6.2 or later, tap Load Game and select the STAR game ZIP and SD-data ZIP together. Omni also accepts the matching originals combined in one ZIP. Keep the game and recovered SD contents together. The first import prepares the STAR program and audio.",
+      "credits": "Original game by Square Enix. [Yuvi and the Keitai recovery team](https://medium.com/@yuviapp/the-big-one-saving-kingdom-hearts-coded-from-keitai-jail-2ff715e4ea18) recovered the phone release. Desktop STAR support by the [openDoJa contributors](https://github.com/GrenderG/openDoJa). Omni’s English overlay is an independent, heavily AI-assisted effort. Aid1043 translated the demo and has worked on a separate translation of the original.",
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-kingdom-hearts-coded"
     },
     {
       "id": "kingdom-hearts-v-cast",

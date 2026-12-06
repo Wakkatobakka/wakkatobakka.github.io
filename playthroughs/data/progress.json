@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "title": "Wakka’s Playthroughs",
-  "updatedAt": "2026-12-05T18:47:36.155Z",
-  "catalogueAsOf": "2026-11-28T19:42:58.261Z",
+  "updatedAt": "2026-12-06T18:28:00Z",
+  "catalogueAsOf": "2026-12-06T18:28:00Z",
   "games": [
     {
       "id": "classic-age-of-empires-ii-mobile",
@@ -294,6 +294,21 @@
       "updatedAt": null
     },
     {
+      "id": "classic-devil-may-cry-dante-x-vergil",
+      "title": "Devil May Cry: Dante × Vergil",
+      "platform": "BREW",
+      "edition": "English · 240 × 400",
+      "players": [
+        "omni"
+      ],
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-devil-may-cry-dante-x-vergil",
+      "art": "https://wakkatobakka.github.io/assets/wakka-tv/guide--U2AGsdV8rQ.webp",
+      "status": "in-progress",
+      "checkpoint": "Played the early missions through the first rounds of combat and sound testing. Full later-mission run still ahead.",
+      "lastPlayed": null,
+      "updatedAt": "2026-12-06T18:28:00Z"
+    },
+    {
       "id": "classic-deadshot",
       "title": "DeadShot",
       "platform": "DoJa",
@@ -568,6 +583,21 @@
       "checkpoint": "touchHLE compatibility crash at first like boss dude",
       "lastPlayed": "2026-11-21",
       "updatedAt": "2026-11-23T04:55:40.806Z"
+    },
+    {
+      "id": "classic-kingdom-hearts-coded",
+      "title": "Kingdom Hearts coded",
+      "platform": "DoCoMo STAR",
+      "edition": "Original Japanese release · recovered STAR game and SD data",
+      "players": [
+        "omni"
+      ],
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-kingdom-hearts-coded",
+      "art": "https://wakkatobakka.github.io/assets/wakka-tv/kh.webp",
+      "status": "in-progress",
+      "checkpoint": "Got past the wallpaper reward in Wonderland and saved at the next point.",
+      "lastPlayed": null,
+      "updatedAt": "2026-12-06T18:28:00Z"
     },
     {
       "id": "classic-kingdom-hearts-v-cast",
