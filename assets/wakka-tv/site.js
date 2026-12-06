@@ -253,10 +253,11 @@ function publicGamePage(row){
   }
   main.append(rosterActions(row));
 }
-function additionalAppBadge(game) {
-  if (game?.standalone) return 'Standalone app available';
-  if (game?.appleBridge) return 'Also in Apple Bridge';
-  return '';
+const standaloneBadge = game => game?.standalone ? 'Standalone app available' : '';
+function catalogBadge(game) {
+  if (!game) return '';
+  if (game.status !== 'In Omni Player') return game.status;
+  return standaloneBadge(game) || 'Featured game page';
 }
 
 function fullGameFinder(){
@@ -264,7 +265,7 @@ function fullGameFinder(){
     <div class="search-row"><label>Search games<input id="game-search" type="search" placeholder="Search by title, edition, or filename"></label><label>Platform<select id="platform"></select></label></div>
     <div class="game-availability">
       <label><input type="checkbox" id="public-releases"> Public releases only</label>
-      <p class="count">All public releases here are in Omni Player, including iPhone games. App badges show other ways to play.</p>
+      <p class="count">All public releases here are in Omni Player. The iPhone lineup is shared with Apple Bridge.</p>
     </div>
     <p class="count" role="status" id="game-count"></p><ul class="results" id="game-results"></ul><div class="catalog-note">${link(guide,'Full Omni game guide')}</div>`;
   const search=main.querySelector('#game-search'),platform=main.querySelector('#platform'),list=main.querySelector('#game-results'),count=main.querySelector('#game-count');
@@ -277,9 +278,9 @@ function fullGameFinder(){
   function refresh(){
     const present=new Set(publicRoster.map(g=>catalogPages[g.id]).filter(Boolean));
     const rows=publicRoster.map(row=>{
-      const g=games[catalogPages[row.id]];return {title:g?.title||row.title,platforms:row.platforms,status:g?.status||'In Omni Player',extraApp:additionalAppBadge(g),url:'#game-'+row.id,extra:[row.title,row.files,row.edition].join(' ')};
+      const g=games[catalogPages[row.id]];return {title:g?.title||row.title,platforms:row.platforms,status:g?.status||'In Omni Player',badge:catalogBadge(g),url:'#game-'+row.id,extra:[row.title,row.files,row.edition].join(' ')};
     });
-    for(const [slug,g] of gameEntries)if(!present.has(slug))rows.push({title:g.title,platforms:[g.platform],status:g.status,extraApp:additionalAppBadge(g),url:gameUrl(slug),extra:''});
+    for(const [slug,g] of gameEntries)if(!present.has(slug))rows.push({title:g.title,platforms:[g.platform],status:g.status,badge:catalogBadge(g),url:gameUrl(slug),extra:''});
     const q=search.value.trim().toLowerCase();
     const hits=rows.filter(g=>{
       const matchesAvailability=!publicOnly.checked||g.status==='In Omni Player';
@@ -290,10 +291,9 @@ function fullGameFinder(){
     list.replaceChildren(...hits.map(g=>{
       const li=el('li'),a=el('a',null,'result'),label=el('span');a.href=g.url;label.append(el('strong',g.title),el('span',g.platforms.join(' / '),'meta'));
       a.append(label);
-      const badge = g.status === 'In Omni Player' ? g.extraApp : g.status;
-      if (badge) {
+      if (g.badge) {
         const tone = /test|development|Prototype/.test(g.status) ? 'tag test' : 'tag';
-        a.append(el('span', badge, tone));
+        a.append(el('span', g.badge, tone));
       }
       li.append(a);return li;
     }));
@@ -321,7 +321,7 @@ function renderGame(slug) {
   const install = game.status === "In Omni Player" ? link(omni,"Get Omni Player","lime") : "";
   const alternativeInstall = game.standalone ? link(game.standalone,game.standaloneLabel)
     : game.appleBridge ? link(apple,"Get Apple Bridge") : "";
-  const additionalApp = additionalAppBadge(game);
+  const standaloneStatus = standaloneBadge(game);
   const archiveEntry = game.atlusRecord ? link(atlusArchive + "#game/" + game.atlusRecord, "Read the original phone-game record") : "";
   const historyAction = game.history && !game.story ? link(game.history,"Read the bridge history") : "";
   const gameActions = install + alternativeInstall + archiveEntry + historyAction;
@@ -338,7 +338,7 @@ function renderGame(slug) {
         <div><p class="eyebrow">${game.platform}</p>
           <h1 id="page-title">${game.title}</h1>
           ${tag(game.status)}
-          ${additionalApp ? tag(additionalApp) : ""}
+          ${standaloneStatus ? tag(standaloneStatus) : ""}
           <p class="lede">${game.intro}</p>
           ${gameActions ? `<div class="actions">${gameActions}</div>` : ""}
         </div>
