@@ -10,12 +10,12 @@ const guide = github + "Omni-Player/blob/main/GAME_GUIDE.md";
 const channel = "https://www.youtube.com/@MegaCollegedropout";
 
 const games = {
-  dirge: {title:"Dirge of Cerberus: Lost Episode", platform:"DoJa", status:"Public bridge", image:"dirge", position:"center 47%", install:github+"Dirge-Bridge/releases/tag/v0.3.8", label:"Get Dirge Bridge", history:histories+"stories/dirge/index.html",
+  dirge: {title:"Dirge of Cerberus: Lost Episode", platform:"DoJa", status:"In Omni Player", image:"dirge", position:"center 47%", standalone:github+"Dirge-Bridge/releases/tag/v0.3.8", standaloneLabel:"Get Dirge Bridge", history:histories+"stories/dirge/index.html",
     intro:"The flip-phone Final Fantasy VII game that started Omni Player.",
     storyTitle:"The first bridge",
     story:"This started with getting Vincent onto my phone. The work on sound, aim and controls eventually made its way into Omni Player. The standalone bridge now imports the complete English game ZIP on Android.",
     credits:"English patch and preservation work by TurquoiseHammer, Yuvi, Odysseus, Shinra Archaeology, and the Keitai preservation community."},
-  snow: {title:"Final Fantasy VII Snowboarding", platform:"DoJa", status:"Public bridge", image:"snow", position:"center 64%", install:github+"FFVII-Snowboarding-Bridge", label:"Get Snowboarding Bridge", history:histories+"stories/ffvii-snowboarding/",
+  snow: {title:"Final Fantasy VII Snowboarding", platform:"DoJa", status:"In Omni Player", image:"snow", position:"center 64%", standalone:github+"FFVII-Snowboarding-Bridge", standaloneLabel:"Get Snowboarding Bridge", history:histories+"stories/ffvii-snowboarding/",
     intro:"Cloud’s flip-phone downhill run, back on Android.",
     storyTitle:"Cloud was upside down",
     story:"The first time the rider showed up, I was looking out from inside Cloud’s chest. Once Cloud fit on the screen, he and the entire course were upside down. The bridge history follows the fixes and how the original keypad changed the way the game felt to play."},
@@ -24,21 +24,21 @@ const games = {
     storyTitle:"From the reveal to Wonderland",
     story:"The first video shows the game running on Android. The follow-up picks up in Wonderland, where the boxes got the better of me. The Android bridge and English text are still works in progress.",
     credits:"Original DoCoMo game recovery by Yuvi. The bridge footage shows work-in-progress English translation."},
-  franken: {title:"Resident Evil: Genesis", platform:"BREW", status:"In Omni Player", image:"franken", position:"center 24%", install:omni, label:"Get Omni Player", history:histories+"stories/resident-evil-genesis/index.html",
+  franken: {title:"Resident Evil: Genesis", platform:"BREW", status:"In Omni Player", image:"franken", position:"center 24%", history:histories+"stories/resident-evil-genesis/index.html",
     intro:"I got flip-phone Resident Evil running. Then I let AI play it.",
     storyTitle:"The Frankenphone experiment",
     story:"Genesis was already running on Android when I tried giving AI a turn. The video follows that experiment. The game itself is in Omni Player, and the bridge history goes back to the early work getting Jill through the mansion."},
-  crash: {title:"Chokkan Crash Bandicoot", platform:"DoJa", status:"In Omni Player", image:"crash", install:omni, label:"Get Omni Player", intro:"A tilt-controlled Crash Bandicoot game made for Japanese flip phones."},
-  deadshot: {title:"Devil May Cry: DeadShot", platform:"DoJa", status:"Public bridge", image:"deadshot", install:github+"DeadShot-Bridge", label:"Get DeadShot Bridge", intro:"Dante’s flip-phone outing, with a standalone Android bridge."},
-  rush: {title:"Mega Man: Rush Marine", platform:"BREW", status:"Public bridge", image:"rush", install:github+"Rush-Marine-Bridge", label:"Get Rush Marine Bridge", intro:"Mega Man’s underwater BREW game on Android."},
-  re4: {title:"Resident Evil 4", platform:"Zeebo", status:"In Omni Player", image:"re4", install:omni, label:"Get Omni Player", history:histories+"stories/re4-zeebo/", intro:"The Zeebo edition led to one of my favorite bugs. Leon’s gun and knife showed up. Leon took his time."},
+  crash: {title:"Chokkan Crash Bandicoot", platform:"DoJa", status:"In Omni Player", image:"crash", intro:"A tilt-controlled Crash Bandicoot game made for Japanese flip phones."},
+  deadshot: {title:"Devil May Cry: DeadShot", platform:"DoJa", status:"In Omni Player", image:"deadshot", standalone:github+"DeadShot-Bridge", standaloneLabel:"Get DeadShot Bridge", intro:"Dante’s flip-phone outing, with a standalone Android bridge."},
+  rush: {title:"Mega Man: Rush Marine", platform:"BREW", status:"In Omni Player", image:"rush", standalone:github+"Rush-Marine-Bridge", standaloneLabel:"Get Rush Marine Bridge", intro:"Mega Man’s underwater BREW game on Android."},
+  re4: {title:"Resident Evil 4", platform:"Zeebo", status:"In Omni Player", image:"re4", history:histories+"stories/re4-zeebo/", intro:"The Zeebo edition led to one of my favorite bugs. Leon’s gun and knife showed up. Leon took his time."},
   blue: {title:"Blue Dragon", platform:"Xbox 360", status:"Prototype", image:"blue", intro:"An early re:Blue Android test. The project stalled when the files got too big to move around reliably."},
   aigis: {title:"Persona 3 Aigis: The First Mission", platform:"Windows", status:"Private test", image:"aigis", atlusRecord:"persona-3-aigis", intro:"A private Android test of G-MODE’s PC release of the feature-phone game."},
   dds: {title:"Digital Devil Saga: A’s TEST Server", platform:"Windows", status:"Private test", image:"dds", atlusRecord:"dds-as-test-server", intro:"A private Android test of G-MODE’s PC release of the feature-phone game."},
-  bioshock: {title:"BioShock 3D", platform:"BREW", status:"In Omni Player", image:"bioshock", install:omni, label:"Get Omni Player", intro:"Getting the keypad-phone BioShock running got my phone hot enough to break out a baby thermometer."},
-  mgs: {title:"Metal Gear Solid Mobile", platform:"BREW", status:"In Omni Player", image:"mgs", install:omni, label:"Get Omni Player", intro:"Snake’s BREW outing on Android."},
-  silent: {title:"Silent Hill: The Escape", platform:"iPhone", status:"In Apple Bridge", image:"silent", install:apple, label:"Get Apple Bridge", intro:"The original iPhone Silent Hill running on Android."},
-  mass: {title:"Mass Effect Galaxy", platform:"iPhone", status:"In Apple Bridge", image:"mass", install:apple, label:"Get Apple Bridge", intro:"Jacob’s worst vacation, back on a phone."}
+  bioshock: {title:"BioShock 3D", platform:"BREW", status:"In Omni Player", image:"bioshock", intro:"Getting the keypad-phone BioShock running got my phone hot enough to break out a baby thermometer."},
+  mgs: {title:"Metal Gear Solid Mobile", platform:"BREW", status:"In Omni Player", image:"mgs", intro:"Snake’s BREW outing on Android."},
+  silent: {title:"Silent Hill: The Escape", platform:"iPhone", status:"In Omni Player", image:"silent", appleBridge:true, intro:"The original iPhone Silent Hill running on Android."},
+  mass: {title:"Mass Effect Galaxy", platform:"iPhone", status:"In Omni Player", image:"mass", appleBridge:true, intro:"Jacob’s worst vacation, back on a phone."}
 };
 
 const videos = [
@@ -63,7 +63,7 @@ const hybridData=window.WakkaAssets;
 videos.push(...hybridData.videos);
 for(const [, ,id,url] of hybridData.bridges) {
   const v=videos.find(v=>v.id===id);
-  if(v?.game)games[v.game].install=url;
+  if(v?.game)games[v.game].standalone=url;
 }
 const archiveLinks = [
   ["DoJa","Japanese i-appli games","doja-archive/"],
@@ -75,8 +75,10 @@ const archiveLinks = [
 ];
 
 const main = document.querySelector("#main");
-const link = (url, label, style = "") => `<a class="btn ${style}" href="${url}">${label}</a>`;
-const external = (url, label, style = "") => `<a class="btn ${style}" href="${url}" target="_blank" rel="noopener">${label}</a>`;
+const offsiteMark = '<span class="offsite-mark" aria-hidden="true">↗</span>';
+const isOffsite = url => /^https?:\/\//.test(url) && new URL(url).origin !== "https://wakkatobakka.github.io";
+const link = (url, label, style = "") => `<a class="btn ${style}" href="${url}">${label}${isOffsite(url) ? " " + offsiteMark : ""}</a>`;
+const external = (url, label, style = "") => `<a class="btn ${style}" href="${url}" target="_blank" rel="noopener">${label} ${offsiteMark}</a>`;
 const gameUrl = slug => `#game/${slug}`;
 const videoUrl = video => `https://www.youtube.com/${video.short ? "shorts/" : "watch?v="}${video.id}`;
 const gameEntries = Object.entries(games);
@@ -84,19 +86,21 @@ const image = (key, position = "center", eager = false) => `<img src="${images[k
 const tag = status => `<span class="tag ${status.includes("test") || status === "In development" ? "test" : status === "Prototype" ? "prototype" : ""}">${status}</span>`;
 const filmTrigger=(video,title=video.title)=>tuneById.has(video.id)
   ? `<button type="button" class="film-button" data-film="${video.id}">${title}</button>`
-  : `<a href="${videoUrl(video)}" target="_blank" rel="noopener">${title}</a>`;
+  : `<a href="${videoUrl(video)}" target="_blank" rel="noopener">${title} ${offsiteMark}</a>`;
 const videoLink=(video,position,eager=false)=>{
   const local=tuneById.has(video.id);
-  const body=image(video.image,position,eager)+'<span class="play" aria-hidden="true"><span class="play-icon"></span></span>';
+  const body=image(video.image,position,eager)
+    + '<span class="video-preview-fallback" aria-hidden="true" hidden>Preview unavailable</span>'
+    + '<span class="play" aria-hidden="true"><span class="play-icon"></span></span>';
   return local
     ? `<button type="button" class="photo film-button" data-film="${video.id}" aria-label="Play ${tuneById.get(video.id).title}">${body}</button>`
     : `<a class="photo" href="${videoUrl(video)}" aria-label="Watch ${video.title} on YouTube" target="_blank" rel="noopener">${body}</a>`;
 };
-const videoCard=video=>{
+const videoCard=(video,eager=false)=>{
   const g=games[video.game];
   const detail=g?`<a href="${gameUrl(video.game)}">${g.title}</a>`:`<p>${video.series}</p>`;
   const info=g?g.platform:video.status;
-  return `<article class="card">${videoLink(video,video.image===g?.image?g.position:"center")}
+  return `<article class="card">${videoLink(video,video.image===g?.image?g.position:"center",eager)}
   <div class="card-copy"><p class="meta">${video.type} · ${info}</p><h3>${filmTrigger(video)}</h3>${detail}</div></article>`;
 };
 const feature = (video, title, cta, position) => `
@@ -135,7 +139,7 @@ function renderHome() {
   <div class="playthrough-preview-copy">
     <h2 id="playthrough-preview-title">Wakka’s Playthroughs</h2>
     <p>My latest checkpoints across Omni Player and Apple Bridge.</p>
-    <a class="text-link" href="./playthroughs/">Read my checkpoints <span aria-hidden="true">↗</span></a>
+    <a class="text-link" href="./playthroughs/">Read my checkpoints</a>
   </div>
   <div class="playthrough-preview-meter">
     <h3>The Big Picture</h3>
@@ -159,7 +163,7 @@ function renderHome() {
     <section class="section" aria-labelledby="workbench">
       <div class="section-head"><h2 id="workbench">From the workbench</h2>${link("#watch","Browse videos")}</div>
       <div class="grid">
-        ${homeCard("snow","One more run","Public bridge · DoJa","Cloud’s flip-phone snowboarding game. Yes, that one.")}
+        ${homeCard("snow","One more run","Omni Player + standalone · DoJa","Cloud’s flip-phone snowboarding game. Yes, that one.")}
         ${homeCard("kh","Kingdom Hearts coded","In development · DoJa","From the first reveal to yelling at boxes in Wonderland.")}
         ${homeCard("franken","Frankenphone","Experiment · BREW","Flip-phone Resident Evil runs on Android. So I gave AI a turn.")}
       </div>
@@ -169,14 +173,13 @@ function renderHome() {
       </aside>
     </section>
     <section class="section" aria-labelledby="get-playing">
-      <div class="section-head"><h2 id="get-playing">Get playing</h2></div>
+      <div class="section-head"><h2 id="get-playing" tabindex="-1">Get playing</h2></div>
       <p class="download-guide"><a href="#games">Find your game</a> first. For public releases, its page points you to the right app and the original files you’ll need.</p>
       <div class="mini-grid">
-        <article class="mini"><h3>Omni Player</h3><p>Play supported flip-phone, N-Gage, Zeebo, Zune HD, and select iPhone games in one Android app.</p>${link(omni,"Get Omni Player","lime")}</article>
-        <article class="mini"><h3>Apple Bridge</h3><p>The dedicated Android player for original iPhone games, including DOOM II RPG and Phoenix Wright: Ace Attorney.</p>${link(apple,"Get Apple Bridge")}</article>
+        <article class="mini"><h3>Omni Player</h3><p>Play the full supported iPhone lineup alongside flip-phone, N-Gage, Zeebo, and Zune HD games.</p>${link(omni,"Get Omni Player","lime")}${link(site+"playthroughs/","My playthroughs","link")}</article>
+        <article class="mini"><h3>Apple Bridge</h3><p>Another way to play supported iPhone games, including DOOM II RPG and Phoenix Wright: Ace Attorney.</p>${link(apple,"Get Apple Bridge")}</article>
       </div>
-      <p class="count" style="margin-top:14px"><a class="btn link" href="./playthroughs/?collection=ios">My iPhone checkpoints</a></p>
-    </section>${projectsMarkup()}`;
+      </section>${projectsMarkup()}`;
   setupTV();
   mountTracker();
 }
@@ -211,7 +214,13 @@ function el(tagName,content,cls){
 }
 function safeLink(url,caption,cls){
   const anchor=el('a',caption,cls);
-  try{const u=new URL(url);if(u.protocol==='https:')anchor.href=u.href;}catch{}
+  try{
+    const u=new URL(url);
+    if(u.protocol==='https:'){
+      anchor.href=u.href;
+      if(isOffsite(u.href))anchor.insertAdjacentHTML('beforeend',' '+offsiteMark);
+    }
+  }catch{}
   return anchor;
 }
 function rosterActions(row){
@@ -244,11 +253,22 @@ function publicGamePage(row){
   }
   main.append(rosterActions(row));
 }
+function additionalAppBadge(game) {
+  if (game?.standalone) return 'Standalone app available';
+  if (game?.appleBridge) return 'Also in Apple Bridge';
+  return '';
+}
+
 function fullGameFinder(){
   main.innerHTML=`<section class="page-head"><h1 id="page-title">Find a game</h1><p>Browse supported games, standalone bridges, and projects featured on Wakka TV.</p></section>
     <div class="search-row"><label>Search games<input id="game-search" type="search" placeholder="Search by title, edition, or filename"></label><label>Platform<select id="platform"></select></label></div>
+    <div class="game-availability">
+      <label><input type="checkbox" id="public-releases"> Public releases only</label>
+      <p class="count">All public releases here are in Omni Player, including iPhone games. App badges show other ways to play.</p>
+    </div>
     <p class="count" role="status" id="game-count"></p><ul class="results" id="game-results"></ul><div class="catalog-note">${link(guide,'Full Omni game guide')}</div>`;
   const search=main.querySelector('#game-search'),platform=main.querySelector('#platform'),list=main.querySelector('#game-results'),count=main.querySelector('#game-count');
+  const publicOnly=main.querySelector('#public-releases');
   function updateOptions(){
     const active=platform.value;
     const platforms=[...new Set([...publicRoster.flatMap(g=>g.platforms),...gameEntries.map(([,g])=>g.platform)])].sort();
@@ -257,16 +277,21 @@ function fullGameFinder(){
   function refresh(){
     const present=new Set(publicRoster.map(g=>catalogPages[g.id]).filter(Boolean));
     const rows=publicRoster.map(row=>{
-      const g=games[catalogPages[row.id]];return {title:g?.title||row.title,platforms:row.platforms,status:g?.status||'In Omni Player',url:'#game-'+row.id,extra:[row.title,row.files,row.edition].join(' ')};
+      const g=games[catalogPages[row.id]];return {title:g?.title||row.title,platforms:row.platforms,status:g?.status||'In Omni Player',extraApp:additionalAppBadge(g),url:'#game-'+row.id,extra:[row.title,row.files,row.edition].join(' ')};
     });
-    for(const [slug,g] of gameEntries)if(!present.has(slug))rows.push({title:g.title,platforms:[g.platform],status:g.status,url:gameUrl(slug),extra:''});
+    for(const [slug,g] of gameEntries)if(!present.has(slug))rows.push({title:g.title,platforms:[g.platform],status:g.status,extraApp:additionalAppBadge(g),url:gameUrl(slug),extra:''});
     const q=search.value.trim().toLowerCase();
-    const hits=rows.filter(g=>(!platform.value||g.platforms.includes(platform.value))&&[g.title,g.extra,...g.platforms].join(' ').toLowerCase().includes(q)).sort((a,b)=>a.title.localeCompare(b.title));
+    const hits=rows.filter(g=>{
+      const matchesAvailability=!publicOnly.checked||g.status==='In Omni Player';
+      const matchesPlatform=!platform.value||g.platforms.includes(platform.value);
+      const searchable=[g.title,g.extra,...g.platforms].join(' ').toLowerCase();
+      return matchesAvailability&&matchesPlatform&&searchable.includes(q);
+    }).sort((a,b)=>a.title.localeCompare(b.title));
     list.replaceChildren(...hits.map(g=>{
       const li=el('li'),a=el('a',null,'result'),label=el('span');a.href=g.url;label.append(el('strong',g.title),el('span',g.platforms.join(' / '),'meta'));
       a.append(label);
-      if (g.status !== 'In Omni Player') {
-        const badge = g.status === 'Public bridge' ? 'Standalone' : g.status;
+      const badge = g.status === 'In Omni Player' ? g.extraApp : g.status;
+      if (badge) {
         const tone = /test|development|Prototype/.test(g.status) ? 'tag test' : 'tag';
         a.append(el('span', badge, tone));
       }
@@ -275,7 +300,7 @@ function fullGameFinder(){
     count.textContent=hits.length?hits.length+(hits.length===1?' catalog entry':' catalog entries'):'No matches. Try another title or platform.';
   }
   updateOptions();refresh();
-  search.oninput=refresh;platform.onchange=refresh;
+  search.oninput=refresh;platform.onchange=refresh;publicOnly.onchange=refresh;
   getRoster().then(()=>{if(list.isConnected){updateOptions();refresh();}});
 }
 let pendingRoster;
@@ -293,10 +318,13 @@ function renderGame(slug) {
   const visual = first
     ? feature(first,tuneById.has(first.id) ? "Wakka TV" : first.type === "Trailers" ? "Watch the trailer" : "On YouTube",tuneById.has(first.id) ? `<button type="button" class="btn link" data-film="${first.id}">Play film</button>` : external(videoUrl(first),"Watch video","link"),game.position)
     : `<figure class="feature"><div class="photo">${image(game.image,game.position,true)}</div></figure>`;
-  const install = game.install ? link(game.install,game.label,"lime") : "";
+  const install = game.status === "In Omni Player" ? link(omni,"Get Omni Player","lime") : "";
+  const alternativeInstall = game.standalone ? link(game.standalone,game.standaloneLabel)
+    : game.appleBridge ? link(apple,"Get Apple Bridge") : "";
+  const additionalApp = additionalAppBadge(game);
   const archiveEntry = game.atlusRecord ? link(atlusArchive + "#game/" + game.atlusRecord, "Read the original phone-game record") : "";
   const historyAction = game.history && !game.story ? link(game.history,"Read the bridge history") : "";
-  const gameActions = install + archiveEntry + historyAction;
+  const gameActions = install + alternativeInstall + archiveEntry + historyAction;
   const story = game.story ? `<article>
       <h2>${game.storyTitle}</h2><p>${game.story}</p>
       ${game.history ? link(game.history,"Read the bridge history","link") : ""}
@@ -310,21 +338,22 @@ function renderGame(slug) {
         <div><p class="eyebrow">${game.platform}</p>
           <h1 id="page-title">${game.title}</h1>
           ${tag(game.status)}
+          ${additionalApp ? tag(additionalApp) : ""}
           <p class="lede">${game.intro}</p>
           ${gameActions ? `<div class="actions">${gameActions}</div>` : ""}
         </div>
         ${visual}
       </div>
     </section>
-    ${story || game.install || credit ? `
+    ${story || install || credit ? `
       <section class="section story">
         ${story}
-        <aside class="mini"><h3>${game.install ? "Playing on Android" : "Credits"}</h3>
-          ${game.install ? "<p>Use the original game files with the Android app. The project link above has the supported edition and setup details.</p>" : ""}
+        <aside class="mini"><h3>${install ? "Playing on Android" : "Credits"}</h3>
+          ${install ? "<p>Bring your original game files and follow the setup for the app you choose.</p>" : ""}
           ${credit}
         </aside>
       </section>` : ""}
-    ${more.length ? `<section class="section"><div class="section-head"><h2>More videos</h2></div><div class="grid">${more.map(videoCard).join("")}</div></section>` : ""}`;
+    ${more.length ? `<section class="section"><div class="section-head"><h2>More videos</h2></div><div class="grid">${more.map(video=>videoCard(video)).join("")}</div></section>` : ""}`;
 }
 
 function renderArchives() {
@@ -459,11 +488,11 @@ function setupTV() {
 function projectsMarkup() {
   const bridgeIds=["dirge","deadshot","snow","rush"];
   return `<section class="section" aria-labelledby="bridges"><div class="section-head"><h2 id="bridges" tabindex="-1">Standalone bridges</h2></div>
-    <p class="project-note">Install a single game as its own Android app. Bring your original game files and import them on your phone.</p>
-    <div class="bridge-row">${bridgeIds.map(slug=>{const g=games[slug];return `<article class="bridge-tile"><p class="meta">${g.platform}</p><h3><a href="${gameUrl(slug)}">${g.title}</a></h3>${link(g.install,"Download & setup")}</article>`}).join("")}</div>
+    <p class="project-note">These games are also in Omni Player. Choose a standalone bridge to install one game as its own Android app. Bring your original game files.</p>
+    <div class="bridge-row">${bridgeIds.map(slug=>{const g=games[slug];return `<article class="bridge-tile"><p class="meta">${g.platform}</p><h3><a href="${gameUrl(slug)}">${g.title}</a></h3>${link(g.standalone,"Download & setup")}</article>`}).join("")}</div>
   </section>
   <section class="section related-projects">
-    <div><h2 id="tools" tabindex="-1">Tools I built</h2><div class="tool-list">${hybridData.tools.map(([name,desc,url])=>`<a href="${url}"><strong>${name}</strong><small>${desc}</small></a>`).join("")}</div></div>
+    <div><h2 id="tools" tabindex="-1">Tools I built</h2><div class="tool-list">${hybridData.tools.map(([name,desc,url])=>`<a href="${url}"><strong>${name} ${isOffsite(url) ? offsiteMark : ""}</strong><small>${desc}</small></a>`).join("")}</div></div>
     <article class="ripple-box"><p class="meta">The living archive</p><h2 id="ripple" tabindex="-1">RIPPLE</h2><p>Cosmic horror, weird humor, and occasional kindness. A fictional world told through incident reports, correspondence, and stories, written by Wakka with AI.</p><div class="actions">${link(site+"ripple/","Read the records")}${link(site+"ripple/records/the-bound.html","The Bound","link")}</div></article>
   </section>
   <section class="section"><h2 id="site-about" tabindex="-1">About Wakka</h2><p class="lede">I build and test these bridges on my phone with heavy AI assistance. The game pages and guides credit the people who recovered, translated, and kept the originals playable.</p><div class="actions">${link(site+"devlog/","Wakka’s dev log")}${link(histories,"Bridge histories")}</div></section>`;
@@ -481,7 +510,7 @@ function showGuide() {
   function refresh() {
     const q=query.value.toLowerCase().trim();
     const hits=videos.filter(v=>(type===types[0]||v.type===type)&&[v.title,games[v.game]?.title,v.series,v.original].filter(Boolean).join(" ").toLowerCase().includes(q));
-    document.querySelector("#guide-cards").innerHTML=hits.map(videoCard).join("");
+    document.querySelector("#guide-cards").innerHTML=hits.map((video,index)=>videoCard(video,index<3)).join("");
     document.querySelector("#watch-count").textContent=hits.length?hits.length+(hits.length===1?" video":" videos"):"No matching videos. Try another search or category.";
     buttons.forEach(b=>b.setAttribute("aria-pressed",b.textContent===type));
   }
@@ -489,6 +518,29 @@ function showGuide() {
   buttons.forEach(b=>b.addEventListener("click",()=>{type=b.textContent;refresh()}));
   refresh();
 }
+main.addEventListener("error", event => {
+  if (!(event.target instanceof HTMLImageElement)) return;
+  const fallback = event.target.parentElement.querySelector(".video-preview-fallback");
+  if (!fallback) return;
+  event.target.hidden = true;
+  fallback.hidden = false;
+}, true);
+
+const header=document.querySelector(".site-header");
+const navigation=header.querySelector(".nav");
+function updateHeaderOffsets() {
+  const headerBox=header.getBoundingClientRect();
+  const navBox=navigation.getBoundingClientRect();
+  const style=document.documentElement.style;
+  style.setProperty("--header-height", headerBox.height+"px");
+  style.setProperty("--brand-row-height", (navBox.top-headerBox.top)+"px");
+  style.setProperty("--sticky-nav-height", (headerBox.bottom-navBox.top)+"px");
+}
+updateHeaderOffsets();
+const headerObserver=new ResizeObserver(updateHeaderOffsets);
+headerObserver.observe(header);
+headerObserver.observe(navigation);
+
 const menu=document.querySelector(".project-menu");
 document.addEventListener("click",e=>{
   if(!menu.contains(e.target)||e.target.closest(".project-links a"))menu.open=false;
@@ -510,7 +562,7 @@ function navigate(moveFocus = false) {
   disposePlayer();
   menu.open=false;
   const legacySections={omni:"get-playing",play:"get-playing","apple-bridge":"get-playing",histories:"workbench",about:"site-about"};
-  const section=["bridges","tools","ripple"].includes(route)?route:Object.hasOwn(legacySections,route)?legacySections[route]:null;
+  const section=["bridges","tools","ripple","get-playing"].includes(route)?route:Object.hasOwn(legacySections,route)?legacySections[route]:null;
   if (legacyGame) {
     const row=publicRoster.find(g=>g.id===legacyGame);
     if(row)publicGamePage(row);
