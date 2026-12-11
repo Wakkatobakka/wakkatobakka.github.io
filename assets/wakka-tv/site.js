@@ -203,6 +203,90 @@ const rosterUrl="./assets/omni-catalog.json";
 const catalogPages={
   'kingdom-hearts-coded':'kh','devil-may-cry-dante-x-vergil':'dxv','dirge-of-cerberus-lost-episode':'dirge','final-fantasy-vii-snowboarding':'snow','resident-evil-genesis':'franken','chokkan-crash':'crash','deadshot':'deadshot','mega-man-rush-marine':'rush','resident-evil-4':'re4','bioshock-3d':'bioshock','metal-gear-solid-mobile':'mgs','silent-hill-the-escape':'silent','mass-effect-galaxy':'mass'
 };
+// Back-cover copy for catalog entries without a featured game page.
+const gameBlurbs = {
+  "age-of-empires-ii-mobile": "Turn a medieval settlement into a fighting force, one villager at a time. Gather resources, put up buildings and send out troops in a real-time strategy game built for a phone keypad.",
+  "age-of-empires-iii": "Build up your settlement and marshal your troops through a campaign set around the Siege of Malta. The Java edition also has skirmishes, so you can jump straight into a match and see how long your little colony holds.",
+  "ashen": "Seven River City is overrun by creatures from a world brought through by an occult ritual. Work your way through the city in a first-person horror shooter built for the original N-Gage.",
+  "assassins-creed-altairs-chronicles": "Follow Altaïr as he hunts for the Chalice during the Third Crusade. Climb rooftops, pick pockets and take on guards in the iPhone version of his earlier adventure.",
+  "baldur-s-gate": "Create an adventurer and explore the Forgotten Realms in Sorrent’s keypad RPG. Your choice of class opens up different spells and abilities, while D&D-style dice rolls do their work behind the scenes.",
+  "banjo-kazooie-grunty-s-revenge-missions": "Kazooie needs rescuing, and Banjo has a string of little challenges to clear before he can get her back. Win Jiggies in a set of minigames spun out of Grunty’s Revenge.",
+  "biohazard-the-episodes": "Jill Valentine takes on a series of 3D survival-horror missions inspired by Resident Evil 3. Capcom made The Episodes for Japanese feature phones, with Raccoon City danger broken into short assignments.",
+  "bounce-boing-voyage": "Roll and bounce through a 3D world as a red ball that can take on different forms. Switch shapes to get over obstacles and reach places your regular bounce can’t.",
+  "brothers-in-arms": "Fight through Normandy and Tunisia in Gameloft’s 3D phone adaptation of Earned in Blood. Let the game line up a target for you or take over the aiming yourself when you need a more careful shot.",
+  "call-of-duty-zombies": "Hold off waves of the undead in the iPhone version of Call of Duty’s Zombies mode. Every round buys you another chance to spend your points on weapons or open up more of the map.",
+  "castlevania-puzzle-encore-of-the-night": "Guiding Alucard through Dracula’s castle means winning falling-block duels. Chain matches, build up your equipment and work your way through a puzzle RPG that uses characters and rooms from Symphony of the Night.",
+  "chaos-rings": "Four pairs of fighters are drawn into a tournament at the Ark Arena. Explore between bouts, then decide whether your two characters should act separately or combine their moves in turn-based battles.",
+  "contra-4-redux": "Rush through side-scrolling stages with enemy fire coming from every direction. The BREW edition of Contra 4 brings the series’ jump-and-shoot rhythm and weapon pickups to a keypad phone.",
+  "crash-bandicoot": "Guide Crash across side-scrolling stages full of crates, gaps and enemies waiting on the other side of a jump. A quick spin clears the space in front of you, and there’s usually another crate just out of reach.",
+  "crash-nitro-kart": "Hop into a kart with Crash and his rivals for the original N-Gage edition of Nitro Kart. Take the corners cleanly, grab a power-up and save it for the racer who keeps getting past you.",
+  "ddr-sa": "Hit the arrows as they reach the targets in boxon’s fan-made rhythm game for Java phones. Start with Ni-hao! and see how long you can hold a streak when the steps start coming faster.",
+  "dead-rising": "Frank West is stuck in a shopping mall full of zombies, and whatever’s lying around might keep him alive. This keypad edition turns the mall into a top-down action game with hordes between you and your next objective.",
+  "dead-space": "Play as Vandal on the Sprawl in a Dead Space story made for iPhone. Follow the corridors into close-quarters Necromorph fights, where a shot to the right limb can buy you just enough room to move.",
+  "devil-may-cry-4-refrain": "Start as Nero and tear through demons in a touchscreen take on Devil May Cry 4. Mix sword strikes, gunfire and Devil Bringer grabs to pull enemies into the next hit.",
+  "digital-devil-story-megami-tensei": "Explore a maze of first-person dungeons with demons on both sides of the fight. Talk creatures into joining you and fuse allies into new ones as you push deeper into the labyrinth.",
+  "doom-ii-rpg": "Pick a marine or a scientist and investigate a UAC base on the Moon. Demons take their turns along with you, so every step is a chance to reposition, reach for a better weapon or get cornered.",
+  "doom-resurrection": "Fight through a Mars facility where the route is fixed and the aiming is yours. Tilt the iPhone to line up shots and use the touch controls to reload and react when demons rush you.",
+  "doom-rpg": "Investigate a demon-infested Mars base in a first-person RPG that moves one turn at a time. Search rooms, talk to survivors and choose your shots while the monsters advance in steps of their own.",
+  "doraemon-gadget-rush": "Alien gadget thieves have raided Doraemon’s stash. Draw a path through same-colored gems to attack the thieves and win the gadgets back.",
+  "dragon-island": "Cross a series of islands on the way to a showdown with a dragon. Jump between ledges, grab fruit along the way and throw an axe at anything that tries to stop you.",
+  "dragon-sword": "Choose a name using the old multi-tap keypad, then send your character into the world of this BREW fantasy RPG. Follow the opening conversations, explore the map and see where the road out of town takes you.",
+  "driv3r": "Take Tanner through city streets in a top-down version of Driver’s police chases. The view lets you see the next corner coming while you try to lose the cars already on your tail.",
+  "duke-nukem-3d": "Clear alien-infested corridors in MachineWorks’ first-person Duke Nukem for BREW handsets. Pick up weapons and hunt down keycards as a layout adapted for keypad phones unfolds around you.",
+  "dungeon-hunter-ii": "Go dungeon crawling as a warrior, rogue or mage, collecting gear and unlocking skills along the way. Each class gives you a different way to handle a room full of monsters when the door opens.",
+  "earthworm-jim-special-edition": "Jim’s power suit gives a regular earthworm a gun, a head whip and a very strange itinerary. Blast your way across side-scrolling levels and use that stretchy head to grab a way across gaps.",
+  "flappy-bird": "Each tap sends the bird upward, and gravity takes care of the rest. Find a rhythm that carries you through the gaps in an endless line of pipes, one point at a time.",
+  "garou-mark-of-the-wolves": "Terry Bogard and Rock Howard face a new generation of fighters in SNK’s Fatal Fury follow-up. Time a Just Defend to turn a blocked hit into an opening and pick where your T.O.P. boost will kick in.",
+  "god-of-war-betrayal": "Someone frames Kratos for a killing, and he carves a path through Greece to find out who. Swing the Blades of Athena through a side-scrolling adventure full of monsters, traps and climbing.",
+  "gta-vice-city": "After a deal goes bad, Tommy Vercetti has to work his way back up through a city full of people willing to sell him out. Drive across Vice City, take jobs and spend the time between missions finding your own trouble.",
+  "hexic": "Rotate three neighboring hexagons at a time to bring matching colors together. Once you start seeing flowers in the grid, you can plan several turns ahead for bigger combinations.",
+  "infinity-blade-ii": "Take Siris into a fortress full of armored opponents and fight them with swipes, parries and dodges. Pick a weapon style and build up your gear as each duel teaches you a new attack pattern.",
+  "kingdom-hearts-v-cast": "Sora wakes up on Swashbuckler’s Island without Donald or Goofy and gets help from a talking parrot named Caw. Scavenge for raft parts and fight Heartless in the recovered chapters of this 3D Verizon phone adventure.",
+  "lost-in-blue-mobile": "Help Marina and Riku make a life on a deserted island. Look for food and useful supplies, then balance exploring further from camp with having enough to get through the day.",
+  "mass-effect-infiltrator": "Play as Randall Ezno, a Cerberus operative who turns against his own organization. Take cover, pick targets and use biotics alongside your guns in this third-person Mass Effect spin-off.",
+  "metal-gear-solid-touch": "Relive battles from Metal Gear Solid 4 as a touchscreen shooting gallery. Pop up from cover to take a shot, pinch to scope in and keep an eye on which targets are about to fire back.",
+  "mirrors-edge": "Carry a message across the city as Faith, chaining wall runs, jumps and slides along the way. The iPhone edition puts her on a side-scrolling route where keeping your momentum makes the next rooftop easier to reach.",
+  "monster-hunter-i": "Take hunting jobs in Capcom’s Japanese flip-phone Monster Hunter. Head out into the field for supplies and monsters, then carry what you bring home into your next quest.",
+  "monster-hunter-dynamic-hunting": "Pick a weapon and take on one monster at a time before the clock runs out in Capcom’s 2011 iPhone game. Dodge with a two-finger swipe, strike when you see an opening, and turn the parts you bring back into gear for the next hunt.",
+  "mushihimesama-gaiden": "Walk into a forest full of bugs and bullet patterns in Cave’s flip-phone Mushihimesama side story. The overhead stages let you move through the area in any direction, so you can pick your way into a fight at your own pace.",
+  "mutant-alert": "You’re a scientist trying to get out of a lab full of creatures you helped create. Fight through the corridors in a real-time first-person shooter made for the ExEn keypad.",
+  "nova-hd": "Suit up as Kal Wardin and take on an alien threat in Gameloft’s first N.O.V.A. campaign. This is the iPad HD edition, with touchscreen movement and aiming across space stations and alien battlegrounds.",
+  "need-for-speed-carbon": "Build a street racing crew and take back the city one territory at a time. The Zeebo edition, Domine a Cidade, follows the Own the City branch of Carbon, where racing rivals is how you grow your turf.",
+  "nowhere": "Follow Lucas and John through two interlocking stories in a psychological horror game for Java phones. Search rooms and piece together what’s happening as the game shifts between their worlds.",
+  "orcs-elves-ii": "A young thief named Valin gets his hands on a talking wand and winds up in a fight for his home. Pick a route through the dungeons, where movement, spells and attacks all take turns.",
+  "phoenix-wright-ace-attorney": "Defend your clients by digging up evidence and finding the holes in witness testimony. Build a case during the investigation, then wait for exactly the wrong thing to be said on the stand.",
+  "pocket-kingdom-own-the-world": "Recruit units, equip them and scout for rival kingdoms in Sega’s strategy RPG. The troops fight on their own once battle starts, so a lot hangs on who you brought and what you gave them.",
+  "predators": "Take the role of a Predator and hunt the people dropped into your territory. Use the creature’s vision modes and weapons to stalk your targets, then close in and claim the trophy.",
+  "prey-invasion": "Play as Tommy aboard an alien ship that rarely keeps the floor under your feet. Walk along walls and slip into spirit form to get through the ship’s traps and fights.",
+  "quake-ii": "Fight the Strogg through industrial corridors and military installations in the Zeebo release of Quake II. Carry out objectives, hunt down supplies and keep moving when the machinery opens up another route.",
+  "rage-hd": "Enter Mutant Bash TV, where the cameras follow you through arenas packed with enemies. The game moves you through each set while you shoot mutants, grab supplies and aim for the targets that raise your score.",
+  "ratchet-clank-going-mobile": "Ratchet and Clank get sucked into a vid-comic on the phone you’re holding. Run and jump through its side-scrolling stages, grab bolts and use the pair’s weapons and gadgets to find a way back out.",
+  "resident-evil-degeneration": "Leon Kennedy arrives at Harvardville Airport in the middle of a zombie outbreak. This N-Gage 2.0 edition puts you behind his shoulder as he searches the terminal and tries to get survivors clear.",
+  "resident-evil-uprising": "Follow Claire Redfield and Leon Kennedy through a zombie outbreak in Raccoon City. This keypad retelling of Resident Evil 2 plays from above, with rooms to search and puzzles between the fights.",
+  "rockman-great-adventure-on-5-islands": "Take Mega Man Volnutt on a tour of five islands between the first two Mega Man Legends games. Lock onto enemies, craft special weapons and take side jobs in an episodic 3D adventure made for i-mode phones.",
+  "rolling-with-katamari": "Roll up whatever your katamari is big enough to grab, then come back for the stuff that dwarfed it a minute ago. The BREW game plays out in isometric spaces where the route you take matters as much as what you pick up.",
+  "samurai-ii-vengeance": "Follow Daisuke on a quest for revenge through villages and enemy strongholds. Roll clear of sword strikes, then step back in with a combo when the next attacker leaves an opening.",
+  "silent-hill-orphan": "Return to an abandoned orphanage and search for clues about what happened there. Move a cursor around first-person scenes to inspect objects, open doors and slowly piece together what connects the survivors.",
+  "sonic-jump": "Climb upward through stacked platforms and obstacles in Sonic’s original Japanese phone game. Grab rings as you gain height and keep climbing toward another run-in with Dr. Eggman.",
+  "sonic-n": "Play as Sonic, Tails, Knuckles or Amy through the N-Gage adaptation of Sonic Advance. Each character moves through the same side-scrolling stages differently, so a climb with Knuckles can put you on a route Sonic would run right past.",
+  "south-park": "Play as familiar faces from South Park across thirteen keypad minigames. Each challenge trades the last one’s rules for a different bit of trouble from the show.",
+  "space-battle-2": "A squadron of enemy ships bears down on you in a vertical shooter made for the Zune HD. Weave through the incoming fire and clear a path as the battlefield scrolls beneath your ship.",
+  "space-miner-space-ore-bust": "Uncle Jeb’s mining company needs saving, and there’s money floating inside every asteroid. Break rocks, haul in the ore and use your earnings to build a ship that can handle nastier sectors.",
+  "spider-man-2-3d": "Climb the side of a building while Doctor Octopus tries to knock you off with his mechanical arms. The BREW NY Rooftops game follows that climb with rooftop encounters built around timed keypad presses.",
+  "spider-man-doc-ock": "Chase Doctor Octopus across a set of short stages based on Spider-Man 2. The keypad actions change between encounters, from firing webs on the rooftops to facing Ock himself.",
+  "spider-man-total-mayhem": "Swing into fights across New York after a breakout puts Spider-Man’s enemies back on the street. Chain web attacks and acrobatics through 3D stages and take on villains drawn from the Ultimate comics.",
+  "star-wars-the-force-unleashed": "Play Starkiller’s story through a system that maps Force powers onto patterns on the phone keypad. Trace the right sequence to lift enemies into the air, then chain the next move before they break free.",
+  "street-fighter-iv": "Pick a fighter and settle in for one-on-one matches with supers, Ultras and comebacks. The iPhone edition uses a virtual stick and four on-screen buttons to bring the arcade game’s spacing and timing to a smaller screen.",
+  "tap-tap-revenge-2": "Tap notes as they fall down three lanes in this early iPhone rhythm game. Watch for arrows that tell you when to shake the phone in a particular direction without losing the beat.",
+  "techwars": "Pilot an armed robot through tight 3D arenas full of obstacles and rival machines. It’s part race and part fight, with room for a clean overtake if you can get around the next obstruction in time.",
+  "the-elder-scrolls-iv-oblivion": "Fight through dungeons and track down the source of the Oblivion crisis in a separate adventure made for keypad phones. The Java edition views the world from above, with quests, loot and spells packed into its little maps.",
+  "the-elder-scrolls-travels-shadowkey": "Choose a class and head into the borderlands around Dragonstar in this N-Gage Elder Scrolls adventure. Explore 3D dungeons and hunt for the Shadowkeys while a war gives a hidden enemy room to work.",
+  "the-sims-2-pets": "Care for a dog while keeping your Sim’s own routine in order. Walk, feed and train your pet, with little keypad activities woven into the chores and a budget for everything your dog needs.",
+  "the-witcher-crimson-trail": "Follow Geralt just after his witcher training as he sets out to make a living killing monsters. Fight through side-scrolling stages and use your sword and potions when the next creature gets too close.",
+  "wolfenstein-rpg": "Break out as B. J. Blazkowicz and find out what the Axis forces are doing inside Castle Wolfenstein. Fight through the halls one turn at a time, using the right weapon or item before the enemy gets its move.",
+  "zenonia": "Follow Regret into a fantasy adventure full of towns, dungeons and real-time fights. Take quests, choose how to build his abilities and weigh choices that pull him toward different sides of the story.",
+  "zombie-infection": "A zombie outbreak in South America sends a former soldier and a reporter into streets swarming with infected. Switch between the two leads as the 3D campaign takes you through close-range fights and crowded escape routes."
+};
 const lastPublished={"summary":{"total":95,"active":93,"finished":2,"unrecorded":0,"counts":{"unrecorded":0,"not-started":0,"opening":73,"in-progress":20,"story-finished":1,"fully-completed":1}},"day":"2026-12-06"};
 let pendingOverview;
 function mountTracker(){
@@ -244,9 +328,10 @@ function publicGamePage(row){
   if(feature){renderGame(feature,row);}
   else{
     main.replaceChildren();
-    const head=el('section',null,'page-head');
+    const head=el('section',null,'page-head catalog-game');
     head.append(el('p',row.platforms.join(' / '),'eyebrow'));
     const h=el('h1',row.title);h.id='page-title';head.append(h);
+    if(Object.hasOwn(gameBlurbs,row.id))head.append(el('p',gameBlurbs[row.id],'lede'));
     const actions=el('div',null,'actions');
     const howToPlay=gameGuideLinks(row,'lime');
     actions.append(...howToPlay);
