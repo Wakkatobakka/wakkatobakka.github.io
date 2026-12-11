@@ -529,7 +529,7 @@ function projectsMarkup() {
     <div><h2 id="tools" tabindex="-1">Tools I built</h2><div class="tool-list">${hybridData.tools.map(([name,desc,url])=>`<a href="${url}"><strong>${name} ${isOffsite(url) ? offsiteMark : ""}</strong><small>${desc}</small></a>`).join("")}</div></div>
     <article class="ripple-box"><p class="meta">The living archive</p><h2 id="ripple" tabindex="-1">RIPPLE</h2><p>Cosmic horror, weird humor, and occasional kindness. A fictional world told through incident reports, correspondence, and stories, written by Wakka with AI.</p><div class="actions">${link(site+"ripple/","Read the records")}${link(site+"ripple/records/the-bound.html","The Bound","link")}</div></article>
   </section>
-  <section class="section"><h2 id="site-about" tabindex="-1">About Wakka</h2><p class="lede">I build and test these bridges on my phone with heavy AI assistance. The game pages and guides credit the people who recovered, translated, and kept the originals playable.</p><div class="actions">${link(site+"devlog/","Wakka’s dev log")}${link(histories,"Bridge histories")}</div></section>`;
+  <section class="section"><h2 id="site-about" tabindex="-1">About Wakka</h2><p class="lede">I build and test these bridges on my phone with heavy AI assistance. The game pages and guides credit the people who recovered, translated, and kept the originals playable.</p><div class="actions">${link(histories,"Bridge histories")}</div></section>`;
 }
 function showGuide() {
   const types=["All videos","Trailers","Recovery updates","Experiments","Gameplay","Player updates"];

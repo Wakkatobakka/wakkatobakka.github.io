@@ -17,7 +17,6 @@ I’m Wakka. I get weird old phone games running on modern Android. This is the 
 - **[Wakka's Playthroughs](https://wakkatobakka.github.io/playthroughs/)** — Current recovery and progress of each Game Bridge, so you don't have to guess
 - **[The catalogues](https://wakkatobakka.github.io/#catalogues)** — BREW, DoJa, ExEn, Zeebo, J2ME, and N-gage. Searchable trails through the places and discoveries I collected while hunting for games, with links back to their sources.
 - **[Bridges Before You Played Them](https://wakkatobakka.github.io/bridges-before-you-played-them/)** — What broke, how we fixed it, and the receipts. Cloud’s chest and Ghost Gun Leon included.
-- **[Wakka's Dev Log](https://wakkatobakka.github.io/devlog/)** — The discoveries, disasters, and whatever the hell I’m working on today.
 - **[The tool shed](https://wakkatobakka.github.io/#tools)** — Android Build Capsule, Artifact Passport, Workbench Continuity, and Retro Mod Pod. Things I made so I could keep making the other things.
 - **[RIPPLE / The Living Archive](https://wakkatobakka.github.io/ripple/)** — Incident reports, cosmic horror, weird humor, and occasional kindness. Still being written.
 

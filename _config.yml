@@ -1,11 +1,3 @@
-defaults:
-  - scope:
-      path: "devlog"
-      type: posts
-    values:
-      layout: devlog-entry
-      permalink: /devlog/:year/:month/:day/:slug/
-
 kramdown:
   smart_quotes: [apos, apos, quot, quot]
   typographic_symbols:
