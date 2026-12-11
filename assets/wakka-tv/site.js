@@ -6,7 +6,8 @@ const histories = site + "bridges-before-you-played-them/";
 const atlusArchive = site + "atlus-flip-phone-archive/";
 const omni = github + "Omni-Player/releases";
 const apple = github + "Apple-Bridge/releases";
-const guide = github + "Omni-Player/blob/main/GAME_GUIDE.md";
+const omniGuide = github + "Omni-Player/blob/main/GAME_GUIDE.md";
+const appleGuide = github + "Apple-Bridge/blob/main/GAME_GUIDE.md";
 const channel = "https://www.youtube.com/@MegaCollegedropout";
 
 const games = {
@@ -186,7 +187,7 @@ function renderHome() {
     </section>
     <section class="section" aria-labelledby="get-playing">
       <div class="section-head"><h2 id="get-playing" tabindex="-1">Get playing</h2></div>
-      <p class="download-guide"><a href="#games">Find your game</a> first. For public releases, its page points you to the right app and the original files you’ll need.</p>
+      <p class="download-guide"><a href="#games">Find your game</a>, then choose <strong>How to play</strong> for the original files and import steps.</p>
       <div class="mini-grid">
         <article class="mini"><h3>Omni Player</h3><p><strong>Public beta ${siteCatalogSnapshot.version} · ${siteCatalogSnapshot.games.length} titles</strong></p><p>Play the full supported iPhone lineup alongside flip-phone, N-Gage, Zeebo, and Zune HD games.</p>${link(omni,"Get Omni Player","lime")}${link(site+"playthroughs/","My playthroughs","link")}</article>
         <article class="mini"><h3>Apple Bridge</h3><p>Another way to play supported iPhone games, including DOOM II RPG and Phoenix Wright: Ace Attorney.</p>${link(apple,"Get Apple Bridge")}</article>
@@ -224,46 +225,37 @@ function mountTracker(){
 function el(tagName,content,cls){
   const node=document.createElement(tagName);if(content!=null)node.textContent=content;if(cls)node.className=cls;return node;
 }
-function safeLink(url,caption,cls){
-  const anchor=el('a',caption,cls);
-  try{
-    const u=new URL(url);
-    if(u.protocol==='https:'){
-      anchor.href=u.href;
-      if(isOffsite(u.href))anchor.insertAdjacentHTML('beforeend',' '+offsiteMark);
-    }
-  }catch{}
-  return anchor;
-}
-function rosterActions(row){
-  const sect=el('section',null,'section roster-info');
-  sect.append(el('h2','Files & setup'));
-  const fields=el('dl');
-  for(const [name,value] of [['Edition',row.edition],['Game files',row.files],['Source',row.source],['Source notes',row.sourceStatus],['Load in Omni',row.instructions],['Credits',row.credits]]){
-    if(!value)continue;
-    fields.append(el('dt',name));
-    const dd=el('dd');let end=0;
-    for(const match of value.matchAll(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|`([^`]+)`/g)){
-      dd.append(value.slice(end,match.index),match[3]!==undefined?el('code',match[3]):safeLink(match[2],match[1]));end=match.index+match[0].length;
-    }
-    dd.append(value.slice(end));fields.append(dd);
-  }
-  sect.append(fields);
-  if(row.id==='ddr-sa')sect.insertAdjacentHTML('beforeend',"\u003cdl>\n  \u003cdiv class=\"ddr-track-packs\">\n    \u003cdt>Optional track packs\u003c/dt>\n    \u003cdd>\n      \u003cul>\n        \u003cli>\u003ca href=\"./assets/DDR_SA_Expansion_01_v1.0.zip\" download>Expansion 01 (.zip)\u003c/a>\n          \u003cspan>Bit Parade, Golden Hour, Magnet Crush, and Redline Relay\u003c/span>\n        \u003c/li>\n        \u003cli>\u003ca href=\"./assets/DDR_SA_Side_B_Voltage_Track_Pack_v1.0.zip\" download>Side B / Voltage (.zip)\u003c/a>\n          \u003cspan>Side B at 2 AM and Voltage Breaker\u003c/span>\n        \u003c/li>\n      \u003c/ul>\n      \u003cp>Open DDR SA in Omni Player, tap \u003cstrong>Import ZIP\u003c/strong>, and choose the downloaded pack.\u003c/p>\n    \u003c/dd>\n  \u003c/div>\n\u003c/dl>");
-  sect.append(safeLink(row.guideUrl,'Open the game guide','btn'));
-  return sect;
+function gameGuideLinks(row, style){
+  if(!row)return [];
+  const editions=row.id==='doom-ii-rpg'
+    ? [[row.guideUrl,'BREW guide'],[appleGuide+'#doom-ii-rpg','iPhone guide']]
+    : [[row.guideUrl,'How to play']];
+  return editions.flatMap(([url,label])=>{
+    if(typeof url!=='string' || ![omniGuide,appleGuide].some(guide=>url.startsWith(guide+'#') && url.length>guide.length+1))return [];
+    const anchor=el('a',label,'btn '+style);
+    anchor.href=url;
+    anchor.setAttribute('aria-label',label+' — '+row.title);
+    anchor.insertAdjacentHTML('beforeend',' '+offsiteMark);
+    return [anchor];
+  });
 }
 function publicGamePage(row){
   const feature=catalogPages[row.id];
-  if(feature){renderGame(feature);}
+  if(feature){renderGame(feature,row);}
   else{
     main.replaceChildren();
     const head=el('section',null,'page-head');
     head.append(el('p',row.platforms.join(' / '),'eyebrow'));
     const h=el('h1',row.title);h.id='page-title';head.append(h);
-    const actions=el('div',null,'actions');actions.innerHTML=link('#games','All games')+link(omni,'Get Omni Player','lime');head.append(actions);main.append(head);
+    const actions=el('div',null,'actions');
+    const howToPlay=gameGuideLinks(row,'lime');
+    actions.append(...howToPlay);
+    actions.insertAdjacentHTML('beforeend',link(omni,'Get Omni Player',howToPlay.length?'':'lime'));
+    if(row.platforms.includes('iPhone'))actions.insertAdjacentHTML('beforeend',link(apple,'Get Apple Bridge'));
+    actions.insertAdjacentHTML('beforeend',link('#games','All games','link'));
+    head.append(actions);
+    main.append(head);
   }
-  main.append(rosterActions(row));
 }
 const standaloneBadge = game => game?.standalone ? 'Standalone app available' : '';
 function catalogBadge(game) {
@@ -275,11 +267,12 @@ function catalogBadge(game) {
 function fullGameFinder(){
   main.innerHTML=`<section class="page-head"><h1 id="page-title">Find a game</h1><p>Browse supported games, standalone bridges, and projects featured on Wakka TV.</p></section>
     <div class="search-row"><label>Search games<input id="game-search" type="search" placeholder="Search by title, edition, or filename"></label><label>Platform<select id="platform"></select></label></div>
+    <nav class="actions catalog-guides" aria-label="Game guides">${link(omniGuide,'Omni Player Game Guide')}${link(appleGuide,'Apple Bridge Game Guide')}</nav>
     <div class="game-availability">
       <label><input type="checkbox" id="public-releases"> Public releases only</label>
       <p class="count">All public releases here are in Omni Player. The iPhone lineup is shared with Apple Bridge.</p>
     </div>
-    <p class="count" role="status" id="game-count"></p><ul class="results" id="game-results"></ul><div class="catalog-note">${link(guide,'Full Omni game guide')}</div>`;
+    <p class="count" role="status" id="game-count"></p><ul class="results" id="game-results"></ul>`;
   const search=main.querySelector('#game-search'),platform=main.querySelector('#platform'),list=main.querySelector('#game-results'),count=main.querySelector('#game-count');
   const publicOnly=main.querySelector('#public-releases');
   function updateOptions(){
@@ -290,7 +283,7 @@ function fullGameFinder(){
   function refresh(){
     const present=new Set(publicRoster.map(g=>catalogPages[g.id]).filter(Boolean));
     const rows=publicRoster.map(row=>{
-      const g=games[catalogPages[row.id]];return {title:g?.title||row.title,platforms:row.platforms,status:g?.status||'In Omni Player',badge:catalogBadge(g),url:'#game-'+row.id,extra:[row.title,row.files,row.edition].join(' ')};
+      const g=games[catalogPages[row.id]];return {title:g?.title||row.title,platforms:row.platforms,status:g?.status||'In Omni Player',badge:catalogBadge(g),url:'#game-'+row.id,extra:[row.title,row.files,row.edition].join(' '),row};
     });
     for(const [slug,g] of gameEntries)if(!present.has(slug))rows.push({title:g.title,platforms:[g.platform],status:g.status,badge:catalogBadge(g),url:gameUrl(slug),extra:''});
     const q=search.value.trim().toLowerCase();
@@ -307,7 +300,14 @@ function fullGameFinder(){
         const tone = /test|development|Prototype/.test(g.status) ? 'tag test' : 'tag';
         a.append(el('span', g.badge, tone));
       }
-      li.append(a);return li;
+      li.append(a);
+      const guideLinks=gameGuideLinks(g.row,'link');
+      if(guideLinks.length){
+        const actions=el('div',null,'result-guides');
+        actions.append(...guideLinks);
+        li.append(actions);
+      }
+      return li;
     }));
     count.textContent=hits.length?hits.length+(hits.length===1?' catalog entry':' catalog entries'):'No matches. Try another title or platform.';
   }
@@ -323,7 +323,7 @@ function getRoster(){
   return pendingRoster;
 }
 
-function renderGame(slug) {
+function renderGame(slug,row) {
   const game = games[slug];
   const matches = videos.filter(video => video.game === slug);
   const first = matches[0];
@@ -339,7 +339,8 @@ function renderGame(slug) {
         game.position,
       )
     : `<figure class="feature"><div class="photo">${image(game.image,game.position,true)}</div></figure>`;
-  const install = game.status === "In Omni Player" ? link(omni,"Get Omni Player","lime") : "";
+  const howToPlay = gameGuideLinks(row,"lime");
+  const install = game.status === "In Omni Player" ? link(omni,"Get Omni Player",howToPlay.length ? "" : "lime") : "";
   const alternativeInstall = game.standalone ? link(game.standalone,game.standaloneLabel)
     : game.appleBridge ? link(apple,"Get Apple Bridge") : "";
   const standaloneStatus = standaloneBadge(game);
@@ -361,20 +362,18 @@ function renderGame(slug) {
           ${tag(game.status)}
           ${standaloneStatus ? tag(standaloneStatus) : ""}
           <p class="lede">${game.intro}</p>
-          ${gameActions ? `<div class="actions">${gameActions}</div>` : ""}
+          ${gameActions || howToPlay.length ? `<div class="actions">${gameActions}</div>` : ""}
         </div>
         ${visual}
       </div>
     </section>
-    ${story || install || credit ? `
+    ${story || credit ? `
       <section class="section story">
         ${story}
-        <aside class="mini"><h3>${install ? "Playing on Android" : "Credits"}</h3>
-          ${install ? "<p>Bring your original game files and follow the setup for the app you choose.</p>" : ""}
-          ${credit}
-        </aside>
+        ${credit ? `<aside class="mini"><h3>Credits</h3>${credit}</aside>` : ""}
       </section>` : ""}
     ${more.length ? `<section class="section"><div class="section-head"><h2>More videos</h2></div><div class="grid">${more.map(video=>videoCard(video)).join("")}</div></section>` : ""}`;
+  if(howToPlay.length)main.querySelector('.detail .actions').prepend(...howToPlay);
 }
 
 function renderArchives() {
@@ -605,9 +604,8 @@ function navigate(moveFocus = false) {
       getRoster().then(()=>{const found=publicRoster.find(g=>g.id===legacyGame);if(found&&location.hash==="#game-"+legacyGame)publicGamePage(found);});
     }
   } else if(isGame){
-    renderGame(slug);
     const row=publicRoster.find(g=>catalogPages[g.id]===slug);
-    if(row)main.append(rosterActions(row));
+    renderGame(slug,row);
   }
   else routes[page]();
   document.querySelectorAll("[data-nav]").forEach(anchor => {
