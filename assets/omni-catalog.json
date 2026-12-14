@@ -1,5 +1,4 @@
 {
-  "version": "0.6.2",
   "games": [
     {
       "id": "age-of-empires-ii-mobile",
@@ -9,11 +8,8 @@
       ],
       "edition": "English · V01.00.50",
       "files": "`Age-of-Empires-II-Mobile_ExEn_EN.exn`",
-      "source": "[Choose ExEn download](https://www.myabandonware.com/game/age-of-empires-ii-mobile-wh8)",
-      "sourceStatus": "The listed edition and 128,048-byte size match the saved Omni original.",
-      "instructions": "Choose the ExEn download, then Load Game → select the EXN. Omni prepares ExEn platform support on first use; connect once, then reuse its offline cache.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-age-of-empires-ii-mobile"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-age-of-empires-ii-mobile",
+      "blurb": "Turn a medieval settlement into a fighting force, one villager at a time. Gather resources, put up buildings and send out troops in a real-time strategy game built for a phone keypad."
     },
     {
       "id": "age-of-empires-iii",
@@ -23,11 +19,8 @@
       ],
       "edition": "English · Nokia 128×128 · v1.0.2",
       "files": "`Age of empires_3.jar`",
-      "source": "[Download JAR](https://archive.org/download/HugeJavaMobileGameDump/Huge%20Java%20Mobile%20Game%20Dump%20%28mastiwap%20dir%203%20-%20nokia%29.zip/Nokia%20Games%2F128x128_s40%2FStrategy%2FAge%20of%20empires_3.jar)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "Load the matching standalone JAR. Other handset editions are not interchangeable.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-age-of-empires-iii"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-age-of-empires-iii",
+      "blurb": "Build up your settlement and marshal your troops through a campaign set around the Siege of Malta. The Java edition also has skirmishes, so you can jump straight into a match and see how long your little colony holds."
     },
     {
       "id": "ashen",
@@ -37,11 +30,8 @@
       ],
       "edition": "Classic N-Gage edition",
       "files": "`Ashen.rar`",
-      "source": "[Download RAR](https://archive.org/download/ngagecrackedgamescollection/N-Gage%20cracked%20games%20collection.rar/N-Gage%20cracked%20games%20collection%2FAshen.rar)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "Extract `Ashen.rar` from the outer collection, then load that game archive intact. Omni prepares the required platform support automatically.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-ashen"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-ashen",
+      "blurb": "Seven River City is overrun by creatures from a world brought through by an occult ritual. Work your way through the city in a first-person horror shooter built for the original N-Gage."
     },
     {
       "id": "assassins-creed-altairs-chronicles",
@@ -51,9 +41,8 @@
       ],
       "edition": "Altaïr’s Chronicles 1.3.3 (iPhone)",
       "files": "`Assassin's.Creed.Altaïr's.Chronicles v1.3.3.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios-ipa-collection/Assassin%27s.Creed.Altai%CC%88r%27s.Chronicles%20v1.3.3.ipa) · [View source page](https://archive.org/details/ios-ipa-collection)",
-      "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#assassins-creed-altairs-chronicles"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#assassins-creed-altairs-chronicles",
+      "blurb": "Follow Altaïr as he hunts for the Chalice during the Third Crusade. Climb rooftops, pick pockets and take on guards in the iPhone version of his earlier adventure."
     },
     {
       "id": "baldur-s-gate",
@@ -63,11 +52,8 @@
       ],
       "edition": "Sorrent · English · v1.0.0 · 176×208",
       "files": "`BaldursGate-176.jar` · 163,195 bytes",
-      "source": "[Download matching JAR](https://archive.org/download/HugeJavaMobileGameDump/Huge%20Java%20Mobile%20Game%20Dump%20%28mastiwap%20dir%204%29.zip/Samsung%20Games%2FSamsung%20%28240x320%29%20Jar%20Games%2FBaldurs_Gate-j2me-samsung-%28240x320%29%20-%20Mastiwap.Com.jar)",
-      "sourceStatus": "The archive JAR matches the saved Omni original byte for byte. Its archive filename includes Samsung 240×320.",
-      "instructions": "Load the linked JAR directly. Omni accepts this file with its archive filename.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-baldur-s-gate"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-baldur-s-gate",
+      "blurb": "Create an adventurer and explore the Forgotten Realms in Sorrent’s keypad RPG. Your choice of class opens up different spells and abilities, while D&D-style dice rolls do their work behind the scenes."
     },
     {
       "id": "banjo-kazooie-grunty-s-revenge-missions",
@@ -77,11 +63,8 @@
       ],
       "edition": "English",
       "files": "`Banjo-Kazooie-Grunty-s-Revenge-Missions_ExEn_EN.exn`",
-      "source": "[Choose ExEn download](https://www.myabandonware.com/game/banjo-kazooie-grunty-s-revenge-missions-yz7)",
-      "sourceStatus": "The listed edition and 128,380-byte size match the saved Omni original.",
-      "instructions": "Select the ExEn version, not J2ME. Load the EXN; ExEn platform setup is automatic on first use, with offline reuse afterward.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-banjo-kazooie-grunty-s-revenge-missions"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-banjo-kazooie-grunty-s-revenge-missions",
+      "blurb": "Kazooie needs rescuing, and Banjo has a string of little challenges to clear before he can get her back. Win Jiggies in a set of minigames spun out of Grunty’s Revenge."
     },
     {
       "id": "biohazard-the-episodes",
@@ -91,11 +74,8 @@
       ],
       "edition": "Japanese · offline edition",
       "files": "`Biohazard_The_Episodes_doja.zip` · **Offline** variant",
-      "source": "[Keitai World Launcher entry](https://wakkatobakka.github.io/doja-archive/games/biohazard-the-episodes--76526ae6/index.html)",
-      "sourceStatus": "In Keitai World Launcher, select `Biohazard The Episodes`.",
-      "instructions": "Use **Offline**. Keep its JAR, JAM and scratchpad together in the ZIP.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-biohazard-the-episodes"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-biohazard-the-episodes",
+      "blurb": "Jill Valentine takes on a series of 3D survival-horror missions inspired by Resident Evil 3. Capcom made The Episodes for Japanese feature phones, with Raccoon City danger broken into short assignments."
     },
     {
       "id": "bioshock-3d",
@@ -105,10 +85,6 @@
       ],
       "edition": "English · 176 BREW build",
       "files": "`BioShock3D_176.rar` (same file as the saved `BioShock3D_BREW(1).rar`)",
-      "source": "[Download RAR](https://archive.org/download/qualcomm-brew-games/Qualcomm%20BREW%20Games.zip/brew2010%2FBioShock3D_176.rar)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "Select `BioShock3D_176.rar` intact in `Load Game`.",
-      "credits": "",
       "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-bioshock-3d"
     },
     {
@@ -119,11 +95,8 @@
       ],
       "edition": "Nokia 5320 compatibility profile",
       "files": "`Bounce.Boing.Voyage.n-gage`",
-      "source": "[Download .n-gage](https://archive.org/download/Dance.Fabulous.nGage/N-Gage%202.0/Games/Full/Bounce.Boing.Voyage.n-gage)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "Select the full `.n-gage` package directly in Load Game. Omni prepares the required platform support automatically; use the Full collection rather than its Trial downloads.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-bounce-boing-voyage"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-bounce-boing-voyage",
+      "blurb": "Roll and bounce through a 3D world as a red ball that can take on different forms. Switch shapes to get over obstacles and reach places your regular bounce can’t."
     },
     {
       "id": "brothers-in-arms",
@@ -133,11 +106,8 @@
       ],
       "edition": "240-screen BREW edition",
       "files": "`BIA240.rar`",
-      "source": "[Download RAR](https://archive.org/download/qualcomm-brew-games/Qualcomm%20BREW%20Games.zip/brew2010%2FBIA240.rar)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "Find `brew2010/BIA240.rar` in the collection. Keep the game archive intact; Load Game → select it. The separately supplied BIA176 edition is not the recorded input for this bridge.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-brothers-in-arms"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-brothers-in-arms",
+      "blurb": "Fight through Normandy and Tunisia in Gameloft’s 3D phone adaptation of Earned in Blood. Let the game line up a target for you or take over the aiming yourself when you need a more careful shot."
     },
     {
       "id": "call-of-duty-zombies",
@@ -147,9 +117,8 @@
       ],
       "edition": "1.3.0",
       "files": "`Call of Duty Zombies 1.3.0.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios-ipa-collection/Call%20of%20Duty%20Zombies%201.3.0.ipa) · [View source page](https://archive.org/details/ios-ipa-collection)",
-      "instructions": "In Omni, tap Load Game and select the complete original IPA.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#call-of-duty-zombies"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#call-of-duty-zombies",
+      "blurb": "Hold off waves of the undead in the iPhone version of Call of Duty’s Zombies mode. Every round buys you another chance to spend your points on weapons or open up more of the map."
     },
     {
       "id": "castlevania-puzzle-encore-of-the-night",
@@ -159,9 +128,8 @@
       ],
       "edition": "v1.0.10 / iOS 3.0",
       "files": "`Castlevania_Puzzle__Encore_of_the_Night_1.0.10_ios_3.0.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/Castlevania_Puzzle__Encore_of_the_Night_1.0.10_ios_3.0/Castlevania_Puzzle__Encore_of_the_Night_1.0.10_ios_3.0.ipa) · [View source page](https://archive.org/details/Castlevania_Puzzle__Encore_of_the_Night_1.0.10_ios_3.0)",
-      "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#castlevania-puzzle-encore-of-the-night"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#castlevania-puzzle-encore-of-the-night",
+      "blurb": "Guiding Alucard through Dracula’s castle means winning falling-block duels. Chain matches, build up your equipment and work your way through a puzzle RPG that uses characters and rooms from Symphony of the Night."
     },
     {
       "id": "chaos-rings",
@@ -171,9 +139,8 @@
       ],
       "edition": "v1.1.0 / iOS 3.0",
       "files": "`ChaosRings_v1.1.0_os30.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios_3_ipa/ChaosRings_v1.1.0_os30.ipa) · [View source page](https://archive.org/details/ios_3_ipa)",
-      "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#chaos-rings"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#chaos-rings",
+      "blurb": "Four pairs of fighters are drawn into a tournament at the Ark Arena. Explore between bouts, then decide whether your two characters should act separately or combine their moves in turn-based battles."
     },
     {
       "id": "chokkan-crash",
@@ -183,10 +150,6 @@
       ],
       "edition": "Japanese",
       "files": "`Chokkan_Crash_Bandicoot_doja.zip` · **Original** variant",
-      "source": "[Keitai World Launcher entry](https://wakkatobakka.github.io/doja-archive/games/chokkan-crash-bandicoot--881af37b/index.html)",
-      "sourceStatus": "In Keitai World Launcher, select `Chokkan Crash Bandicoot`.",
-      "instructions": "Use **Original** and load the complete DoJa ZIP.",
-      "credits": "",
       "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-chokkan-crash"
     },
     {
@@ -197,11 +160,8 @@
       ],
       "edition": "English",
       "files": "`Contra-4_BREW_EN.zip`",
-      "source": "[Choose English BREW download](https://www.myabandonware.com/game/contra-4-wdz)",
-      "sourceStatus": "The current My Abandonware BREW download matches the original `Contra-4_BREW_EN.zip` from the saved download history byte for byte.",
-      "instructions": "Under **BREW version**, download the English game file and load the complete ZIP intact.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-contra-4-redux"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-contra-4-redux",
+      "blurb": "Rush through side-scrolling stages with enemy fire coming from every direction. The BREW edition of Contra 4 brings the series’ jump-and-shoot rhythm and weapon pickups to a keypad phone."
     },
     {
       "id": "crash-bandicoot",
@@ -211,11 +171,8 @@
       ],
       "edition": "English · original v1.9",
       "files": "`Crash-Bandicoot_ExEn_EN.exn`",
-      "source": "[Choose ExEn download](https://www.myabandonware.com/game/crash-bandicoot-yy7)",
-      "sourceStatus": "The listed edition and 110,536-byte size match the saved Omni original.",
-      "instructions": "Choose the ExEn download, then Load Game → select the EXN. Omni prepares ExEn platform support on first use; connect once, then reuse its offline cache.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-crash-bandicoot"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-crash-bandicoot",
+      "blurb": "Guide Crash across side-scrolling stages full of crates, gaps and enemies waiting on the other side of a jump. A quick spin clears the space in front of you, and there’s usually another crate just out of reach."
     },
     {
       "id": "crash-nitro-kart",
@@ -225,11 +182,8 @@
       ],
       "edition": "Classic N-Gage edition",
       "files": "`Crash Nitro Kart.rar`",
-      "source": "[Download RAR](https://archive.org/download/ngagecrackedgamescollection/N-Gage%20cracked%20games%20collection.rar/N-Gage%20cracked%20games%20collection%2FCrash%20Nitro%20Kart.rar)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "Extract the named game archive from the outer collection and load it intact. This is the classic N-Gage game; Crash Bandicoot Nitro Kart 3D for N-Gage 2.0 is a different release.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-crash-nitro-kart"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-crash-nitro-kart",
+      "blurb": "Hop into a kart with Crash and his rivals for the original N-Gage edition of Nitro Kart. Take the corners cleanly, grab a power-up and save it for the racer who keeps getting past you."
     },
     {
       "id": "ddr-sa",
@@ -239,11 +193,8 @@
       ],
       "edition": "Original v0.4 · boxon · 2006",
       "files": "`DDRSA.jar`",
-      "source": "[Download JAR from boxon](https://kumisuke.jp/boxon/gamessa/ddrsa/DDRSA.jar)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "Load the original `DDRSA.jar`. Omni supplies the original Ni-hao! starter-song content automatically and includes the separately identified Night Shift and Pocket Circuit bridge compositions. No separate starter-song setup is required.",
-      "credits": "boxon created the original game; TAM Music Factory supplied the original sample MIDI. Wakka's bridge restoration and added compositions are identified separately.",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-ddr-sa"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-ddr-sa",
+      "blurb": "Hit the arrows as they reach the targets in boxon’s fan-made rhythm game for Java phones. Start with Ni-hao! and see how long you can hold a streak when the steps start coming faster."
     },
     {
       "id": "dead-rising",
@@ -253,11 +204,8 @@
       ],
       "edition": "v1.0.1 · 176×208",
       "files": "`DeadRising.jar` · 311,535 bytes",
-      "source": "[Choose 2 MB J2ME bundle](https://www.myabandonware.com/game/dead-rising-wc4)",
-      "sourceStatus": "The bundle’s `(a2).jar` matches the saved Omni original byte for byte.",
-      "instructions": "Under **J2ME version**, choose the English **v1.0.1** download listed at **2 MB**. Extract `Dead Rising (2008)(Capcom Interactive, Inc.)(v1.0.1)(a2).jar` and select that JAR in `Load Game`.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-dead-rising"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-dead-rising",
+      "blurb": "Frank West is stuck in a shopping mall full of zombies, and whatever’s lying around might keep him alive. This keypad edition turns the mall into a top-down action game with hordes between you and your next objective."
     },
     {
       "id": "dead-space",
@@ -267,9 +215,8 @@
       ],
       "edition": "1.0.3 / iOS 3.0",
       "files": "`Dead_Space_v1.0.3_os30.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios_3_ipa/Dead_Space_v1.0.3_os30.ipa) · [View source page](https://archive.org/details/ios_3_ipa)",
-      "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#dead-space"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#dead-space",
+      "blurb": "Play as Vandal on the Sprawl in a Dead Space story made for iPhone. Follow the corridors into close-quarters Necromorph fights, where a shot to the right limb can buy you just enough room to move."
     },
     {
       "id": "devil-may-cry-dante-x-vergil",
@@ -279,10 +226,6 @@
       ],
       "edition": "English · 240 × 400",
       "files": "`Devil May Cry - Dante x Vergil.zip` (matching copy: `Dante_x_Vergil_BREW.zip`)",
-      "source": "Matching inner ZIP from `DMC - Java ME and BREW Games.7z`",
-      "sourceStatus": "The verified reference ZIP is 1,655,953 bytes and contains `271041/dmc_mas.mod` and `12875/imicro3d.mod`. A public download link for this exact BREW edition is unverified.",
-      "instructions": "If you have the outer 7z collection, extract the named inner ZIP. In Omni 0.6.2 or later, tap Load Game and select the inner ZIP intact. Use the BREW edition for this entry. To hear both music and sound effects, choose Music + Effects from the gameplay menu.",
-      "credits": "Original game by Capcom. Android bridge by Wakkatobakka.",
       "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-devil-may-cry-dante-x-vergil"
     },
     {
@@ -293,10 +236,6 @@
       ],
       "edition": "English · Devil May Cry: DeadShot",
       "files": "`Devil_May_Cry_Deadshot_doja.zip`",
-      "source": "[Keitai World Launcher entry](https://wakkatobakka.github.io/doja-archive/games/devil-may-cry-deadshot--ae689f62/index.html)",
-      "sourceStatus": "In Keitai World Launcher, select `Devil May Cry Deadshot`.",
-      "instructions": "Load the whole ZIP with JAR, JAM and scratchpad.",
-      "credits": "[Individual bridge notes and credits](https://github.com/Wakkatobakka/DeadShot-Bridge)",
       "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-deadshot"
     },
     {
@@ -307,9 +246,8 @@
       ],
       "edition": "1.05.01 / iOS 4.1",
       "files": "`Devil_May_Cry_4_refrain_1.05.01_ios_4.1.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/Devil_May_Cry_4_refrain_1.05.01_ios_4.1/Devil_May_Cry_4_refrain_1.05.01_ios_4.1.ipa) · [View source page](https://archive.org/details/Devil_May_Cry_4_refrain_1.05.01_ios_4.1)",
-      "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#devil-may-cry-4-refrain"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#devil-may-cry-4-refrain",
+      "blurb": "Start as Nero and tear through demons in a touchscreen take on Devil May Cry 4. Mix sword strikes, gunfire and Devil Bringer grabs to pull enemies into the next hit."
     },
     {
       "id": "digital-devil-story-megami-tensei",
@@ -319,11 +257,8 @@
       ],
       "edition": "English",
       "files": "`Digital-Devil-Story-Megami-Tensei_J2ME_EN.jar`",
-      "source": "[Choose English J2ME](https://www.myabandonware.com/game/digital-devil-story-megami-tensei-9sz)",
-      "sourceStatus": "The listed edition and 183,416-byte size match the saved Omni original.",
-      "instructions": "Choose the 179 KB English J2ME download. Load the JAR directly.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-digital-devil-story-megami-tensei"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-digital-devil-story-megami-tensei",
+      "blurb": "Explore a maze of first-person dungeons with demons on both sides of the fight. Talk creatures into joining you and fuse allies into new ones as you push deeper into the labyrinth."
     },
     {
       "id": "dirge-of-cerberus-lost-episode",
@@ -333,10 +268,6 @@
       ],
       "edition": "English patch · complete English 1.0 package",
       "files": "Complete English 1.0 package with game JAR, JAM, scratchpad and all 15 SD chapter JARs.",
-      "source": "[Keitai World Launcher entry](https://wakkatobakka.github.io/doja-archive/games/final-fantasy-7-dirge-of-cerberus-lost-episode--d29675e2/index.html)",
-      "sourceStatus": "In Keitai World Launcher, select `[ENGLISH PATCH] Final Fantasy 7 - Dirge of Cerberus - Lost Episode`.",
-      "instructions": "Get the **English Patch** game download and its **SD Card Data**. Keep the game files and all chapters in one ZIP for Omni. If the SD data comes separately, place the chapter JARs in an `sd/` folder in the ZIP. Load the complete ZIP in Omni.",
-      "credits": "[Individual bridge notes and credits](https://github.com/Wakkatobakka/Dirge-Bridge)",
       "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-dirge-of-cerberus-lost-episode"
     },
     {
@@ -348,11 +279,10 @@
       ],
       "edition": "BREW · English · LG AX830 / iPhone edition",
       "files": "`d2rp.zip` (BREW) or `Doom 2 RPG.ipa` (iPhone).",
-      "source": "[Download BREW ZIP](https://archive.org/download/qualcomm-brew-games/Qualcomm%20BREW%20Games.zip/brew2018%2Fd2rp.zip) · [Download iPhone IPA](https://archive.org/download/Doom2RPG/Doom%202%20RPG.ipa)",
-      "sourceStatus": "The BREW ZIP matches the saved Omni original. The iPhone IPA is listed in the Doom 2 RPG archive.",
-      "instructions": "Find `brew2018/d2rp.zip` in the collection. Keep the game archive intact; Load Game → select it. For iPhone, load the complete IPA. Each edition keeps its own saves.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-doom-ii-rpg"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-doom-ii-rpg",
+      "editionCount": 2,
+      "appleGuideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#doom-ii-rpg",
+      "blurb": "Pick a marine or a scientist and investigate a UAC base on the Moon. Demons take their turns along with you, so every step is a chance to reposition, reach for a better weapon or get cornered."
     },
     {
       "id": "doom-resurrection",
@@ -362,9 +292,8 @@
       ],
       "edition": "v1.0.1 / iOS 2.2.1",
       "files": "`Resurrection_v1.0.1_os221.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios_2_ipa/Resurrection_v1.0.1_os221.ipa) · [View source page](https://archive.org/details/ios_2_ipa)",
-      "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#doom-resurrection"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#doom-resurrection",
+      "blurb": "Fight through a Mars facility where the route is fixed and the aiming is yours. Tilt the iPhone to line up shots and use the touch controls to reload and react when demons rush you."
     },
     {
       "id": "doom-rpg",
@@ -374,11 +303,8 @@
       ],
       "edition": "English",
       "files": "`doomrpg.zip`",
-      "source": "[Download ZIP](https://archive.org/download/doomrpg_brew/doomrpg.zip)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "Choose BREW, not J2ME. Load the original ZIP intact.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-doom-rpg"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-doom-rpg",
+      "blurb": "Investigate a demon-infested Mars base in a first-person RPG that moves one turn at a time. Search rooms, talk to survivors and choose your shots while the monsters advance in steps of their own."
     },
     {
       "id": "doraemon-gadget-rush",
@@ -388,9 +314,8 @@
       ],
       "edition": "1.0.1",
       "files": "`Doraemon Gadget Rush 1.0.1.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios-ipa-collection/Doraemon%20Gadget%20Rush%201.0.1.ipa) · [View source page](https://archive.org/details/ios-ipa-collection)",
-      "instructions": "In Omni, tap Load Game and select the complete original IPA.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#doraemon-gadget-rush"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#doraemon-gadget-rush",
+      "blurb": "Alien gadget thieves have raided Doraemon’s stash. Draw a path through same-colored gems to attack the thieves and win the gadgets back."
     },
     {
       "id": "dragon-island",
@@ -400,11 +325,8 @@
       ],
       "edition": "English · Macrospace v1.0.2 · 240×320",
       "files": "`DragonIsland_320.rar`",
-      "source": "[Download RAR](https://archive.org/download/qualcomm-brew-games/Qualcomm%20BREW%20Games.zip/brew2010%2FDragonIsland_320.rar)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "Find `brew2010/DragonIsland_320.rar` in the collection. Keep the game archive intact; Load Game → select it.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-dragon-island"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-dragon-island",
+      "blurb": "Cross a series of islands on the way to a showdown with a dragon. Jump between ledges, grab fruit along the way and throw an axe at anything that tries to stop you."
     },
     {
       "id": "dragon-sword",
@@ -414,11 +336,8 @@
       ],
       "edition": "English · v1.0.0 · 240×320",
       "files": "`DragonSword.rar`",
-      "source": "[Download RAR](https://archive.org/download/qualcomm-brew-games/Qualcomm%20BREW%20Games.zip/brew2010%2FDragonSword.rar)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "Find `brew2010/DragonSword.rar` in the collection. Keep the game archive intact; Load Game → select it.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-dragon-sword"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-dragon-sword",
+      "blurb": "Choose a name using the old multi-tap keypad, then send your character into the world of this BREW fantasy RPG. Follow the opening conversations, explore the map and see where the road out of town takes you."
     },
     {
       "id": "driv3r",
@@ -428,11 +347,8 @@
       ],
       "edition": "BREW edition",
       "files": "`Driv3r.rar`",
-      "source": "[Download RAR](https://archive.org/download/qualcomm-brew-games/Qualcomm%20BREW%20Games.zip/brew2010%2FDriv3r.rar)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "Find `brew2010/Driv3r.rar` in the collection. Keep the game archive intact; Load Game → select it.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-driv3r"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-driv3r",
+      "blurb": "Take Tanner through city streets in a top-down version of Driver’s police chases. The view lets you see the next corner coming while you try to lose the cars already on your tail."
     },
     {
       "id": "duke-nukem-3d",
@@ -442,11 +358,8 @@
       ],
       "edition": "BREW edition",
       "files": "`DukeNukem3D_114.rar`",
-      "source": "[Download RAR](https://archive.org/download/qualcomm-brew-games/Qualcomm%20BREW%20Games.zip/brew2010%2FDukeNukem3D_114.rar)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "Find `brew2010/DukeNukem3D_114.rar` in the collection. Keep the game archive intact; Load Game → select it. This entry is BREW; an ExEn Duke download is a different edition.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-duke-nukem-3d"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-duke-nukem-3d",
+      "blurb": "Clear alien-infested corridors in MachineWorks’ first-person Duke Nukem for BREW handsets. Pick up weapons and hunt down keycards as a layout adapted for keypad phones unfolds around you."
     },
     {
       "id": "dungeon-hunter-ii",
@@ -456,9 +369,8 @@
       ],
       "edition": "1.0.0",
       "files": "`Dungeon Hunter 2 1.0.0.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios-ipa-collection/Dungeon%20Hunter%202%201.0.0.ipa) · [View source page](https://archive.org/details/ios-ipa-collection)",
-      "instructions": "In Omni, tap Load Game and select the complete original IPA.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#dungeon-hunter-ii"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#dungeon-hunter-ii",
+      "blurb": "Go dungeon crawling as a warrior, rogue or mage, collecting gear and unlocking skills along the way. Each class gives you a different way to handle a room full of monsters when the door opens."
     },
     {
       "id": "earthworm-jim-special-edition",
@@ -468,11 +380,8 @@
       ],
       "edition": "English",
       "files": "`Earthworm-Jim-Special-Edition_BREW_EN.zip`",
-      "source": "[Choose English BREW download](https://www.myabandonware.com/game/earthworm-jim-special-edition-wa0)",
-      "sourceStatus": "The current My Abandonware BREW download matches the saved Omni original byte for byte.",
-      "instructions": "Under **BREW version**, download the English game file and load the complete ZIP intact. `Earthworm Jim.jar` is the separate Java edition.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-earthworm-jim-special-edition"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-earthworm-jim-special-edition",
+      "blurb": "Jim’s power suit gives a regular earthworm a gun, a head whip and a very strange itinerary. Blast your way across side-scrolling levels and use that stretchy head to grab a way across gaps."
     },
     {
       "id": "final-fantasy-vii-snowboarding",
@@ -482,10 +391,6 @@
       ],
       "edition": "English · offline edition",
       "files": "English-patched **Offline** download containing `game-offline-english.jar`, `game-offline-english.jam` and `game-offline-english.sp`.",
-      "source": "[Keitai World Launcher entry](https://wakkatobakka.github.io/doja-archive/games/final-fantasy-7-snowboarding--9d7097ec/index.html)",
-      "sourceStatus": "In Keitai World Launcher, select `[ENGLISH PATCH] Final Fantasy VII Snowboarding`.",
-      "instructions": "Choose the English Patch entry’s **Offline** variant. Keep all three files together and load the ZIP.",
-      "credits": "[Individual bridge notes and credits](https://github.com/Wakkatobakka/FFVII-Snowboarding-Bridge)",
       "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-final-fantasy-vii-snowboarding"
     },
     {
@@ -496,9 +401,8 @@
       ],
       "edition": "v1.2 / iOS 6.0",
       "files": "`FlappyBird 1.2.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios-ipa-collection/FlappyBird%201.2.ipa) · [View source page](https://archive.org/details/ios-ipa-collection)",
-      "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#flappy-bird"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#flappy-bird",
+      "blurb": "Each tap sends the bird upward, and gravity takes care of the rest. Find a rhythm that carries you through the gaps in an endless line of pipes, one point at a time."
     },
     {
       "id": "garou-mark-of-the-wolves",
@@ -508,9 +412,8 @@
       ],
       "edition": "v1.0 / iOS 7.0",
       "files": "`GAROU MARK OF THE WOLVES 1.0.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios-ipa-collection/GAROU%20MARK%20OF%20THE%20WOLVES%201.0.ipa) · [View source page](https://archive.org/details/ios-ipa-collection)",
-      "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#garou-mark-of-the-wolves"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#garou-mark-of-the-wolves",
+      "blurb": "Terry Bogard and Rock Howard face a new generation of fighters in SNK’s Fatal Fury follow-up. Time a Just Defend to turn a blocked hit into an opening and pick where your T.O.P. boost will kick in."
     },
     {
       "id": "god-of-war-betrayal",
@@ -520,11 +423,8 @@
       ],
       "edition": "Nokia 352×416 · v1.4.58 · English, French, Spanish, German, Italian, Portuguese",
       "files": "`God of War - Betrayal [1.4.58] [LockedRes] [352x416] [En,Fr,Es,De,It,Pt].jar` inside `God of War - Betrayal.zip`.",
-      "source": "[Download multi-edition ZIP](https://archive.org/download/j2me-hipnosis/God%20of%20War%20-%20Betrayal.zip)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "The ZIP contains multiple handset versions. Extract the named 352×416 v1.4.58 JAR and select that JAR in Load Game.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-god-of-war-betrayal"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-god-of-war-betrayal",
+      "blurb": "Someone frames Kratos for a killing, and he carves a path through Greece to find out who. Swing the Blades of Athena through a side-scrolling adventure full of monsters, traps and climbing."
     },
     {
       "id": "gta-vice-city",
@@ -534,9 +434,8 @@
       ],
       "edition": "1.3 / iOS 4.3",
       "files": "`Grand Theft Auto Vice City 1.3.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios-ipa-collection/Grand%20Theft%20Auto%20Vice%20City%201.3.ipa) · [View source page](https://archive.org/details/ios-ipa-collection)",
-      "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#gta-vice-city"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#gta-vice-city",
+      "blurb": "After a deal goes bad, Tommy Vercetti has to work his way back up through a city full of people willing to sell him out. Drive across Vice City, take jobs and spend the time between missions finding your own trouble."
     },
     {
       "id": "hexic",
@@ -546,9 +445,8 @@
       ],
       "edition": "Zune HD",
       "files": "`Hexic_Zune_EN.zip`",
-      "source": "Use your matching original Zune HD ZIP.",
-      "instructions": "In Omni, tap `Load Game` and select the intact ZIP.",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-hexic"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-hexic",
+      "blurb": "Rotate three neighboring hexagons at a time to bring matching colors together. Once you start seeing flowers in the grid, you can plan several turns ahead for bigger combinations."
     },
     {
       "id": "infinity-blade-ii",
@@ -558,9 +456,8 @@
       ],
       "edition": "9059.4 / iOS 3.2",
       "files": "`Infinity Blade II 9059.4.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios-ipa-collection/Infinity%20Blade%20II%209059.4.ipa) · [View source page](https://archive.org/details/ios-ipa-collection)",
-      "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#infinity-blade-ii"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#infinity-blade-ii",
+      "blurb": "Take Siris into a fortress full of armored opponents and fight them with swipes, parries and dodges. Pick a weapon style and build up your gear as each duel teaches you a new attack pattern."
     },
     {
       "id": "kingdom-hearts-coded",
@@ -568,12 +465,8 @@
       "platforms": [
         "DoCoMo STAR"
       ],
-      "edition": "Original Japanese release · recovered STAR game and SD data",
-      "files": "STAR game ZIP (with `Kingdom_Hearts_Coded.jam`, `Kingdom_Hearts_Coded.jar`, and `Kingdom_Hearts_Coded.sp`) and recovered `Kingdom_Hearts_Coded_sdcarddata.zip`",
-      "source": "[Keitai World Launcher](https://keitaiarchive.org/downloads.html)",
-      "sourceStatus": "Search the launcher for Kingdom Hearts Coded. Choose the full game and its recovered SD data. Side Episode and Kingdom Hearts V CAST have their own files.",
-      "instructions": "In Omni 0.6.2 or later, tap Load Game and select the STAR game ZIP and SD-data ZIP together. Omni also accepts the matching originals combined in one ZIP. Keep the game and recovered SD contents together. The first import prepares the STAR program and audio.",
-      "credits": "Original game by Square Enix. [Yuvi and the Keitai recovery team](https://medium.com/@yuviapp/the-big-one-saving-kingdom-hearts-coded-from-keitai-jail-2ff715e4ea18) recovered the phone release. Desktop STAR support by the [openDoJa contributors](https://github.com/GrenderG/openDoJa). Omni’s English overlay is an independent, heavily AI-assisted effort. Aid1043 translated the demo and has worked on a separate translation of the original.",
+      "edition": "Original Japanese release · Online STAR and recovered SD data",
+      "files": "Kingdom_Hearts_Coded_STAR_and_SD.zip · Kingdom_Hearts_Coded_Star.zip · Kingdom_Hearts_Coded_sdcarddata.zip · Kingdom_Hearts_Coded.jam · Kingdom_Hearts_Coded.jar · Kingdom_Hearts_Coded.sp",
       "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-kingdom-hearts-coded"
     },
     {
@@ -584,11 +477,8 @@
       ],
       "edition": "English · recovered chapters",
       "files": "`khvc_original.zip`",
-      "source": "[Download ZIP from Drive](https://drive.usercontent.google.com/download?id=15vA80gl_MJCKEUyAm8aFytDU8vwz0KiM&export=download)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "Use the fuller original archive, including the Swerve engine, descriptor and chapter data. The separate engine-only ZIP or smaller Chapter 1 download is not an equivalent complete input.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-kingdom-hearts-v-cast"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-kingdom-hearts-v-cast",
+      "blurb": "Sora wakes up on Swashbuckler’s Island without Donald or Goofy and gets help from a talking parrot named Caw. Scavenge for raft parts and fight Heartless in the recovered chapters of this 3D Verizon phone adventure."
     },
     {
       "id": "lost-in-blue-mobile",
@@ -598,11 +488,8 @@
       ],
       "edition": "Japanese · Marina & Riku · Patched",
       "files": "`Lost_in_Blue_Mobile_-_Marina___Riku-hen_doja.7z` · **Patched** variant",
-      "source": "[Keitai World Launcher entry](https://wakkatobakka.github.io/doja-archive/games/lost-in-blue-mobile-marina-riku-hen--a9ceb499/index.html)",
-      "sourceStatus": "In Keitai World Launcher, select `Lost in Blue Mobile - Marina & Riku-hen`.",
-      "instructions": "Use the **Patched** variant. Keep the JAR, JAM and scratchpad together. Load the complete 7z from the launcher, or keep the Patched folder’s files together in a ZIP.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-lost-in-blue-mobile"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-lost-in-blue-mobile",
+      "blurb": "Help Marina and Riku make a life on a deserted island. Look for food and useful supplies, then balance exploring further from camp with having enough to get through the day."
     },
     {
       "id": "mass-effect-galaxy",
@@ -612,8 +499,6 @@
       ],
       "edition": "v1.1 / iOS 2.2.1 · English text",
       "files": "`Mass_Effect_Galaxy_1.1_ios_2.2.1.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/Mass_Effect_Galaxy_1.1_ios_2.2.1/Mass_Effect_Galaxy_1.1_ios_2.2.1.ipa) · [View source page](https://archive.org/details/Mass_Effect_Galaxy_1.1_ios_2.2.1)",
-      "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
       "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#mass-effect-galaxy"
     },
     {
@@ -624,9 +509,8 @@
       ],
       "edition": "1.0.1 / iOS 3.0",
       "files": "`ME_Infiltrator_v1.0.1_os30.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios_3_ipa/ME_Infiltrator_v1.0.1_os30.ipa) · [View source page](https://archive.org/details/ios_3_ipa)",
-      "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#mass-effect-infiltrator"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#mass-effect-infiltrator",
+      "blurb": "Play as Randall Ezno, a Cerberus operative who turns against his own organization. Take cover, pick targets and use biotics alongside your guns in this third-person Mass Effect spin-off."
     },
     {
       "id": "mega-man-rush-marine",
@@ -636,10 +520,6 @@
       ],
       "edition": "English · v1.1.11",
       "files": "`Mega-Man-Rush-Marine_BREW_EN_Capcom-1111.zip`",
-      "source": "[Choose BREW 1.1.11](https://www.myabandonware.com/game/mega-man-rush-marine-vw9)",
-      "sourceStatus": "The listed edition and 202,374-byte size match the saved Omni original.",
-      "instructions": "Choose English BREW **1.1.11** (198 KB on the source page). Load the complete ZIP.",
-      "credits": "[Individual bridge notes and credits](https://github.com/Wakkatobakka/Rush-Marine-Bridge)",
       "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-mega-man-rush-marine"
     },
     {
@@ -650,10 +530,6 @@
       ],
       "edition": "English · US full game",
       "files": "`mgsmobile_us_full_unsigned.zip`",
-      "source": "[Download US BREW ZIP](https://archive.org/download/mgsmobile_us_full_unsigned/mgsmobile_us_full_unsigned.zip)",
-      "sourceStatus": "The source ZIP matches the saved US full-game BREW original.",
-      "instructions": "Keep the complete US BREW ZIP intact and select it in `Load Game`.",
-      "credits": "",
       "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-metal-gear-solid-mobile"
     },
     {
@@ -664,9 +540,8 @@
       ],
       "edition": "v1.0.0 / iOS 2.0",
       "files": "`Metal Gear Solid Touch (US) (V1.0.0) (iOS2.0).ipa`",
-      "source": "[Download original IPA](https://archive.org/download/1-metal-gean-solid-touch/Metal%20Gear%20Solid%20Touch%20%28US%29%20%28V1.0.0%29%20%28iOS2.0%29.ipa) · [View source page](https://archive.org/details/1-metal-gean-solid-touch)",
-      "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#metal-gear-solid-touch"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#metal-gear-solid-touch",
+      "blurb": "Relive battles from Metal Gear Solid 4 as a touchscreen shooting gallery. Pop up from cover to take a shot, pinch to scope in and keep an eye on which targets are about to fire back."
     },
     {
       "id": "mirrors-edge",
@@ -676,9 +551,8 @@
       ],
       "edition": "1.4.72",
       "files": "`Mirror's Edge 1.4.72.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios-ipa-collection/Mirror%27s%20Edge%201.4.72.ipa) · [View source page](https://archive.org/details/ios-ipa-collection)",
-      "instructions": "In Omni, tap Load Game and select the complete original IPA.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#mirrors-edge"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#mirrors-edge",
+      "blurb": "Carry a message across the city as Faith, chaining wall runs, jumps and slides along the way. The iPhone edition puts her on a side-scrolling route where keeping your momentum makes the next rooftop easier to reach."
     },
     {
       "id": "monster-hunter-i",
@@ -688,11 +562,9 @@
       ],
       "edition": "English patch and Japanese · one title with two language editions",
       "files": "`ENGLISH_PATCH__Monster_Hunter_i_for_SH_doja.zip` for English or `Monster_Hunter_i_for_SH_doja.zip` for Japanese.",
-      "source": "[Keitai World Launcher entry](https://wakkatobakka.github.io/doja-archive/games/monster-hunter-i-for-sh--c05e73b0/index.html)",
-      "sourceStatus": "In Keitai World Launcher, select `[ENGLISH PATCH] Monster Hunter i for SH` or `Monster Hunter i for SH`.",
-      "instructions": "For English, choose the **English Patch** entry. For Japanese, use the **Sideloadable** variant. Load the complete DoJa archive. Omni groups the two editions under one game.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-monster-hunter-i"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-monster-hunter-i",
+      "editionCount": 2,
+      "blurb": "Take hunting jobs in Capcom’s Japanese flip-phone Monster Hunter. Head out into the field for supplies and monsters, then carry what you bring home into your next quest."
     },
     {
       "id": "monster-hunter-dynamic-hunting",
@@ -702,9 +574,8 @@
       ],
       "edition": "1.03.00 / iOS 4.1",
       "files": "`MONSTER HUNTER Dynamic Hunting 1.03.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios-ipa-collection/MONSTER%20HUNTER%20Dynamic%20Hunting%201.03.ipa) · [View source page](https://archive.org/details/ios-ipa-collection)",
-      "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#monster-hunter-dynamic-hunting"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#monster-hunter-dynamic-hunting",
+      "blurb": "Pick a weapon and take on one monster at a time before the clock runs out in Capcom’s 2011 iPhone game. Dodge with a two-finger swipe, strike when you see an opening, and turn the parts you bring back into gear for the next hunt."
     },
     {
       "id": "mushihimesama-gaiden",
@@ -714,9 +585,8 @@
       ],
       "edition": "DoJa · Japanese",
       "files": "`Mushihimesama_Gaiden_doja.zip`",
-      "source": "[Keitai World Launcher entry](https://wakkatobakka.github.io/doja-archive/games/mushihimesama-gaiden--aa7c5a9c/index.html)",
-      "instructions": "Find the Japanese Mushihimesama Gaiden entry in Keitai World Launcher. Import the complete DoJa ZIP.",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-mushihimesama-gaiden"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-mushihimesama-gaiden",
+      "blurb": "Walk into a forest full of bugs and bullet patterns in Cave’s flip-phone Mushihimesama side story. The overhead stages let you move through the area in any direction, so you can pick your way into a fight at your own pace."
     },
     {
       "id": "mutant-alert",
@@ -726,11 +596,8 @@
       ],
       "edition": "English · v1.2",
       "files": "`Mutant-Alert_ExEn_EN.exn`",
-      "source": "[Choose ExEn download](https://www.myabandonware.com/game/mutant-alert-yym)",
-      "sourceStatus": "The listed edition and 127,928-byte size match the saved Omni original.",
-      "instructions": "Choose the ExEn download, then Load Game → select the EXN. Omni prepares ExEn platform support on first use; connect once, then reuse its offline cache.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-mutant-alert"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-mutant-alert",
+      "blurb": "You’re a scientist trying to get out of a lab full of creatures you helped create. Fight through the corridors in a real-time first-person shooter made for the ExEn keypad."
     },
     {
       "id": "nova-hd",
@@ -740,9 +607,8 @@
       ],
       "edition": "N.O.V.A. HD 1.0.7 (iPad / iOS 3.2)",
       "files": "`N.O.V.A. - Near Orbit Vanguard Alliance HD 1.0.7.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios-ipa-collection/N.O.V.A.%20-%20Near%20Orbit%20Vanguard%20Alliance%20HD%201.0.7.ipa) · [View source page](https://archive.org/details/ios-ipa-collection)",
-      "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#nova-hd"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#nova-hd",
+      "blurb": "Suit up as Kal Wardin and take on an alien threat in Gameloft’s first N.O.V.A. campaign. This is the iPad HD edition, with touchscreen movement and aiming across space stations and alien battlegrounds."
     },
     {
       "id": "need-for-speed-carbon",
@@ -753,11 +619,8 @@
       ],
       "edition": "Portuguese (Brazil) · Domine a Cidade",
       "files": "`Need For Speed - Carbon - Domine a Cidade.zip`",
-      "source": "[Download Zeebo ZIP](https://archive.org/download/zeebo-arquivista/Need%20For%20Speed%20-%20Carbon%20-%20Domine%20a%20Cidade.zip)",
-      "sourceStatus": "The archive’s published checksum matches the saved Omni original.",
-      "instructions": "Load the matching complete Zeebo/BREW archive. PC, console, Android and J2ME editions are different inputs.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-need-for-speed-carbon"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-need-for-speed-carbon",
+      "blurb": "Build a street racing crew and take back the city one territory at a time. The Zeebo edition, Domine a Cidade, follows the Own the City branch of Carbon, where racing rivals is how you grow your turf."
     },
     {
       "id": "nowhere",
@@ -767,11 +630,8 @@
       ],
       "edition": "English · Sony Ericsson K790 · v01.00.05",
       "files": "`Nowhere_J2ME_EN_v010005-Sony-Ericsson-K790.jar`",
-      "source": "[Choose Sony Ericsson K790](https://www.myabandonware.com/game/nowhere-w3p)",
-      "sourceStatus": "The listed edition and 199,672-byte size match the saved Omni original.",
-      "instructions": "Choose **Sony Ericsson K790** under English **v01.00.05** (195 KB). Load the JAR directly.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-nowhere"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-nowhere",
+      "blurb": "Follow Lucas and John through two interlocking stories in a psychological horror game for Java phones. Search rooms and piece together what’s happening as the game shifts between their worlds."
     },
     {
       "id": "orcs-elves-ii",
@@ -781,11 +641,8 @@
       ],
       "edition": "English · v7.0.41",
       "files": "`oe2.zip` (same file as `Orcs-Elves-II_BREW_EN_Electronic-Arts-7041.zip`)",
-      "source": "[Download BREW ZIP](https://archive.org/download/qualcomm-brew-games/Qualcomm%20BREW%20Games.zip/brew2018%2Foe2.zip)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "Load the complete BREW ZIP.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-orcs-elves-ii"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-orcs-elves-ii",
+      "blurb": "A young thief named Valin gets his hands on a talking wand and winds up in a fight for his home. Pick a route through the dungeons, where movement, spells and attacks all take turns."
     },
     {
       "id": "phoenix-wright-ace-attorney",
@@ -795,9 +652,8 @@
       ],
       "edition": "1.0",
       "files": "`Phoenix Wright Ace Attorney iphone 1.0.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios-ipa-collection/Phoenix%20Wright%20Ace%20Attorney%20iphone%201.0.ipa) · [View source page](https://archive.org/details/ios-ipa-collection)",
-      "instructions": "In Omni, tap Load Game and select the complete original IPA.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#phoenix-wright-ace-attorney"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#phoenix-wright-ace-attorney",
+      "blurb": "Defend your clients by digging up evidence and finding the holes in witness testimony. Build a case during the investigation, then wait for exactly the wrong thing to be said on the stand."
     },
     {
       "id": "pocket-kingdom-own-the-world",
@@ -807,11 +663,8 @@
       ],
       "edition": "USA / Europe · English, French, German, Spanish, Italian · 08.11.2004",
       "files": "`Pocket-Kingdom-Own-the-World_N-Gage_EN-FR-DE-ES-IT_USA-Europe-EnFrDeEsIt-08112004.zip`",
-      "source": "[Choose USA/Europe 08.11.2004](https://www.myabandonware.com/game/pocket-kingdom-own-the-world-ms1)",
-      "sourceStatus": "The listed edition and 11,193,539-byte size match the saved Omni original.",
-      "instructions": "Choose the USA/Europe 08.11.2004 N-Gage download matching the named ZIP, then load it intact. The separately listed Review Kit packages are different downloads.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-pocket-kingdom-own-the-world"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-pocket-kingdom-own-the-world",
+      "blurb": "Recruit units, equip them and scout for rival kingdoms in Sega’s strategy RPG. The troops fight on their own once battle starts, so a lot hangs on who you brought and what you gave them."
     },
     {
       "id": "predators",
@@ -821,9 +674,8 @@
       ],
       "edition": "1.0",
       "files": "`Predators 1.0.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios-ipa-collection/Predators%201.0.ipa) · [View source page](https://archive.org/details/ios-ipa-collection)",
-      "instructions": "In Omni, tap Load Game and select the complete original IPA.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#predators"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#predators",
+      "blurb": "Take the role of a Predator and hunt the people dropped into your territory. Use the creature’s vision modes and weapons to stalk your targets, then close in and claim the trophy."
     },
     {
       "id": "prey-invasion",
@@ -833,9 +685,8 @@
       ],
       "edition": "Prey Invasion 1.0 (iPhone OS 2.1)",
       "files": "`Prey_Invasion_1.0_ios_2.1.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/Prey_Invasion_1.0_ios_2.1/Prey_Invasion_1.0_ios_2.1.ipa) · [View source page](https://archive.org/details/Prey_Invasion_1.0_ios_2.1)",
-      "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#prey-invasion"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#prey-invasion",
+      "blurb": "Play as Tommy aboard an alien ship that rarely keeps the floor under your feet. Walk along walls and slip into spirit form to get through the ship’s traps and fights."
     },
     {
       "id": "quake-ii",
@@ -846,11 +697,8 @@
       ],
       "edition": "Portuguese (Brazil)",
       "files": "`Quake 2.zip`",
-      "source": "[Download Zeebo ZIP](https://archive.org/download/zeebo-arquivista/Quake%202.zip)",
-      "sourceStatus": "The archive’s published checksum matches the saved Omni original.",
-      "instructions": "Use the Zeebo/BREW original, not the PC, console or Java game. Keep the original ZIP intact.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-quake-ii"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-quake-ii",
+      "blurb": "Fight the Strogg through industrial corridors and military installations in the Zeebo release of Quake II. Carry out objectives, hunt down supplies and keep moving when the machinery opens up another route."
     },
     {
       "id": "rage-hd",
@@ -860,9 +708,8 @@
       ],
       "edition": "1.21",
       "files": "`Rage HD 1.21.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios-ipa-collection/Rage%20HD%201.21.ipa) · [View source page](https://archive.org/details/ios-ipa-collection)",
-      "instructions": "In Omni, tap Load Game and select the complete original IPA.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#rage-hd"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#rage-hd",
+      "blurb": "Enter Mutant Bash TV, where the cameras follow you through arenas packed with enemies. The game moves you through each set while you shoot mutants, grab supplies and aim for the targets that raise your score."
     },
     {
       "id": "ratchet-clank-going-mobile",
@@ -872,11 +719,8 @@
       ],
       "edition": "English · v1.0.10",
       "files": "`Ratchet-Clank-Going-Mobile_J2ME_EN_v1010.jar` · 247,872 bytes",
-      "source": "[Choose first v1.0.10](https://www.myabandonware.com/game/ratchet-clank-going-mobile-wvd)",
-      "sourceStatus": "The listed edition and 247,872-byte size match the saved Omni original.",
-      "instructions": "Choose the **first** English v1.0.10 (242 KB) entry. The second v1.0.10 is 247,925 bytes. Load the 247,872-byte JAR directly.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-ratchet-clank-going-mobile"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-ratchet-clank-going-mobile",
+      "blurb": "Ratchet and Clank get sucked into a vid-comic on the phone you’re holding. Run and jump through its side-scrolling stages, grab bolts and use the pair’s weapons and gadgets to find a way back out."
     },
     {
       "id": "resident-evil-4",
@@ -887,10 +731,6 @@
       ],
       "edition": "Spanish / Portuguese",
       "files": "`Resident-Evil-4-Mobile-Edition_Zeebo_ES-PT.zip`",
-      "source": "[Choose Zeebo download](https://www.myabandonware.com/game/resident-evil-4-mobile-edition-t3v)",
-      "sourceStatus": "The listed edition and 3,921,407-byte size match the saved Omni original.",
-      "instructions": "Choose the **Zeebo** download at the linked source and load that ZIP intact.",
-      "credits": "",
       "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-resident-evil-4"
     },
     {
@@ -901,11 +741,8 @@
       ],
       "edition": "Nokia 5320 compatibility profile",
       "files": "`Resident.Evil.Degeneration.n-gage`",
-      "source": "[Download .n-gage](https://archive.org/download/Dance.Fabulous.nGage/N-Gage%202.0/Games/Full/Resident.Evil.Degeneration.n-gage)",
-      "sourceStatus": "The archive’s published checksum matches the saved Omni original.",
-      "instructions": "Load the matching full `.n-gage` package directly. Omni prepares the required platform support automatically. A J2ME Resident Evil: Degeneration JAR is a different edition.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-resident-evil-degeneration"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-resident-evil-degeneration",
+      "blurb": "Leon Kennedy arrives at Harvardville Airport in the middle of a zombie outbreak. This N-Gage 2.0 edition puts you behind his shoulder as he searches the terminal and tries to get survivors clear."
     },
     {
       "id": "resident-evil-genesis",
@@ -915,10 +752,6 @@
       ],
       "edition": "English",
       "files": "`REGenesis.rar`",
-      "source": "[Download RAR](https://archive.org/download/qualcomm-brew-games/Qualcomm%20BREW%20Games.zip/brew2010%2FREGenesis.rar)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "Load `REGenesis.rar` intact. The collection’s `ResidentEvil.rar` is a separate package.",
-      "credits": "",
       "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-resident-evil-genesis"
     },
     {
@@ -929,11 +762,8 @@
       ],
       "edition": "Glu Mobile · v1.0.0 · English · 240×320",
       "files": "`residentev_3lwb4anw.jar` · 853,715 bytes",
-      "source": "[Choose Phoneky JAR](https://mobile.phoneky.com/games/?s=download&id=j4j23480)",
-      "sourceStatus": "The Phoneky download matches the saved Omni original byte for byte.",
-      "instructions": "On Phoneky, tap “Download Game,” then “Alternative Download Link” when the download box opens. Close any full-page ad and load the downloaded JAR directly in Omni.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-resident-evil-uprising"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-resident-evil-uprising",
+      "blurb": "Follow Claire Redfield and Leon Kennedy through a zombie outbreak in Raccoon City. This keypad retelling of Resident Evil 2 plays from above, with rooms to search and puzzles between the fights."
     },
     {
       "id": "rockman-great-adventure-on-5-islands",
@@ -943,11 +773,8 @@
       ],
       "edition": "English patch · Localized",
       "files": "`ENGLISH_PATCH-Localized__Rockman_DASH__Great_Adventure_on_5_Islands_doja.zip`",
-      "source": "[Keitai World Launcher entry](https://wakkatobakka.github.io/doja-archive/games/rockman-dash-great-adventure-on-5-islands--ad429f85/index.html)",
-      "sourceStatus": "In Keitai World Launcher, select `[ENGLISH PATCH-Localized] Rockman DASH, Great Adventure on 5 Islands`.",
-      "instructions": "Choose **English Patch, Localized**. Keep the complete DoJa package together and load the ZIP.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-rockman-great-adventure-on-5-islands"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-rockman-great-adventure-on-5-islands",
+      "blurb": "Take Mega Man Volnutt on a tour of five islands between the first two Mega Man Legends games. Lock onto enemies, craft special weapons and take side jobs in an episodic 3D adventure made for i-mode phones."
     },
     {
       "id": "rolling-with-katamari",
@@ -957,11 +784,8 @@
       ],
       "edition": "English",
       "files": "`Katamari.rar`",
-      "source": "[Download BREW RAR](https://archive.org/download/qualcomm-brew-games/Qualcomm%20BREW%20Games.zip/brew2010%2FKatamari.rar)",
-      "sourceStatus": "The three game files required by Omni match the release’s import fingerprints.",
-      "instructions": "Load `Katamari.rar` intact. This bridge still has a known early progression blocker.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-rolling-with-katamari"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-rolling-with-katamari",
+      "blurb": "Roll up whatever your katamari is big enough to grab, then come back for the stuff that dwarfed it a minute ago. The BREW game plays out in isometric spaces where the route you take matters as much as what you pick up."
     },
     {
       "id": "samurai-ii-vengeance",
@@ -971,9 +795,8 @@
       ],
       "edition": "Samurai II 1.0.1 (iOS 3.2)",
       "files": "`Samurai2 1.0.1.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios-ipa-collection/Samurai2%201.0.1.ipa) · [View source page](https://archive.org/details/ios-ipa-collection)",
-      "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#samurai-ii-vengeance"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#samurai-ii-vengeance",
+      "blurb": "Follow Daisuke on a quest for revenge through villages and enemy strongholds. Roll clear of sword strikes, then step back in with a combo when the next attacker leaves an opening."
     },
     {
       "id": "silent-hill-orphan",
@@ -983,11 +806,8 @@
       ],
       "edition": "240×320 · six original languages",
       "files": "`silenthill.jar` (the supplied copy was named `silenthill.jar.zip`).",
-      "source": "[Get silenthill.jar](https://www.mediafire.com/file/27xqe2zxd01caj5/silenthill.jar/file)",
-      "sourceStatus": "This is the recorded original download page. Its listed JAR size matches the saved original. The download itself was unavailable for a fresh file check.",
-      "instructions": "Load silenthill.jar. If your copy is named silenthill.jar.zip, it is already the Java archive: rename it to silenthill.jar, rather than extracting all of its internal files.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-silent-hill-orphan"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-silent-hill-orphan",
+      "blurb": "Return to an abandoned orphanage and search for clues about what happened there. Move a cursor around first-person scenes to inspect objects, open doors and slowly piece together what connects the survivors."
     },
     {
       "id": "silent-hill-the-escape",
@@ -997,8 +817,6 @@
       ],
       "edition": "iOS 1.0.0 / iPhone OS 2.0",
       "files": "`SilentHillTheEscape.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/SilentHillTheEscape/SilentHillTheEscape.ipa) · [View source page](https://archive.org/details/SilentHillTheEscape)",
-      "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
       "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#silent-hill-the-escape"
     },
     {
@@ -1009,11 +827,8 @@
       ],
       "edition": "English patch",
       "files": "`ENGLISH_PATCH__Sonic_Jump_doja.zip`",
-      "source": "[Keitai World Launcher entry](https://wakkatobakka.github.io/doja-archive/games/sonic-jump--48b3c9a0/index.html)",
-      "sourceStatus": "In Keitai World Launcher, select `[ENGLISH PATCH] Sonic Jump`.",
-      "instructions": "Use the **English Patch** entry and load the entire DoJa ZIP.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-sonic-jump"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-sonic-jump",
+      "blurb": "Climb upward through stacked platforms and obstacles in Sonic’s original Japanese phone game. Grab rings as you gain height and keep climbing toward another run-in with Dr. Eggman."
     },
     {
       "id": "sonic-n",
@@ -1023,11 +838,8 @@
       ],
       "edition": "Classic N-Gage edition",
       "files": "`SonicN.rar`",
-      "source": "[Download RAR](https://archive.org/download/ngagecrackedgamescollection/N-Gage%20cracked%20games%20collection.rar/N-Gage%20cracked%20games%20collection%2FSonicN.rar)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "Extract `SonicN.rar` from the outer collection, then load that game archive intact. Omni prepares the required platform support automatically.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-sonic-n"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-sonic-n",
+      "blurb": "Play as Sonic, Tails, Knuckles or Amy through the N-Gage adaptation of Sonic Advance. Each character moves through the same side-scrolling stages differently, so a climb with Knuckles can put you on a route Sonic would run right past."
     },
     {
       "id": "south-park",
@@ -1037,11 +849,8 @@
       ],
       "edition": "English · 13 original minigames",
       "files": "`South-Park_ExEn_EN.exn`",
-      "source": "[Choose ExEn download](https://www.myabandonware.com/game/south-park-yyu)",
-      "sourceStatus": "The listed edition and 130,816-byte size match the saved Omni original.",
-      "instructions": "Choose the ExEn download, then Load Game → select the EXN. Omni prepares ExEn platform support on first use; connect once, then reuse its offline cache.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-south-park"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-south-park",
+      "blurb": "Play as familiar faces from South Park across thirteen keypad minigames. Each challenge trades the last one’s rules for a different bit of trouble from the show."
     },
     {
       "id": "space-battle-2",
@@ -1051,9 +860,8 @@
       ],
       "edition": "Zune HD · English",
       "files": "`Space Battle 2.zcp`",
-      "source": "Use your matching original Space Battle 2 ZCP.",
-      "instructions": "In Omni, tap `Load Game` and select the intact ZCP.",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-space-battle-2"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-space-battle-2",
+      "blurb": "A squadron of enemy ships bears down on you in a vertical shooter made for the Zune HD. Weave through the incoming fire and clear a path as the battlefield scrolls beneath your ship."
     },
     {
       "id": "space-miner-space-ore-bust",
@@ -1063,9 +871,8 @@
       ],
       "edition": "1.2.0",
       "files": "`Space Miner Space Ore Bust 1.2.0.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios-ipa-collection/Space%20Miner%20Space%20Ore%20Bust%201.2.0.ipa) · [View source page](https://archive.org/details/ios-ipa-collection)",
-      "instructions": "In Omni, tap Load Game and select the complete original IPA.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#space-miner-space-ore-bust"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#space-miner-space-ore-bust",
+      "blurb": "Uncle Jeb’s mining company needs saving, and there’s money floating inside every asteroid. Break rocks, haul in the ore and use your earnings to build a ship that can handle nastier sectors."
     },
     {
       "id": "spider-man-2-3d",
@@ -1075,11 +882,8 @@
       ],
       "edition": "English · NY Rooftops",
       "files": "`Spider-Man-2-3D-NY-Rooftops_BREW_EN.zip`",
-      "source": "[Choose BREW NY Rooftops](https://www.myabandonware.com/game/spider-man-2-3d-ny-rooftops-y7x)",
-      "sourceStatus": "The listed edition and 288,174-byte size match the saved Omni original.",
-      "instructions": "Choose BREW and load the complete ZIP.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-spider-man-2-3d"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-spider-man-2-3d",
+      "blurb": "Climb the side of a building while Doctor Octopus tries to knock you off with his mechanical arms. The BREW NY Rooftops game follows that climb with rooftop encounters built around timed keypad presses."
     },
     {
       "id": "spider-man-doc-ock",
@@ -1089,11 +893,8 @@
       ],
       "edition": "Spider-Man VS Doc Ock · Sony Pictures · v6.2.20",
       "files": "`spider - Mastiwap.Com.jar`",
-      "source": "[Download JAR](https://archive.org/download/HugeJavaMobileGameDump/Huge%20Java%20Mobile%20Game%20Dump%20%28mastiwap%20dir%201%29.zip/_2A_2ASpecial%20Games%20Collection%2F1111%20Java%20Games%2FSpider-man%20VS%20Doc%20Ock%2Fspider%20-%20Mastiwap.Com.jar)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "Load the matching standalone JAR.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-spider-man-doc-ock"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-spider-man-doc-ock",
+      "blurb": "Chase Doctor Octopus across a set of short stages based on Spider-Man 2. The keypad actions change between encounters, from firing webs on the rooftops to facing Ock himself."
     },
     {
       "id": "spider-man-total-mayhem",
@@ -1103,9 +904,8 @@
       ],
       "edition": "1.0.0 / iOS 3.0",
       "files": "`Spider-Man Total Mayhem 1.0.0.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios-ipa-collection/Spider-Man%20Total%20Mayhem%201.0.0.ipa) · [View source page](https://archive.org/details/ios-ipa-collection)",
-      "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#spider-man-total-mayhem"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#spider-man-total-mayhem",
+      "blurb": "Swing into fights across New York after a breakout puts Spider-Man’s enemies back on the street. Chain web attacks and acrobatics through 3D stages and take on villains drawn from the Ultimate comics."
     },
     {
       "id": "star-wars-the-force-unleashed",
@@ -1115,11 +915,8 @@
       ],
       "edition": "Nokia 5320 compatibility profile",
       "files": "`Star.Wars.The.Force.Unleashed.n-gage`",
-      "source": "[Download .n-gage](https://archive.org/download/Dance.Fabulous.nGage/N-Gage%202.0/Games/Full/Star.Wars.The.Force.Unleashed.n-gage)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "Load the full `.n-gage` package directly. Omni prepares the required platform support automatically; J2ME, PC and console releases are different inputs.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-star-wars-the-force-unleashed"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-star-wars-the-force-unleashed",
+      "blurb": "Play Starkiller’s story through a system that maps Force powers onto patterns on the phone keypad. Trace the right sequence to lift enemies into the air, then chain the next move before they break free."
     },
     {
       "id": "street-fighter-iv",
@@ -1129,9 +926,8 @@
       ],
       "edition": "1.00.06",
       "files": "`STREET FIGHTER IV 1.00.06.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios-ipa-collection/STREET%20FIGHTER%20IV%201.00.06.ipa) · [View source page](https://archive.org/details/ios-ipa-collection)",
-      "instructions": "In Omni, tap Load Game and select the complete original IPA.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#street-fighter-iv"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#street-fighter-iv",
+      "blurb": "Pick a fighter and settle in for one-on-one matches with supers, Ultras and comebacks. The iPhone edition uses a virtual stick and four on-screen buttons to bring the arcade game’s spacing and timing to a smaller screen."
     },
     {
       "id": "tap-tap-revenge-2",
@@ -1141,9 +937,8 @@
       ],
       "edition": "2.1.1",
       "files": "`Tap Tap Revenge 2 2.1.1.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios-ipa-collection/Tap%20Tap%20Revenge%202%202.1.1.ipa) · [View source page](https://archive.org/details/ios-ipa-collection)",
-      "instructions": "In Omni, tap Load Game and select the complete original IPA.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#tap-tap-revenge-2"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#tap-tap-revenge-2",
+      "blurb": "Tap notes as they fall down three lanes in this early iPhone rhythm game. Watch for arrows that tell you when to shake the phone in a particular direction without losing the beat."
     },
     {
       "id": "techwars",
@@ -1153,11 +948,8 @@
       ],
       "edition": "Supported Symbian / classic N-Gage package",
       "files": "`TechWars.rar`",
-      "source": "[Download RAR](https://archive.org/download/ngagecrackedgamescollection/N-Gage%20cracked%20games%20collection.rar/N-Gage%20cracked%20games%20collection%2FTechWars.rar)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "Extract `TechWars.rar` from the outer collection and load that game archive intact. Omni handles its compatibility preparation automatically.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-techwars"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-techwars",
+      "blurb": "Pilot an armed robot through tight 3D arenas full of obstacles and rival machines. It’s part race and part fight, with room for a clean overtake if you can get around the next obstruction in time."
     },
     {
       "id": "the-elder-scrolls-iv-oblivion",
@@ -1167,11 +959,8 @@
       ],
       "edition": "English · v1.0.10 · 240×320",
       "files": "`the_elder_scrolls_oblivion_240x320-17026.jar`",
-      "source": "[Download JAR](https://archive.org/download/oblivionmobile_202003/the_elder_scrolls_oblivion_240x320-17026.jar)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "Load the supported original English JAR. Omni applies the restored menu music and combat sounds automatically; players do not need to find or assemble a Chinese audio-donor package.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-the-elder-scrolls-iv-oblivion"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-the-elder-scrolls-iv-oblivion",
+      "blurb": "Fight through dungeons and track down the source of the Oblivion crisis in a separate adventure made for keypad phones. The Java edition views the world from above, with quests, loot and spells packed into its little maps."
     },
     {
       "id": "the-elder-scrolls-travels-shadowkey",
@@ -1181,11 +970,8 @@
       ],
       "edition": "Classic N-Gage edition",
       "files": "`The Elder Scrolls Travels - Shadowkey.rar`",
-      "source": "[Download RAR](https://archive.org/download/ngagecrackedgamescollection/N-Gage%20cracked%20games%20collection.rar/N-Gage%20cracked%20games%20collection%2FThe%20Elder%20Scrolls%20Travels%20-%20Shadowkey.rar)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "Extract the named game archive from the outer collection, then load it intact. Omni prepares the required platform support automatically. Oblivion's J2ME JAR is a separate game.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-the-elder-scrolls-travels-shadowkey"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-the-elder-scrolls-travels-shadowkey",
+      "blurb": "Choose a class and head into the borderlands around Dragonstar in this N-Gage Elder Scrolls adventure. Explore 3D dungeons and hunt for the Shadowkeys while a war gives a hidden enemy room to work."
     },
     {
       "id": "the-sims-2-pets",
@@ -1195,11 +981,8 @@
       ],
       "edition": "v4.4.44",
       "files": "`The_Sims_2 _-_Pets - Mastiwap.Com.jar`",
-      "source": "[Download JAR](https://archive.org/download/HugeJavaMobileGameDump/Huge%20Java%20Mobile%20Game%20Dump%20%28mastiwap%20dir%202%29.zip/Mobile_Games%2FNokia%20Games%2FNokia_S60V5%2F452%20Games%20N95%208Gb%2FThe_Sims_2%20_-_Pets%20-%20Mastiwap.Com.jar)",
-      "sourceStatus": "The source file matches the saved Omni original.",
-      "instructions": "Load the matching standalone JAR.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-the-sims-2-pets"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-the-sims-2-pets",
+      "blurb": "Care for a dog while keeping your Sim’s own routine in order. Walk, feed and train your pet, with little keypad activities woven into the chores and a budget for everything your dog needs."
     },
     {
       "id": "the-witcher-crimson-trail",
@@ -1209,11 +992,8 @@
       ],
       "edition": "Nokia N73 · v1.0.0",
       "files": "`The-Witcher-Crimson-Trail_J2ME_EN_v100-Nokia-N73.jar` · 267,557 bytes",
-      "source": "[Choose Nokia N73](https://www.myabandonware.com/game/the-witcher-crimson-trail-vgp)",
-      "sourceStatus": "The listed edition and 267,557-byte size match the saved Omni original.",
-      "instructions": "Choose **Nokia N73, v1.0.0** (261 KB). The listing and filename say English. Omni labels its matching saved JAR Russian. Choose by handset, version and file size.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-the-witcher-crimson-trail"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-the-witcher-crimson-trail",
+      "blurb": "Follow Geralt just after his witcher training as he sets out to make a living killing monsters. Fight through side-scrolling stages and use your sword and potions when the next creature gets too close."
     },
     {
       "id": "wolfenstein-rpg",
@@ -1223,11 +1003,8 @@
       ],
       "edition": "English · v7.1.32",
       "files": "`Wolfenstein-RPG_BREW_EN_Electronic-Arts-7132-7132.zip`",
-      "source": "[Choose BREW 7.1.32](https://www.myabandonware.com/game/wolfenstein-rpg-vf8)",
-      "sourceStatus": "The listed edition and 2,180,903-byte size match the saved Omni original.",
-      "instructions": "Choose BREW, not J2ME, and keep the complete ZIP intact.",
-      "credits": "",
-      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-wolfenstein-rpg"
+      "guideUrl": "https://github.com/Wakkatobakka/Omni-Player/blob/main/GAME_GUIDE.md#game-wolfenstein-rpg",
+      "blurb": "Break out as B. J. Blazkowicz and find out what the Axis forces are doing inside Castle Wolfenstein. Fight through the halls one turn at a time, using the right weapon or item before the enemy gets its move."
     },
     {
       "id": "zenonia",
@@ -1237,9 +1014,8 @@
       ],
       "edition": "1.7 / iOS 3.0",
       "files": "`Zenonia_v1.7_os30.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/ios_3_ipa/Zenonia_v1.7_os30.ipa) · [View source page](https://archive.org/details/ios_3_ipa)",
-      "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#zenonia"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#zenonia",
+      "blurb": "Follow Regret into a fantasy adventure full of towns, dungeons and real-time fights. Take quests, choose how to build his abilities and weigh choices that pull him toward different sides of the story."
     },
     {
       "id": "zombie-infection",
@@ -1249,9 +1025,8 @@
       ],
       "edition": "v1.0.0 / iOS 2.2.1",
       "files": "`Zombie_Infection_1.0.0_ios_2.2.1.ipa`",
-      "source": "[Download original IPA](https://archive.org/download/Zombie_Infection_1.0.0_ios_2.2.1/Zombie_Infection_1.0.0_ios_2.2.1.ipa) · [View source page](https://archive.org/details/Zombie_Infection_1.0.0_ios_2.2.1)",
-      "instructions": "In Omni, tap `Load Game` and select the complete original IPA. If it came in split archive parts, extract them into one IPA first.",
-      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#zombie-infection"
+      "guideUrl": "https://github.com/Wakkatobakka/Apple-Bridge/blob/main/GAME_GUIDE.md#zombie-infection",
+      "blurb": "A zombie outbreak in South America sends a former soldier and a reporter into streets swarming with infected. Switch between the two leads as the 3D campaign takes you through close-range fights and crowded escape routes."
     }
   ]
 }
