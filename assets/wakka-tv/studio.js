@@ -81,8 +81,8 @@ const soundTracks=[
  return {title,gameTitle,id,short:true,number,type:'Sounds of Preservation',series:number+' · '+gameTitle,art:'sound-'+no,key:id===uploads.waltz.id?'waltz':null}
 });
 function musicShelf(){
- return `<section class="music-shelf" aria-labelledby="music-heading"><div class="music-cap">
- <div><h2 id="music-heading">Sounds of Preservation</h2><p>Ten tracks and a ringtone made from the sounds of old phone games.</p></div>
+ return `<section class="music-shelf" aria-labelledby="page-title"><div class="music-cap">
+ <div><h1 id="page-title">Sounds of Preservation</h1><p>Ten tracks and a ringtone made from the sounds of old phone games.</p></div>
  <a class="text-link" href="${playlists.music}" target="_blank" rel="noopener">${icon('play',15)}Play the playlist</a></div>
  <div class="records">${soundTracks.map(t=>{
  const tag=t.key?'button':'a',act=t.key?'data-screen="waltz"':'href="'+videoUrl(t)+'" target="_blank" rel="noopener"';
@@ -109,24 +109,36 @@ function tiles(ids){return `<div class="film-grid">${ids.map(tile).join('')}</di
 function routeHeading(t,sub,over=''){return `<div class="intro">${over?label(over):''}<h1 id="page-title">${t}</h1>${sub?`<p>${sub}</p>`:''}</div>`}
 function filters(items,defaultVal){return `<div class="picks" role="group" aria-label="Categories">${items.map(a=>`<button type="button" aria-pressed="${defaultVal===a}">${a}</button>`).join('')}</div>`}
 function bindPicks(cb){const p=qs('.picks');p.onclick=e=>{const b=e.target.closest('button');if(!b)return;for(let btn of p.children)btn.setAttribute('aria-pressed',btn===b);cb(b.textContent)}}
+function filmNav(active){
+ const links=[['films','Films &amp; trailers'],['films/music','Sounds of Preservation'],['watch','Wakka TV']];
+ return `<nav class="film-nav" aria-label="Film collections">${links.map(([route,title])=>`<a href="#${route}"${route===active?' aria-current="page"':''}>${title}</a>`).join('')}</nav>`;
+}
 function filmsPage(slug){
  if(selected.includes(slug))return filmPage(slug);
- const types=['All films','Short films','Trailers','Action','Music'];
- const filter=slug==='music'?'Music':'All films';
- main.innerHTML=`<div class="films-head">${routeHeading('Films &amp; trailers','Stories, fights, trailers and music made with the games I brought back to my phone.','Machinima by Wakka')}<div class="film-options">${playBtn('reel','Play reel · 0:45')}<a class="text-link" target="_blank" rel="noopener" href="${playlists.films}">Games Off Script on YouTube</a></div></div>
- ${filters(types,filter)}<section id="film-shelf" aria-label="Films"></section><p class="fineprint">Independent fan productions. The original games, characters and artwork belong to their respective creators. I direct and revise the films with AI assistance, including custom rendering and editing tools.</p>${invite()}`;
- function shelf(t){
-  const films=selected.filter(n=>works[n].type!=='Music'&&(t===types[0]||works[n].type===t));
-  $id('film-shelf').innerHTML=(films.length?tiles(films):'')+(t==='Music'||t===types[0]?musicShelf():'');
+ if(slug==='music'){
+  main.innerHTML=filmNav('films/music')+musicShelf()+invite();
+  return;
  }
- bindPicks(t=>{history.replaceState(null,'',t==='Music'?'#films/music':'#films');shelf(t)});
- shelf(filter)
+ const types={'':'All films',shorts:'Short films',trailers:'Trailers',action:'Action'};
+ const filter=Object.hasOwn(types,slug)?types[slug]:types[''];
+ main.innerHTML=filmNav('films')+`<div class="films-head">${routeHeading('Films &amp; trailers','Stories, fights and trailers made with the games I brought back to my phone.','Machinima by Wakka')}<div class="film-options">${playBtn('reel','Play reel · 0:45')}<a class="text-link" target="_blank" rel="noopener" href="${playlists.films}">Games Off Script on YouTube</a></div></div>
+ ${filters(Object.values(types),filter)}<section id="film-shelf" aria-label="Films"></section><p class="fineprint">Independent fan productions. The original games, characters and artwork belong to their respective creators. I direct and revise the films with AI assistance, including custom rendering and editing tools.</p>${invite()}`;
+ function shelf(t){
+  const films=selected.filter(n=>works[n].type!=='Music'&&(t===types['']||works[n].type===t));
+  $id('film-shelf').innerHTML=tiles(films);
+ }
+ bindPicks(t=>{
+  const key=Object.keys(types).find(k=>types[k]===t);
+  replaceRoute(key?'films/'+key:'films');
+  shelf(t);
+ });
+ shelf(filter);
 }
 function filmPage(n){
  const w=works[n];
  const companion=n==='fathoms'?playBtn('newsreel','Play the newsreel',false):n==='newsreel'?playBtn('fathoms','Play the full film',false):'';
  const release=uploads[n]?`<a class="text-link" target="_blank" rel="noopener" href="${videoUrl(uploads[n])}">${uploads[n].short?'Watch the Short on YouTube':'Watch on YouTube'}</a>`:'';
- main.innerHTML=`<nav class="crumb"><a href="#films">All films</a><span>/</span>${w.source}</nav>
+ main.innerHTML=`<nav class="crumb">${n==='waltz'?'<a href="#films/music">Sounds of Preservation</a>':'<a href="#films">All films</a>'}<span>/</span>${w.source}</nav>
  <div class="film-detail"><button class="still-stage ${w.portrait?'vertical':''}" data-screen="${n}" aria-label="Watch ${w.title}">${still(post(n),w.source,true)}<span class="play-disc">${icon('play',27)}</span></button>
  <div class="detail-info">${label(w.genre+' &nbsp; / &nbsp; '+w.time)}<h1 id="page-title">${w.title}</h1><p>${w.desc}</p><div class="actions">${playBtn(n,w.type==='Music'?'Play track':n==='newsreel'?'Play Short':'Play film')}${companion}${w.lab?labBtn(w.lab,n,n==='return'?'Frame by frame':n==='boundary'||n==='bay'?'Explore the frames':''):''}</div></div></div>
  <div class="note-row"><div><h2>Behind the shot</h2><p>${w.note}</p></div><div><h2>Source</h2><p>${w.game||w.source}</p>${release}${w.gameid||w.gamehref?`<a class="text-link" href="${w.gamehref||'#game-'+w.gameid}">Game page</a>`:''}${n==='sora'?'<a class="text-link" href="#game-kingdom-hearts-v-cast">V CAST game page</a><a class="text-link" href="#cutting-room/frame/sora">Frame by frame</a>':''}${n==='dead'?'<button class="text-link" data-screen="hatch">Watch the camera study</button>':''}</div></div>
@@ -284,14 +296,14 @@ function home(){
  <p>I’m Wakka. Somewhere along the way, I started making movies with them.</p>
  <div class="actions"><a class="btn lime" href="#films">${icon('play',17)}Watch my films</a><a href="#games" class="btn">${icon('pad',22)}Find a game</a></div>
  </div>
- <div class="air" aria-label="Wakka TV">
+ <div class="air" role="region" aria-label="Featured films">
  <div class="tuning" id="broadcast"></div>
- <div class="tube-top"><a href="#watch">${icon('tv',22)} Wakka TV</a><span class="channel-no" id="tv-no"></span></div>
+ <div class="tube-top"><a href="#films">${icon('film',22)} Featured films</a><span class="channel-no" id="tv-no"></span></div>
  <div class="tube-bottom"><div class="program" id="program" aria-live="polite"></div>
- <div class="channel-controls"><button class="square" id="last-show" aria-label="Previous channel">${icon('prev',19)}</button><button class="square" id="next-show" aria-label="Next channel">${icon('next',19)}</button></div></div>
+ <div class="channel-controls"><button class="square" id="last-show" aria-label="Previous film">${icon('prev',19)}</button><button class="square" id="next-show" aria-label="Next film">${icon('next',19)}</button></div></div>
  <div class="ticks" aria-hidden="true"></div></div></div>
  <section class="lab-home block">${sectionTitle('<a href="#cutting-room">The Cutting Room</a>','#cutting-room','All experiments','clap')}${labCards()}</section>
- <section class="block">${sectionTitle('Selected films','#films','All films','film')}${tiles(['boundary','fathoms','bay'])}</section>
+ <section class="block">${sectionTitle('More films','#films','All films','film')}${tiles(['faith','ats','newsreel'])}</section>
  <section class="preserve block"><div>${label('Back on Android')}<h2>Play the originals</h2><p>Find a game, see which files you need and load your copy into Omni Player. My playthrough log tracks how far I’ve made it in each one.</p>
  <div class="actions"><a class="btn lime" href="#games">${icon('pad')}Find a game</a><a href="${omni}" class="btn">Get Omni Player</a></div></div>
  <div class="index-list"><a href="${site}playthroughs/"><strong>Wakka’s Playthroughs</strong><span>My checkpoints on Android</span></a><a href="#archives"><strong>Game archives</strong><span>Browse by platform and publisher</span></a>
@@ -299,7 +311,7 @@ function home(){
  function tune(to){
   broadcast=(to+lineup.length)%lineup.length;const [id,img]=lineup[broadcast],w=works[id];
   $id('broadcast').innerHTML=`<button class="broadcast-play" data-screen="${id}" aria-label="Play ${w.title}">${still(img,'',true)}${id!=='boundary'?`<span class="play-disc">${icon('play',30)}</span>`:''}</button>`;
-  $id('tv-no').textContent='CH '+String(broadcast+1).padStart(2,'0');
+  $id('tv-no').textContent=String(broadcast+1).padStart(2,'0')+' / '+String(lineup.length).padStart(2,'0');
   $id('program').innerHTML=`<a href="#films/${id}"><strong>${id==='fathoms'?'40K Fathoms':w.title}</strong><span>${w.source} <b>/</b> ${w.time}</span></a>`;
   qs('.ticks').innerHTML=lineup.map((s,i)=>`<i class="${i===broadcast?'tuned':''}"></i>`).join('')
  }
@@ -309,7 +321,7 @@ function home(){
  plate.ontouchend=e=>{if(!point)return;const t=e.changedTouches[0],dx=t.clientX-point.clientX;if(Math.abs(dx)>50&&Math.abs(dx)>1.25*Math.abs(t.clientY-point.clientY)){e.preventDefault();tune(broadcast-Math.sign(dx))}point=null};
 }
 function projects(){
- main.innerHTML=routeHeading('Projects','Players, filmmaking tools and a collection of experiments that got out of hand.')+studioIntro()+`<section class="section"><div class="section-head"><h2 id="get-playing">Get playing</h2></div><div class="mini-grid">
+ main.innerHTML=routeHeading('Projects','Players, filmmaking tools and a collection of experiments that got out of hand.')+`<section class="section"><div class="section-head"><h2 id="get-playing">Get playing</h2></div><div class="mini-grid">
  <article class="mini"><h3>Omni Player</h3><p>Bring your original game files. Play games from flip phones, N-Gage, iPhone and more on Android.</p>${link(omni,'Get Omni Player','lime')} ${link('#games','Find a game','link')}</article>
  <article class="mini"><h3>Apple Bridge</h3><p>A dedicated Android player for supported iPhone and iPad games.</p>${link(apple,'Get Apple Bridge')}</article></div></section>`+projectsMarkup()+invite()
 }
@@ -322,35 +334,108 @@ function gameFilms(id,slug){
  ${matches.map(n=>`<div class="connection"><a href="${filmLink(n)}">${still(post(n))}<span>${works[n].title}</span></a><div class="actions">${playBtn(n,'Watch')}${works[n].lab?labBtn(works[n].lab,n,n==='boundary'||n==='bay'?'Explore frames':''):''}</div></div>`).join('')}`;
  main.insertBefore(block,qs('.roster-info',main)||null)
 }
-let watchType='All videos',watchQuery='';
+const tvSeries={
+ "spotlight": {
+  "title": "Game Spotlight",
+  "ids": [
+   "dUVZbRlnZ3M",
+   "wC7i3y6Nsaw",
+   "LfZtb5I6cWU",
+   "6NEI9RiC9nU",
+   "z6k1DYKm4EY",
+   "YUXIU2nGb9s",
+   "BEQvQ-I0n0c",
+   "pPWsaUcGXpw"
+  ]
+ },
+ "dualsense": {
+  "title": "DualSense of Humor",
+  "ids": [
+   "v51iBwzt3iU",
+   "BUBusVnRilo",
+   "AhM_3ySV3HI",
+   "5hk2dp7ICic"
+  ]
+ }
+};
+const tvFilters={'':'All videos',recovery:'Recovery updates',gameplay:'Gameplay',updates:'Player updates',
+ experiments:'Experiments',behind:'Behind the scenes',machinima:'Machinima',trailers:'Trailers',tracks:'Sounds of Preservation'};
 function videoLibrary(){
  const films=Object.entries(works).filter(([k])=>k!=='waltz').map(([key,w])=>({
    key,title:w.title,series:w.source,type:w.type==='Trailers'?'Trailers':w.type==='Behind the scenes'?'Behind the scenes':'Machinima',
    original:[w.game,w.genre,key==='fathoms'?'Space Hulk':key==='newsreel'?'40K Fathoms Imperial Newsreel':''].join(' '),
    hosted:!!w.youtubeOnly,art:post(key)
  }));
- return [...films,...soundTracks,...window.extraGuide.filter(r=>!videos.some(o=>o.id===r.id)),...videos]
+ const archive=window.extraGuide.filter(r=>!videos.some(o=>o.id===r.id));
+ return [...archive,...videos,...films.filter(r=>r.type==='Behind the scenes'),...films.filter(r=>r.type!=='Behind the scenes'),...soundTracks];
 }
-function watch(){
+function videoIndex(r){
+ const titles=[r.title,r.series,r.original,r.genre,r.gameTitle,games[r.game]?.title,r.type,
+  ...Object.values(tvSeries).filter(s=>s.ids.includes(r.id)).map(s=>s.title)];
+ const words=fold(titles.join(' '));
+ if(words.includes('kingdom hearts')||r.key==='sora')titles.push('KH','Kingdom Hearts','Sora');
+ if(r.key==='sora')titles.push('Sora vs Sora','KH coded','V CAST');
+ if(words.includes('final fantasy vii')||r.game==='dirge'||r.key==='boundary')titles.push('FFVII','FF7','Final Fantasy VII');
+ if(words.includes('resident evil 4'))titles.push('RE4');
+ if(words.includes('metal gear solid'))titles.push('MGS');
+ if(words.includes('digital devil saga')||r.key==='ats')titles.push('DDS','A Test Server','A’s Test Server');
+ if(words.includes('rush marine')||r.game==='rush')titles.push('Mega Man','Rockman','Rush Marine');
+ if(words.includes('devil may cry'))titles.push('DMC');
+ return searchIndex(...titles);
+}
+function watch(item,params=new URLSearchParams()){
  const records=videoLibrary();
- main.innerHTML=`<div class="watch-intro"><div>${routeHeading('Wakka TV','Turn the dial for the old channels, or search the library for game recoveries, films, music and experiments.','Watch')}
- <div class="actions"><a href="#films" class="btn lime">${icon('film')}Films</a><a class="btn" href="${channel}" target="_blank" rel="noopener">YouTube</a></div><a class="text-link music-jump" href="#films/music">${icon("sound",19)}Sounds of Preservation</a></div>${tvMarkup()}</div>
- <section class="block"><div class="title-row"><h2>Video library</h2><label class="finder">${icon('search')}<input type="search" placeholder="Search videos and games" id="watch-query" aria-label="Search videos and games"></label></div>
- ${filters(['All videos','Machinima','Trailers','Behind the scenes','Sounds of Preservation','Recovery updates','Experiments','Gameplay','Player updates'],watchType)}
- <p id="hits" class="kicker" aria-live="polite"></p><div id="guide" class="program-list"></div></section>`;
- setupTV();
+ const series=Object.hasOwn(tvSeries,item)?tvSeries[item]:null;
+ const items=series?series.ids.map(id=>records.find(r=>r.id===id)).filter(Boolean):records;
+ const lookup=items.map(r=>({record:r,index:videoIndex(r)}));
+ let category=Object.hasOwn(tvFilters,item)?item:'';
+ const intro=series?
+  `<nav class="crumb"><a href="#watch">All of Wakka TV</a></nav><div class="series-head"><h1 id="page-title">${series.title}</h1></div>`:
+  `<div class="watch-intro"><div>${routeHeading('Wakka TV','Turn the dial for a game I’ve brought back, or search every video I’ve put on the site.')}
+   <div class="actions">${Object.entries(tvSeries).map(([key,s])=>link('#watch/'+key,s.title)).join('')}</div>
+   <a class="text-link" href="${channel}" target="_blank" rel="noopener">${icon('play',15)}My YouTube channel</a></div>${tvMarkup()}</div>`;
+ main.innerHTML=filmNav('watch')+intro+`<section class="tv-library">
+  <div class="title-row"><h2>${series?'Episodes':'Video library'}</h2><label class="finder">${icon('search')}<input type="search" placeholder="Search videos and games" id="watch-query" aria-label="Search videos and games"></label></div>
+  ${series?'':`<select id="tv-category" aria-label="Video category">${Object.entries(tvFilters).map(([key,t])=>`<option value="${key}">${t}</option>`).join('')}</select>${filters(Object.values(tvFilters),tvFilters[category])}`}
+  <div class="results-summary"><p id="hits" class="kicker" role="status"></p><button class="text-link" type="button" id="tv-clear" hidden>Clear filters</button></div>
+  <div id="guide" class="program-list"></div></section>`;
+ if(!series)setupTV();
+ const input=$id('watch-query'),clear=$id('tv-clear');
+ input.value=params.get('q')||'';
  function draw(){
-  const rows=records.filter(v=>(watchType==='All videos'||v.type===watchType)&&[v.title,v.series,v.original,v.genre,games[v.game]?.title,v.type].filter(Boolean).join(' ').toLowerCase().replace(/[’']/g,'').includes(watchQuery.toLowerCase().trim().replace(/[’']/g,'')));
-  $id('hits').textContent=rows.length?rows.length+' video'+(rows.length===1?'':'s'):'No videos found. Try a different title or filter.';
-  $id('guide').innerHTML=rows.map((r,i)=>{
-   const local=!!r.key||tuneById.has(r.id),imageSrc=r.art?'assets/wakka-tv/film-'+r.art+'.webp':images[r.image];
-   const title=esc(r.title),thumb=imageSrc?`<img alt="" src="${imageSrc}" loading="lazy" decoding="async">`:'';
+  const q=input.value.trim(),slug=series?item:category;
+  replaceRoute(slug?'watch/'+slug:'watch',{q});
+  clear.hidden=!(category||q);
+  const rows=lookup.filter(({record:r,index})=>(!category||r.type===tvFilters[category])&&matchesSearch(index,q));
+  $id('hits').textContent=rows.length?rows.length+' video'+(rows.length===1?'':'s'):'No videos found.';
+  $id('guide').innerHTML=rows.map(({record:r},i)=>{
+   const local=!!r.key||tuneById.has(r.id);
+   const imageSrc=r.art?'assets/wakka-tv/film-'+r.art+'.webp':images[r.image]||'assets/wakka-tv/'+r.id+'.jpg';
+   const title=esc(r.title),thumb=`<img alt="" src="${imageSrc}" loading="lazy" decoding="async">`;
    const action=r.key?'data-screen="'+r.key+'"':local?'data-film="'+r.id+'"':'href="'+videoUrl(r)+'" target="_blank" rel="noopener"';
    const tag=local?'button':'a';
-   return `<${tag} ${action} class="listing"><span class="list-still tone${i%4}">${thumb}${icon('play',18)}</span><span class="list-title"><span>${esc(r.type)}${local&&!r.hosted?'':' · YouTube'}</span>${title}<small>${esc(r.series||games[r.game]?.title)||''}</small></span></${tag}>`
-  }).join('')||'<p class="empty-result">Try a different title or clear the category filter.</p>'
+   return `<${tag} ${action} class="listing"><span class="list-still tone${i%4}">${thumb}${icon('play',18)}</span><span class="list-title"><span>${esc(r.type)}${local&&!r.hosted?'':' · YouTube'}</span>${title}<small>${esc(r.series||games[r.game]?.title||'')}</small></span></${tag}>`
+  }).join('')||'<p class="empty-result">Try another title or clear the filters.</p>';
  }
- $id('watch-query').value=watchQuery;$id('watch-query').oninput=e=>{watchQuery=e.target.value;draw()};bindPicks(t=>{watchType=t;draw()});draw();
+ input.oninput=draw;
+ if(!series){
+  const dropdown=$id('tv-category');
+  dropdown.value=category;
+  const buttons=qs('.picks').children;
+  dropdown.onchange=()=>buttons[dropdown.selectedIndex].click();
+  bindPicks(t=>{
+   category=Object.keys(tvFilters).find(k=>tvFilters[k]===t);
+   dropdown.value=category;
+   draw();
+  });
+ }
+ clear.onclick=()=>{
+  input.value='';
+  if(category)qs('.picks button').click();
+  else draw();
+  input.focus();
+ };
+ draw();
 }
 function work(){
  main.innerHTML=`<section class="work-layout">
@@ -367,7 +452,7 @@ function work(){
  </button>
  <div class="work-caption"><button class="text-link" type="button" data-screen="reel">${icon('play',15)}Play film reel</button><a class="text-link" href="#cutting-room">The Cutting Room</a></div>
  </div></section>
- <section class="block">${sectionTitle('Selected work','#films','All films')}${tiles(['bay','ats','dead'])}</section>`
+ <section class="block">${sectionTitle('Selected work','#films','All films')}${tiles(['bay','dead','return'])}</section>`
 }
 function drawWave(){
  const target=qs('.wave');if(!target)return;
@@ -379,25 +464,55 @@ navBtn.onclick=()=>mobileMenu(navBtn.getAttribute('aria-expanded')!=='true');
 document.addEventListener('click',e=>{if(!e.target.closest('.menu-toggle'))mobileMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navMenu.classList.contains('show-nav')){mobileMenu(false);navBtn.focus()}});
 const pages={home,films:filmsPage,'cutting-room':cuttingRoom,watch,games:fullGameFinder,projects,archives:renderArchives,work};
-function go(focus=false){
- const h=location.hash.slice(1);let [path,item,sub]=h.split('/');
- const jump={'omni':'get-playing','play':'get-playing','apple-bridge':'get-playing','about':'site-about'}[path]||path;
- const section=['get-playing','ripple','tools','bridges','site-about'].includes(jump)?jump:'';
- const rowId=path.startsWith('game-')?path.slice(5):null;
- const row=rowId?publicRoster.find(g=>g.id===rowId):null;
+const routeAliases=new Map([
+ ['catalogues','archives'],['gameplay','watch/gameplay'],['watch/sounds','films/music'],
+ ['omni','get-playing'],['play','get-playing'],['apple-bridge','get-playing'],['about','site-about']
+]);
+let renderId=0;
+async function go(focus=false){
+ const task=++renderId;
+ const [raw,query]=location.hash.slice(1).split('?'),params=new URLSearchParams(query);
+ const route=routeAliases.get(raw)||raw;
+ let [path,item,sub]=route.split('/');
+ if(path==='game'&&Object.hasOwn(idBySlug,item))path='game-'+idBySlug[item];
+ const canonical=path.startsWith('game-')?path:route;
+ if(canonical!==raw)replaceRoute(canonical,Object.fromEntries(params));
+ const section=['get-playing','ripple','tools','bridges','site-about','histories'].includes(path)?path:'';
+ const rowId=path.startsWith('game-')?path.slice(5):'';
  const gameItem=path==='game'&&Object.hasOwn(games,item);
- const page=section?'projects':row||gameItem?'games':Object.hasOwn(pages,path)?path:'home';
+ const page=section==='histories'?'archives':section?'projects':rowId||gameItem?'games':Object.hasOwn(pages,path)?path:'home';
  qs('dialog.capture')?.close();if(currentCleanup.dispose)currentCleanup.dispose();currentCleanup={};closeFilm();if(theater.open)theater.close();disposePlayer();mobileMenu(false);
  main.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()});
  document.body.dataset.page=page;
- if(row){publicGamePage(row);gameFilms(row.id,catalogPages[row.id])}
- else if(gameItem){renderGame(item);const r=publicRoster.find(g=>catalogPages[g.id]===item);if(r)main.append(rosterActions(r));gameFilms(r?.id,item)}
+ const primary=page==='watch'?'films':page;
+ for(const a of document.querySelectorAll('[data-nav]')){if(a.dataset.nav===primary)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ if(page==='games'&&!gameItem&&!publicRoster){
+  main.innerHTML='<p class="page-head" role="status">Loading games…</p>';
+  try{await getRoster()}catch{}
+  if(task!==renderId)return;
+ }
+ if(gameItem){renderGame(item);gameFilms(null,item)}
+ else if(page==='games'&&!publicRoster){
+  main.innerHTML=`<section class="page-head"><h1 id="page-title">Game catalog unavailable</h1><p>Try again or use a guide for file lists and setup steps.</p><div class="actions"><button class="btn lime" id="retry-games">Try again</button>${link(guide,'Omni game guide')}${link(appleGuide,'Apple Bridge guide')}</div></section>`;
+  $id('retry-games').onclick=()=>go(true);
+ }
+ else if(rowId){
+  const row=publicRoster.find(g=>g.id===rowId);
+  if(row){publicGamePage(row);gameFilms(row.id,catalogPages[row.id])}
+  else main.innerHTML=`<section class="page-head"><h1 id="page-title">Game unavailable</h1>${link('#games','Find a game','lime')}</section>`;
+ }
+ else if(page==='games')fullGameFinder(params);
+ else if(page==='watch')watch(item,params);
  else pages[page](item,sub);
  drawWave();
- for(const a of document.querySelectorAll('[data-nav]')){if(a.dataset.nav===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  const heading=$id('page-title');document.title=page==='home'?'Wakkatobakka · Phone games and machinima':(heading?.textContent||'Wakka TV')+' · Wakkatobakka';
- if(section&&$id(section)){$id(section).scrollIntoView();return}
- if(focus){heading.tabIndex=-1;heading.focus({preventScroll:true})}
+ const target=section?$id(section):page==='watch'&&!Object.hasOwn(tvSeries,item)&&(item||params.get('q'))?qs('.tv-library'):null;
+ if(target){
+  if(focus){target.tabIndex=-1;target.focus({preventScroll:true})}
+  target.scrollIntoView();
+  return;
+ }
+ if(focus&&heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
  scrollTo(0,0)
 }
 window.addEventListener('hashchange',()=>go(true));qs('.skip').onclick=e=>{e.preventDefault();main.focus()};

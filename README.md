@@ -6,13 +6,17 @@
 
 **Old games. New home.**
 
-I’m Wakka. I get weird old phone games running on modern Android. This is the home for Omni Player, Apple Bridge, my game catalogues, the stories behind the bridges, and the other things I keep making.
+I’m Wakka. I get weird old phone games running on modern Android. Somewhere along the way, I started making movies with them.
+
+I’m open to paid projects, studio roles and collaborations in machinima, cinematic capture, trailer editing and sound design.
+
+**[Films & trailers](https://wakkatobakka.github.io/#films) · [The Cutting Room](https://wakkatobakka.github.io/#cutting-room) · [Work with me](https://wakkatobakka.github.io/#work)**
 
 **[Visit the workshop →](https://wakkatobakka.github.io/) · [Wakka TV](https://wakkatobakka.github.io/#watch) · [Find a game](https://wakkatobakka.github.io/#games)**
 
 ## Get playing
 
-Bring the matching original files. Find your edition in [the game finder](https://wakkatobakka.github.io/#games) and open **How to play** for the file list and import steps.
+Bring the matching original files. Find your edition in [the game finder](https://wakkatobakka.github.io/#games) and look under **Files & setup** for the file list and import steps.
 
 **[Omni Player](https://github.com/Wakkatobakka/Omni-Player)** · [Download](https://github.com/Wakkatobakka/Omni-Player/releases) · [Supported editions](https://github.com/Wakkatobakka/Omni-Player/blob/main/SUPPORTED_GAMES.txt)
 
@@ -28,12 +32,13 @@ A separate Android player for the original iPhone and iPad games. The same IPA f
 
 ## Down the rabbit hole
 
-- **[Wakka TV](https://wakkatobakka.github.io/#watch)** — [Game Spotlight](https://wakkatobakka.github.io/#watch/spotlight), [Sounds of Preservation](https://wakkatobakka.github.io/#watch/sounds), [DualSense of Humor](https://wakkatobakka.github.io/#watch/dualsense), and the footage I’ve collected along the way.
+- **[Sounds of Preservation](https://wakkatobakka.github.io/#films/music)** — Music I made out of the sounds of old phone games.
+- **[Wakka TV](https://wakkatobakka.github.io/#watch)** — [Game Spotlight](https://wakkatobakka.github.io/#watch/spotlight), [DualSense of Humor](https://wakkatobakka.github.io/#watch/dualsense), and the footage I’ve collected along the way.
 - **[Standalone bridges](https://wakkatobakka.github.io/#bridges)** — Install a single game as its own Android app.
 - **[Wakka's Playthroughs](https://wakkatobakka.github.io/playthroughs/)** — My last checkpoints and how far I’ve actually played.
 - **[The catalogues](https://wakkatobakka.github.io/#archives)** — BREW, DoJa, ExEn, Zeebo, J2ME, and N-Gage, plus the [Atlus Flip-Phone Archive](https://wakkatobakka.github.io/atlus-flip-phone-archive/). Searchable trails through the places and discoveries I collected while hunting for games, with links back to their sources.
 - **[Bridges Before You Played Them](https://wakkatobakka.github.io/bridges-before-you-played-them/)** — What broke, how we fixed it, and the receipts. Cloud’s chest and Ghost Gun Leon included.
-- **[The tool shed](https://wakkatobakka.github.io/#tools)** — Android Build Capsule, Artifact Passport, Workbench Continuity, and Retro Mod Pod. Things I made so I could keep making the other things.
+- **[The tool shed](https://wakkatobakka.github.io/#tools)** — Omni Studio, Android Build Capsule, Artifact Passport, Workbench Continuity, and Retro Mod Pod. Things I made so I could keep making the other things.
 - **[RIPPLE / The Living Archive](https://wakkatobakka.github.io/ripple/)** — Incident reports, cosmic horror, weird humor, and occasional kindness. Still being written.
 
 I work with AI by directing, testing, and iterating, around my job and family. Mostly, I just think old things are neat.

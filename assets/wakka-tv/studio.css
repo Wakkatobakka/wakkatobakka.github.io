@@ -406,7 +406,7 @@ a.text-link,button.text-link{display:inline-flex;align-items:center;gap:7px;colo
  .behind h2{margin-top:11px}
  .behind p{font-size:1rem}
  .note-row{gap:18px;padding-bottom:20px}
- .watch-intro+.block .title-row{align-items:stretch;flex-flow:column}
+ .watch-intro+.tv-library .title-row{align-items:stretch;flex-flow:column}
  .finder{width:100%}
  .finder input{min-width:0}
  .listing{grid-template-columns:98px auto;gap:11px}
@@ -502,7 +502,7 @@ a.text-link,button.text-link{display:inline-flex;align-items:center;gap:7px;colo
 .film-options{display:flex;flex-direction:column;align-items:flex-start;flex-shrink:0;gap:5px}
 .film-options .text-link,.music-cap a.text-link{margin-right:0}
 .music-shelf{padding-bottom:12px}
-.film-grid+.music-shelf{border-top:1px solid var(--line);margin-top:var(--sp);padding-top:var(--sp)}
+
 .music-cap{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
 .music-cap p,.empty-result{font:400 1rem/1.52 var(--body);color:var(--sub);margin-top:10px}
 .music-cap .text-link{flex-shrink:0}
@@ -519,7 +519,7 @@ a.text-link,button.text-link{display:inline-flex;align-items:center;gap:7px;colo
 .record:is(:hover,:focus-visible) strong{color:var(--lime)}
 .record:hover .play-disc{background:var(--lime);color:var(--bg)}
 .big-still[data-screen="newsreel"] img{object-position:50% 43%}
-.music-jump{margin-top:14px}
+
 .release-player{display:block;width:100%;margin:0 auto;aspect-ratio:16/9;max-height:calc(92dvh - 178px);border:0;background:#000}
 .release-player.short-player{width:min(100%,calc((92dvh - 190px) * .5625));aspect-ratio:9/16}
 #screening:has(.short-player){width:min(575px,calc(100% - 14px))}
@@ -574,4 +574,37 @@ a.text-link,button.text-link{display:inline-flex;align-items:center;gap:7px;colo
  .work-reel .play-disc{width:54px}
  .work-caption .text-link{font-size:.88rem}
  .work-caption{gap:0 10px}
+}
+
+/* Collection links stay together on small screens. */
+.film-nav{display:flex;align-items:stretch;gap:clamp(14px,3vw,48px);border-bottom:1px solid var(--line);padding-top:10px}
+.film-nav a{display:flex;align-items:center;padding:13px 0;min-height:46px;border-bottom:3px solid transparent;color:var(--sub);font-size:1rem;font-weight:650;line-height:1.28}
+.film-nav a[aria-current],.film-nav a:hover{color:var(--lime);border-bottom-color:currentColor}
+.film-nav+.music-shelf{padding-top:var(--sp)}
+.music-cap h1{font-size:clamp(2rem,4.6vw,4.2rem);line-height:1.03;letter-spacing:-.04em}
+.tv-library{padding:clamp(22px,2.65vw,47px) 0 var(--sp);border-top:1px solid var(--line)}
+.watch-intro .text-link{margin-top:12px}
+.series-head{padding:6px 0 28px}
+.results-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.results-summary .text-link{flex-shrink:0;margin:0;min-height:44px}
+.results-summary .count,.results-summary .kicker{margin:0}
+.catalog-note{display:flex;gap:10px;flex-wrap:wrap}
+.roster-info .btn+.btn{margin-left:8px}
+.picks button{min-height:44px}
+@media(max-width:680px){
+ .film-nav{display:grid;grid-template-columns:1fr 1.38fr .82fr;gap:6px;padding-top:3px}
+ .film-nav a{text-align:center;justify-content:center;font-size:clamp(.825rem,3.65vw,.97rem);padding:10px 0;overflow-wrap:anywhere;text-wrap:balance}
+ .tv-library .title-row{align-items:stretch;flex-flow:column;gap:14px}
+ .tv-library .finder,.tv-library .finder input{width:100%;min-width:0}
+
+ .films-head+.picks{display:grid;grid-template-columns:1fr 1fr}
+ .roster-info .btn+.btn{margin:8px 0 0;display:flex;width:fit-content}
+}
+#tv-category{display:none}
+@media(max-width:680px){
+ .tv-library .picks{display:none}
+ #tv-category{display:block;width:100%;min-height:46px;padding:8px 12px;font:inherit;font-size:1rem;background:var(--panel);border:1px solid #4a4c50;border-radius:5px}
+ .results .result{min-width:0}
+ .results .result .tag{white-space:normal}
+ #game-results strong,.series-head h1,.detail h1,.page-head h1{overflow-wrap:anywhere}
 }
