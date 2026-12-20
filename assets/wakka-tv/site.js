@@ -168,7 +168,10 @@ function publicGamePage(row){
     head.append(el('p',row.platforms.join(' / '),'eyebrow'));
     const h=el('h1',row.title);h.id='page-title';head.append(h);
     if(row.blurb)head.append(el('p',row.blurb));
-    const actions=el('div',null,'actions');actions.innerHTML=link('#games','All games')+link(omni,'Get Omni Player','lime');head.append(actions);main.append(head);
+    const actions=el('div',null,'actions');
+    actions.innerHTML=link('#games','All games')+link(omni,'Get Omni Player','lime')
+      +(row.platforms.includes('iPhone')?link(apple,'Get Apple Bridge'):'');
+    head.append(actions);main.append(head);
   }
   main.append(rosterActions(row));
 }

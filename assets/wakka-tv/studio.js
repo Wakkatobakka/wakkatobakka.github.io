@@ -288,31 +288,61 @@ function frames(request){
 ;
 'use strict';
 let currentCleanup={},broadcast=0;
-const lineup=[['boundary','touch'],['dead','blast'],['bay','bay'],['fathoms','fathoms'],['return','two']];
+const lineup=[['reel','spark'],['boundary','touch'],['dead','blast'],['bay','bay'],['fathoms','fathoms'],['return','two']];
 function home(){
- main.innerHTML=`<div class="lead">
- <div class="lead-copy">${label('Game preservation <b>/</b> Machinima')}
- <h1 id="page-title"><span>I get weird old</span> <span>phone games running</span> <span>on <em>modern Android.</em></span></h1>
- <p>I’m Wakka. Somewhere along the way, I started making movies with them.</p>
- <div class="actions"><a class="btn lime" href="#films">${icon('play',17)}Watch my films</a><a href="#games" class="btn">${icon('pad',22)}Find a game</a></div>
+ main.innerHTML=`<div class="workshop-intro">
+  <h1 id="page-title">Wakka’s <em>Workshop</em></h1>
+  <p>I get weird old phone games running on modern Android. Somewhere along the way, I started making movies with them.</p>
  </div>
- <div class="air" role="region" aria-label="Featured films">
- <div class="tuning" id="broadcast"></div>
- <div class="tube-top"><a href="#films">${icon('film',22)} Featured films</a><span class="channel-no" id="tv-no"></span></div>
- <div class="tube-bottom"><div class="program" id="program" aria-live="polite"></div>
- <div class="channel-controls"><button class="square" id="last-show" aria-label="Previous film">${icon('prev',19)}</button><button class="square" id="next-show" aria-label="Next film">${icon('next',19)}</button></div></div>
- <div class="ticks" aria-hidden="true"></div></div></div>
+ <div class="workshop">
+  <section class="player-row omni-row" aria-labelledby="omni-title">
+   <div class="player-screen" aria-hidden="true"><img src="assets/wakka-tv/omni-library.jpg" alt="" width="654" height="1536" fetchpriority="high"></div>
+   <div class="player-copy">
+    <h2 id="omni-title">Omni Player</h2>
+    <p>Flip phones, iOS and more.</p>
+    <div class="actions">
+     <a class="btn lime" href="${omni}" aria-label="Download Omni Player on GitHub">Download</a>
+     <a class="library-link" href="#games?public=1" aria-label="See games for Omni Player">See games</a>
+    </div>
+   </div>
+  </section>
+  <section class="player-row apple-row" aria-labelledby="apple-title">
+   <div class="player-screen" aria-hidden="true"><img src="assets/wakka-tv/apple-library.webp" alt="" width="783" height="1536" fetchpriority="high"></div>
+   <div class="player-copy">
+    <h2 id="apple-title">Apple Bridge</h2>
+    <p>iPhone and iPad games.</p>
+    <div class="actions">
+     <a class="btn lime" href="${apple}" aria-label="Download Apple Bridge on GitHub">Download</a>
+     <a class="library-link" href="#games?platform=iPhone&amp;public=1" aria-label="See games for Apple Bridge">See games</a>
+    </div>
+   </div>
+  </section>
+  <section class="air" aria-label="Featured films">
+   <div class="tuning" id="broadcast"></div>
+   <div class="tube-top"><h2>Films</h2><a href="#films">All films</a></div>
+   <div class="tube-bottom"><div class="program" id="program" aria-live="polite"></div>
+   <div class="channel-controls"><button class="square" id="last-show" aria-label="Previous film">${icon('prev',19)}</button><button class="square" id="next-show" aria-label="Next film">${icon('next',19)}</button></div></div>
+   <div class="ticks" aria-hidden="true"></div>
+  </section>
+ </div>
  <section class="lab-home block">${sectionTitle('<a href="#cutting-room">The Cutting Room</a>','#cutting-room','All experiments','clap')}${labCards()}</section>
- <section class="block">${sectionTitle('More films','#films','All films','film')}${tiles(['faith','ats','newsreel'])}</section>
- <section class="preserve block"><div>${label('Back on Android')}<h2>Play the originals</h2><p>Find a game, see which files you need and load your copy into Omni Player. My playthrough log tracks how far I’ve made it in each one.</p>
- <div class="actions"><a class="btn lime" href="#games">${icon('pad')}Find a game</a><a href="${omni}" class="btn">Get Omni Player</a></div></div>
- <div class="index-list"><a href="${site}playthroughs/"><strong>Wakka’s Playthroughs</strong><span>My checkpoints on Android</span></a><a href="#archives"><strong>Game archives</strong><span>Browse by platform and publisher</span></a>
- <a href="#projects"><strong>Projects &amp; tools</strong><span>Omni Studio, Apple Bridge, RIPPLE and more</span></a><a href="${histories}"><strong>Bridges Before You Played Them</strong><span>How I got the games running</span></a></div></section>${invite()}`;
+ <section class="preserve block">
+  <div><h2>Play the originals</h2><p>Bring your own game files. Pick a game to see which edition you need and how to load it on Android.</p>
+   <div class="actions"><a class="btn lime" href="#games">${icon('pad')}Find a game</a></div>
+  </div>
+  <div class="index-list">
+   <a href="${site}playthroughs/"><strong>Wakka’s Playthroughs</strong><span>My checkpoints on Android</span></a>
+   <a href="#archives"><strong>Game archives</strong><span>Browse by platform and publisher</span></a>
+   <a href="${histories}"><strong>Bridges Before You Played Them</strong><span>How I got the games running</span></a>
+   <a href="#projects"><strong>Projects &amp; tools</strong><span>Standalone bridges, Omni Studio and RIPPLE</span></a>
+  </div>
+ </section>${invite()}`;
  function tune(to){
-  broadcast=(to+lineup.length)%lineup.length;const [id,img]=lineup[broadcast],w=works[id];
+  broadcast=(to+lineup.length)%lineup.length;
+  const [id,img]=lineup[broadcast],w=works[id],reel=id==='reel';
   $id('broadcast').innerHTML=`<button class="broadcast-play" data-screen="${id}" aria-label="Play ${w.title}">${still(img,'',true)}${id!=='boundary'?`<span class="play-disc">${icon('play',30)}</span>`:''}</button>`;
-  $id('tv-no').textContent=String(broadcast+1).padStart(2,'0')+' / '+String(lineup.length).padStart(2,'0');
-  $id('program').innerHTML=`<a href="#films/${id}"><strong>${id==='fathoms'?'40K Fathoms':w.title}</strong><span>${w.source} <b>/</b> ${w.time}</span></a>`;
+  const caption=`<strong>${reel?'Play my reel':id==='fathoms'?'40K Fathoms':w.title}</strong><span>${reel?'Machinima':w.source} <b>/</b> ${w.time}</span>`;
+  $id('program').innerHTML=reel?caption:`<a href="#films/${id}">${caption}</a>`;
   qs('.ticks').innerHTML=lineup.map((s,i)=>`<i class="${i===broadcast?'tuned':''}"></i>`).join('')
  }
  $id('last-show').onclick=()=>tune(broadcast-1);$id('next-show').onclick=()=>tune(broadcast+1);tune(broadcast);
@@ -505,7 +535,7 @@ async function go(focus=false){
  else if(page==='watch')watch(item,params);
  else pages[page](item,sub);
  drawWave();
- const heading=$id('page-title');document.title=page==='home'?'Wakkatobakka · Phone games and machinima':(heading?.textContent||'Wakka TV')+' · Wakkatobakka';
+ const heading=$id('page-title');document.title=page==='home'?'Wakka’s Workshop · Wakkatobakka':(heading?.textContent||'Wakka TV')+' · Wakkatobakka';
  const target=section?$id(section):page==='watch'&&!Object.hasOwn(tvSeries,item)&&(item||params.get('q'))?qs('.tv-library'):null;
  if(target){
   if(focus){target.tabIndex=-1;target.focus({preventScroll:true})}
