@@ -103,7 +103,69 @@ function playBtn(n,txt='Play film',lime=true){return `<button class="btn ${lime?
 function labBtn(n,f='',txt=''){return `<a class="btn" href="${lablink(n,f)}">${icon(modules[n].ico,21)}${txt||modules[n].action}</a>`}
 function sectionTitle(title,target='',txt='View all',ico=''){return `<div class="title-row"><h2>${ico?icon(ico,34):''}${title}</h2>${target?`<a class="view-all" href="${target}">${icon('grid',16)}${txt}</a>`:''}</div>`}
 function invite(){return `<aside class="invite"><div>${label('Open to paid projects and studio roles')}<h2>Have a game in mind?</h2><p>I’m interested in machinima, game capture, trailers and creative tools.</p></div><a class="btn lime" href="#work">${icon('chat')}Work with me</a></aside>`}
-function labCards(){return `<div class="lab-grid">${Object.entries(modules).map(([n,m])=>`<a class="experiment exp-${n}" href="${lablink(n)}"><div class="experiment-img">${still(m.img)}<span class="lab-tag">${icon(m.ico,21)}${m.type}</span>${n==='mix'?'<div class="wave" aria-hidden="true"></div>':''}</div><div class="exp-caption"><h3>${m.title}</h3><p>${m.line}</p></div></a>`).join('')}</div>`}
+// The film page slugs predate the model catalog. Only match the same released work.
+const modelForFilm={sora:'sora',dead:'dead',return:'return',boundary:'boundary',faith:'faith',ats:'ats',bay:'bridge',fathoms:'fathoms',newsreel:'news'};
+const viewerRoot='assets/wakka-tv/model-select/v0.13.0/index.html';
+const collections={
+ models:{title:'Model Select',type:'360° viewer',ico:'orbit',img:'coded',line:'Explore the cast, props and sets from 21 films. Start with the two Soras.'},
+ discoveries:{title:'Developer Discoveries',type:'Hidden rooms & tools',ico:'grid',img:'freakout',line:'Explore the Freakout Room and 26 more hidden environments and tools.'}
+};
+const featuredLabs={...collections,mix:modules.mix,frame:modules.frame};
+function modelLab(kind,requested){
+ const valid=s=>typeof s==='string'&&/^[a-z0-9_-]{1,44}$/.test(s);
+ const key=valid(requested)?requested:'';
+ const url=(section,id)=>viewerRoot+'#'+section+(id?'/'+id:'');
+ const jump=(section,id,text)=>`<a class="text-link" href="#cutting-room/${section}/${id}">${text}</a>`;
+ main.innerHTML=`<nav class="crumb viewer-title"><a href="#cutting-room">The Cutting Room</a><span>/</span><h1 id="page-title"></h1><button class="btn" id="full-cam">${icon('expand',18)}Expand</button></nav>
+ <div class="viewer-stage" id="cam-host"><iframe id="orbit" title="Model Select and Developer Discoveries" allow="fullscreen"></iframe>
+ <button id="leave-full" class="btn" aria-label="Exit expanded view">${icon('close',17)}Exit expanded view</button></div>
+ <div class="toolrow viewer-links"><div id="viewer-links"></div><a id="own-view" class="text-link" target="_blank" rel="noopener">Open in a new tab</a></div>`;
+ const frame=$id('orbit'),host=$id('cam-host'),title=$id('page-title');
+ function reflect(section,id){
+  const m=collections[section],finds=section==='discoveries';
+  const film=Object.keys(modelForFilm).find(f=>modelForFilm[f]===id);
+  title.textContent=m.title;
+  document.title=m.title+' · Wakkatobakka';
+  $id('own-view').href=url(section,id);
+  $id('viewer-links').innerHTML=finds?
+   (id?'<a class="text-link" href="#cutting-room/discoveries">All discoveries</a>':'')+
+   (id==='lab'?'':jump('discoveries','lab','Freakout Room'))+
+   (id==='catacombs'?'':jump('discoveries','catacombs','The Old Catacombs'))+
+   (id==='blade'?'':jump('discoveries','blade','Director’s Eye')):
+   (film?`<a class="text-link" href="${filmLink(film)}">${esc(works[film].title)}</a>`:'')+
+   '<a class="text-link" href="#cutting-room/camera">Original Sora camera</a>'+
+   (film&&['sora','return','dead','boundary','bay'].includes(film)?`<a class="text-link" href="${lablink('frame',film)}">Frame by frame</a>`:'');
+ }
+ function sync(e){
+  if(e.source!==frame.contentWindow||e.origin!==location.origin||e.data?.viewer!=='model-select')return;
+  const {section,entry}=e.data;
+  if(!Object.hasOwn(collections,section)||(entry!==''&&!valid(entry)))return;
+  const id=entry==='sora'?'':entry;
+  replaceRoute('cutting-room/'+section+(id?'/'+id:''));
+  reflect(section,entry);
+ }
+ function expand(state){
+  host.classList.toggle('enlarged',state);document.body.classList.toggle('wide-open',state);
+  if(state)$id('leave-full').focus({preventScroll:true});
+  else $id('full-cam').focus({preventScroll:true});
+ }
+ const exit=e=>{if(e.key==='Escape'&&!e.defaultPrevented&&host.classList.contains('enlarged'))expand(false)};
+ $id('full-cam').onclick=()=>expand(true);$id('leave-full').onclick=()=>expand(false);
+ window.addEventListener('message',sync);document.addEventListener('keydown',exit);
+ frame.onload=()=>{
+  const doc=frame.contentDocument;
+  if(!doc)return;
+  doc.documentElement.setAttribute('data-embedded','');
+  doc.addEventListener('keydown',exit);
+ };
+ reflect(kind,key);frame.src=url(kind,key);
+ currentCleanup.dispose=()=>{
+  window.removeEventListener('message',sync);document.removeEventListener('keydown',exit);
+  document.body.classList.remove('wide-open');
+ };
+}
+
+function labCards(){return `<div class="lab-grid">${Object.entries(featuredLabs).map(([n,m])=>`<a class="experiment exp-${n}" href="${lablink(n)}"><div class="experiment-img">${still(m.img)}<span class="lab-tag">${icon(m.ico,21)}${m.type}</span>${n==='mix'?'<div class="wave" aria-hidden="true"></div>':''}</div><div class="exp-caption"><h3>${m.title}</h3><p>${m.line}</p></div></a>`).join('')}</div>`}
 function tile(n){const w=works[n];return `<article class="film-tile"><button class="big-still" data-screen="${n}" aria-label="Play ${w.title}">${still(post(n))}<span class="play-disc">${icon('play',18)}</span><span class="duration">${w.time}</span></button><a href="${filmLink(n)}" class="film-cap"><span class="kicker">${w.source}</span><h3>${w.title}</h3><p>${w.genre}</p></a></article>`}
 function tiles(ids){return `<div class="film-grid">${ids.map(tile).join('')}</div>`}
 function routeHeading(t,sub,over=''){return `<div class="intro">${over?label(over):''}<h1 id="page-title">${t}</h1>${sub?`<p>${sub}</p>`:''}</div>`}
@@ -140,7 +202,7 @@ function filmPage(n){
  const release=uploads[n]?`<a class="text-link" target="_blank" rel="noopener" href="${videoUrl(uploads[n])}">${uploads[n].short?'Watch the Short on YouTube':'Watch on YouTube'}</a>`:'';
  main.innerHTML=`<nav class="crumb">${n==='waltz'?'<a href="#films/music">Sounds of Preservation</a>':'<a href="#films">All films</a>'}<span>/</span>${w.source}</nav>
  <div class="film-detail"><button class="still-stage ${w.portrait?'vertical':''}" data-screen="${n}" aria-label="Watch ${w.title}">${still(post(n),w.source,true)}<span class="play-disc">${icon('play',27)}</span></button>
- <div class="detail-info">${label(w.genre+' &nbsp; / &nbsp; '+w.time)}<h1 id="page-title">${w.title}</h1><p>${w.desc}</p><div class="actions">${playBtn(n,w.type==='Music'?'Play track':n==='newsreel'?'Play Short':'Play film')}${companion}${w.lab?labBtn(w.lab,n,n==='return'?'Frame by frame':n==='boundary'||n==='bay'?'Explore the frames':''):''}</div></div></div>
+ <div class="detail-info">${label(w.genre+' &nbsp; / &nbsp; '+w.time)}<h1 id="page-title">${w.title}</h1><p>${w.desc}</p><div class="actions">${playBtn(n,w.type==='Music'?'Play track':n==='newsreel'?'Play Short':'Play film')}${companion}${Object.hasOwn(modelForFilm,n)?`<a class="btn" href="#cutting-room/models/${modelForFilm[n]}">${icon('orbit',19)}Model Select</a>`:''}${w.lab?labBtn(w.lab,n,n==='return'?'Frame by frame':n==='boundary'||n==='bay'?'Explore the frames':''):''}</div></div></div>
  <div class="note-row"><div><h2>Behind the shot</h2><p>${w.note}</p></div><div><h2>Source</h2><p>${w.game||w.source}</p>${release}${w.gameid||w.gamehref?`<a class="text-link" href="${w.gamehref||'#game-'+w.gameid}">Game page</a>`:''}${n==='sora'?'<a class="text-link" href="#game-kingdom-hearts-v-cast">V CAST game page</a><a class="text-link" href="#cutting-room/frame/sora">Frame by frame</a>':''}${n==='dead'?'<button class="text-link" data-screen="hatch">Watch the camera study</button>':''}</div></div>
  <section class="block">${sectionTitle('More films','#films','All films')}${tiles(selected.filter(k=>k!==n).slice(0,3))}</section>${invite()}`
 }
@@ -174,8 +236,9 @@ function stamp(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(
 function labHeading(m){return `<nav class="crumb"><a href="#cutting-room">The Cutting Room</a><span>/</span>${m.type}</nav><div class="lab-heading"><h1 id="page-title">${m.title}</h1>${playBtn(m.id,'Watch film',false)}</div>`}
 function studioIntro(){return `<div class="studio-slice"><button type="button" class="big-still" data-screen="studio" aria-label="Watch the Omni Studio reel">${still('studio')}<span class="play-disc">${icon('play',20)}</span></button><div>${label('Behind the scenes')}<h2>Omni Studio</h2><p>I needed a way to move the camera around a scene. That grew into an Android editor with six prepared sets, from the Crossover Tube to Junon.</p><a href="#cutting-room/studio" class="btn">${icon('camera',19)}Inside the editor</a></div></div>`}
 function cuttingRoom(kind,film){
+ if(kind==='models'||kind==='discoveries')return modelLab(kind,film);
  if(kind==='camera')return orbitLab();if(kind==='mix')return mixer();if(kind==='frame')return frames(film);if(kind==='studio')return studioPage();
- main.innerHTML=routeHeading('The Cutting Room','These started as tests for my films. Now you can move the camera, mix a scene or take a fight apart one frame at a time.','Interactive experiments')+labCards()+studioIntro()+invite()
+ main.innerHTML=routeHeading('The Cutting Room','Get behind the camera, walk through hidden test rooms, mix a scene or take a fight apart one frame at a time.','Interactive experiments')+labCards()+studioIntro()+invite()
 }
 function studioPage(){
  main.innerHTML=`<nav class="crumb"><a href="#cutting-room">The Cutting Room</a><span>/</span>Behind the scenes</nav>${routeHeading('Omni Studio','A private Android editor built around the films. The camera, staging and sound tools started with individual shots.','On the phone')}
@@ -196,7 +259,7 @@ function orbitLab(){
  const m=modules.camera;
  main.innerHTML=labHeading(m)+`<div class="lab camera-space"><section class="orbit-view"><div id="cam-host"><iframe id="orbit" src="assets/wakka-tv/camera.html" title="Sora vs. Sora interactive camera" allow="fullscreen"></iframe><button id="leave-full" class="square" aria-label="Exit expanded view">${icon('close')}</button></div><div class="toolrow"><button class="btn" id="full-cam">${icon('expand',18)}Expand</button><button class="btn lime" id="snap">${icon('photo',18)}Save shot</button></div></section>
  <div class="behind">${label('Camera test')}<h2>One sprite. One model.</h2><p>Drag around both Soras. Stop behind the V CAST model and watch how the coded sprite turns to meet your camera.</p>
- <p id="camera-how">Drag up or down to tilt. Pinch or scroll to zoom. Tap the scene to hide the controls.</p><a href="#films/sora" class="text-link">About One Lock, Two Keys</a><a href="#cutting-room/frame/sora" class="text-link">Step through the replay</a></div></div>`;
+ <p id="camera-how">Drag up or down to tilt. Pinch or scroll to zoom. Tap the scene to hide the controls.</p><a href="#cutting-room/models" class="text-link">Open Model Select</a><a href="#films/sora" class="text-link">About One Lock, Two Keys</a><a href="#cutting-room/frame/sora" class="text-link">Step through the replay</a></div></div>`;
  const host=$id('cam-host'),frame=$id('orbit'),snap=$id('snap');
  frame.onload=()=>{setTimeout(()=>{if(frame.contentDocument?.querySelector('#sub')?.textContent.includes('360'))$id('camera-how').textContent='This browser is using the 72-angle preview. Drag to orbit or use the slider. Tap to hide the controls.'},700)}
  snap.onclick=()=>{try{savePic(frame.contentWindow.saveShot(),'Sora-vs-Sora-'+frame.contentDocument.querySelector('#angle').textContent.slice(0,-1))}catch{feedback(snap,'Try again')}};

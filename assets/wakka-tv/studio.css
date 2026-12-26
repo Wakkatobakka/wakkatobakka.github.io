@@ -640,3 +640,44 @@ a.text-link,button.text-link{display:inline-flex;align-items:center;gap:7px;colo
  .program strong{font-size:1.3rem}
  .program span{font-size:.75rem}
 }
+
+/* The Cutting Room shares the same four experiments with the home strip. */
+@media(min-width:1051px){
+ .lab-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .experiment h3{font-size:clamp(1.65rem,2.28vw,2.2rem)}
+}
+@media(min-width:641px) and (max-width:1050px){
+ .lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.exp-discoveries .lab-tag svg{color:#99deff}
+.exp-discoveries:hover .experiment-img:after{box-shadow:inset 0 0 0 2px #99deff}
+#cam-host.viewer-stage{height:clamp(490px,100dvh - 265px,895px);border:1px solid #ffffff1c}
+#cam-host.viewer-stage.enlarged{height:100dvh;border:none;padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+.viewer-stage.enlarged #leave-full{top:auto;bottom:calc(5px + env(safe-area-inset-bottom));right:12px;min-height:38px;display:inline-flex;padding:6px 14px;font-size:.85rem}
+.viewer-links,#viewer-links{display:flex;flex-wrap:wrap;gap:6px 24px}
+.viewer-links{margin-top:12px}
+#main .viewer-links .text-link{margin:0;display:inline-flex;align-items:center;min-height:36px}
+@media(max-width:640px){
+ .viewer-title h1{font-size:clamp(1.85rem,7.7vw,2.9rem);text-wrap:balance}
+ #cam-host.viewer-stage:not(.enlarged){margin-inline:calc(-1 * var(--inset));border-inline:0;border-radius:0;height:clamp(465px,100svh - 206px,870px)}
+ #main .viewer-links .text-link{font-size:.87rem}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #cam-host.viewer-stage:not(.enlarged){height:max(365px,95dvh)}
+ #cam-host.viewer-stage.enlarged{padding-bottom:0}
+ .viewer-stage.enlarged #leave-full{width:39px;overflow:hidden;white-space:nowrap;color:transparent;padding:0 9px;display:flex;justify-content:start;bottom:50%;right:2px;border-radius:50%}
+ .viewer-stage.enlarged #leave-full svg{display:block;flex-shrink:0;color:white}
+}
+
+#main .viewer-title{display:flex;align-items:center;gap:14px;margin:12px 0 22px;padding:6px 0 0;flex-wrap:nowrap}
+#main .viewer-title h1{font:800 clamp(1.7rem,3vw,2.65rem)/1 var(--head);letter-spacing:-.01em;color:var(--ink);margin:0}
+#main .viewer-title .btn{margin-left:auto;flex:none;text-transform:none;letter-spacing:normal;font:600 15px/1 var(--body)}
+#cam-host.viewer-stage:not(.enlarged){height:clamp(470px,100dvh - 215px,950px)}
+@media(max-width:640px){
+ #main .viewer-title{gap:9px;margin:0 0 16px;display:grid;grid-template-columns:1fr auto;row-gap:5px}
+ #main .viewer-title>span{display:none}
+ #main .viewer-title h1{font-size:clamp(1.42rem,6vw,2rem);grid-column:1}
+ #main .viewer-title .btn{grid-area:1/2/3/3;font-size:13px;min-height:40px;padding:9px 12px}
+ #cam-host.viewer-stage:not(.enlarged){height:clamp(430px,100svh - 165px,900px)}
+}
+@media(max-height:540px) and (orientation:landscape){#cam-host.viewer-stage:not(.enlarged){height:max(365px,95dvh)}}
